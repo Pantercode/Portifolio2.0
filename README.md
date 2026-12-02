@@ -76,7 +76,7 @@ projeto em `data.js`. Ao criar ou mudar um projeto, atualize os dois arquivos; s
 tradução, ele aparece em português na versão em inglês. Textos fixos da página usam os atributos
 `data-en` no `index.html`, e a lógica de idioma fica em `assets/i18n.js`.
 
-Categorias: powerbi, python, sql, appscript, langchain, dbt, looker, metabase.
+Categorias: powerbi, python, iot, web, sql, appscript, langchain, dbt, looker, metabase.
 Cada projeto aceita: `summary`, `intro`, `sections` (`h`, `p`, `ul`, `ol`, `pre`), `stack`,
 `links` (`primary: true` destaca o botão), `embed` (`powerbi`, `looker` ou `pdf`),
 `code` (arquivo .sql.txt), `images` e `live: true` (selo "No ar").

@@ -90,6 +90,8 @@ window.PORTFOLIO = {
   categories: [
     { id: "powerbi", label: "Power BI", icon: "chart" },
     { id: "python", label: "Python", icon: "code" },
+    { id: "iot", label: "IoT", icon: "chip" },
+    { id: "web", label: "Aplicações Web", icon: "globe" },
     { id: "sql", label: "SQL", icon: "db" },
     { id: "appscript", label: "Agentes de IA · Apps Script", icon: "spark" },
     { id: "langchain", label: "LangChain · JS · Gemini", icon: "spark" },
@@ -345,6 +347,110 @@ window.PORTFOLIO = {
       summary: "Notebook de análise de preços de imóveis, desenvolvido no Google Colab.",
       stack: ["Python", "Google Colab", "Pandas"],
       links: [{ label: "Abrir notebook no Colab", url: "https://colab.research.google.com/drive/1NLCf-xiCVp8MXt48-HVucsWRA2aNN2e0" }]
+    },
+
+    /* ===================== IOT ===================== */
+    {
+      id: "radar-do-ar", cat: "iot", title: "Radar do Ar · Plataforma IoT de Qualidade do Ar com ESP32 e Agente de IA",
+      subtitle: "Do sensor ao Telegram: ESP32 em C++, MQTT, pipeline em Python, mapa ao vivo e um analista em IA que não inventa números",
+      summary: "Dados de qualidade do ar existem, mas estão espalhados em APIs diferentes, sem contexto e difíceis de entender para quem não é especialista. O Radar do Ar junta tudo num lugar só: um <b>ESP32</b> próprio e sensores públicos enviam as leituras, um pipeline em <b>Python</b> limpa e guarda tudo em <b>PostgreSQL/TimescaleDB</b>, um <b>dashboard em tempo real</b> mostra o mapa da cidade de São Paulo e um <b>analista de dados com Gemini</b> responde em português simples, com a confiança da resposta e o que fazer. O mesmo analista atende no <b>Telegram</b>, envia alertas automáticos e gera um <b>relatório PDF</b> padronizado.",
+      stack: ["C++", "ESP32", "PlatformIO", "Wokwi", "MQTT", "Mosquitto", "HiveMQ Cloud", "Python 3.12", "FastAPI", "WebSocket", "Pydantic", "SQLAlchemy", "PostgreSQL 16", "TimescaleDB", "Pandas", "NumPy", "statsmodels", "statsforecast", "Google Gemini", "Function Calling", "ReportLab", "Matplotlib", "Telegram Bot", "React 18", "Vite", "Tailwind CSS", "MapLibre GL", "ECharts", "Docker", "GitHub Actions", "Render", "pytest", "Ruff"],
+      links: [
+        { label: "Repositório no GitHub", url: "https://github.com/Pantercode/radar_do_ar_iot", primary: true }
+      ],
+      intro: ["Exemplo de pergunta: <i>\"Hoje é um bom dia para correr em São Paulo?\"</i> Resposta: <i>\"Sim, o ar está bom: a mediana de PM2.5 é 12,4 µg/m³ em 38 sensores, abaixo do limite de 15 da OMS. Confiança alta: muitos sensores concordam. Prefira o período da manhã.\"</i> Cada número dessa resposta é conferido contra os dados antes de aparecer na tela."],
+      sections: [
+        { h: "Resultados", ul: [
+          "<b>100% de acurácia</b> nas avaliações do agente (10 de 10 perguntas, com Gemini real e dados fixos).",
+          "<b>1.114 tokens por pergunta</b> em média, contra uma meta de no máximo 2.500.",
+          "<b>64 testes</b> automatizados passando, sem rede e sem chave de API.",
+          "<b>0 números sem fonte</b> publicados: o que não bate com os dados é corrigido ou marcado."
+        ] },
+        { h: "Do sensor ao painel", ol: [
+          "<b>Dispositivo:</b> firmware do ESP32 em C++ (PlatformIO, sensor DHT22), testado no simulador Wokwi, e um simulador próprio em C++17 com 4 dispositivos e um cliente MQTT escrito à mão.",
+          "<b>Mensageria:</b> as leituras chegam por MQTT (Mosquitto local, HiveMQ Cloud com TLS em produção).",
+          "<b>Ingestão:</b> coletores em Python para Sensor.Community, OpenAQ, INMET e Open-Meteo (50 cidades do estado), agendados com APScheduler.",
+          "<b>Pipeline:</b> normaliza para UTC, descarta valores fora da faixa física, remove duplicatas, agrega por hora e dia e detecta anomalias com z-score robusto e o limite da OMS.",
+          "<b>Banco:</b> PostgreSQL 16 com TimescaleDB (hypertables e agregados contínuos); no Render, que não tem a extensão, o projeto cria visões materializadas com os mesmos nomes.",
+          "<b>API e painel:</b> FastAPI com REST e WebSocket alimenta um dashboard em React com mapa escuro ao vivo, filtro pela área visível no mapa, previsão, comparação e ranking de bairros."
+        ] },
+        { h: "O harness do agente", p: ["Um LLM sozinho é caro, imprevisível e às vezes inventa números. O harness é a camada de Python em volta do Gemini que resolve isso com código, não com prompt:"], ul: [
+          "<b>Guardrails:</b> recusa pergunta fora do tema, longa demais ou com injeção de prompt antes de chamar o modelo (custo zero).",
+          "<b>Cache, orçamento e roteador:</b> perguntas repetidas saem do cache; há limite de tokens por chamada e por dia; só as ferramentas necessárias são enviadas ao modelo.",
+          "<b>Cadeia de modelos com disjuntor:</b> se a cota de um modelo acaba, a próxima pergunta vai direto para o seguinte, sem esperar.",
+          "<b>Verificador de números:</b> cada número da resposta é procurado nos dados das ferramentas; se não bater, há uma tentativa de correção e, se ainda falhar, a resposta sai marcada.",
+          "<b>Tracer e evals:</b> cada pergunta vira uma linha de log com passos, tokens e tempo; o CI reprova se a acurácia cair abaixo de 95% ou o custo passar de 2.500 tokens."
+        ] },
+        { h: "Análise estatística", ul: [
+          "O Gemini nunca calcula: toda estatística sai do Python.",
+          "<b>Tendência:</b> teste de Mann-Kendall com correção para autocorrelação e Sen's slope; decomposição STL.",
+          "<b>Comparação de períodos:</b> diferença de médias com intervalo de confiança de 95% por block bootstrap.",
+          "<b>Previsão:</b> AutoETS (statsforecast) com backtest (MAE, MAPE) e faixa de 90% por conformal prediction."
+        ] },
+        { h: "Telegram, alertas e relatório", ul: [
+          "<b>Bot do Telegram:</b> menu de botões (ar agora, bairro pior, previsão, alertas), texto livre e linguagem para leigos; respostas padronizadas custam 0 tokens.",
+          "<b>Alertas automáticos:</b> aviso quando o ar passa do limite da OMS ou tem um pico incomum.",
+          "<b>Relatório PDF:</b> modelo padrão de 10 páginas com 19 gráficos, sempre as mesmas seções na mesma ordem e código único; o Gemini escreve só a frase de resumo da capa, também verificada."
+        ] },
+        { h: "Componentes Principais", ul: [
+          "<b>C++ / ESP32:</b> firmware, simulador Wokwi e simulador nativo compilado no Docker.",
+          "<b>Python:</b> ingestão, pipeline, análises, API, agente, PDF e bot.",
+          "<b>PostgreSQL + TimescaleDB:</b> séries temporais e agregados por hora e dia.",
+          "<b>React + MapLibre + ECharts:</b> painel responsivo com 7 telas (Painel, Comparar, Previsão, Sensores, Alertas, Relatórios, Analista).",
+          "<b>Docker, GitHub Actions e Render:</b> um comando sobe tudo localmente; o CI roda lint, testes, build e evals; o Render publica API, worker, site e banco."
+        ] }
+      ],
+      images: [
+        { src: "img/radar-1.png", cap: "Painel: mapa ao vivo, indicadores, ranking de bairros e o analista de dados" },
+        { src: "img/radar-2.png", cap: "Arquitetura completa em 8 camadas, do sensor ao Telegram" },
+        { src: "img/radar-3.png", cap: "Versão para celular: painel, previsão e analista" },
+        { src: "img/radar-4.png", cap: "Bot do Telegram respondendo em linguagem simples, com menu de botões" },
+        { src: "img/radar-5.png", cap: "As 10 páginas do relatório PDF padronizado" }
+      ]
+    },
+
+    /* ===================== APLICAÇÕES WEB ===================== */
+    {
+      id: "biko-ai", cat: "web", title: "Bikô Aí · Plataforma de Bicos com Portal Web, App Mobile e IA",
+      subtitle: "Conecta empresas e famílias a quem quer fazer bicos: portal em React, app em React Native, API em FastAPI e um consultor com Gemini",
+      summary: "<b>Tem bico? Bikô Aí.</b> Plataforma que conecta empresas e famílias que precisam de gente por um ou poucos dias a pessoas que querem fazer bicos. São três partes: o <b>portal das empresas</b> (React + Vite), o <b>app do colaborador</b> (React Native + Expo, um código só para Android, iPhone e navegador) e uma <b>API em Python/FastAPI</b> com PostgreSQL que concentra as regras de negócio, os pagamentos, o WhatsApp e a <b>IA com Gemini</b>, que responde como especialista no negócio usando os dados da própria conta.",
+      stack: ["Python 3.12", "FastAPI", "SQLAlchemy", "Pydantic", "PostgreSQL", "PostGIS", "SQLite", "JWT", "React 18", "Vite", "TypeScript", "React Router", "React Native", "Expo", "Expo Router", "Google Gemini", "Claude API", "Pix (BR Code)", "WhatsApp Cloud API", "Resend", "BrasilAPI", "S3 / MinIO", "Metabase", "Docker", "GitHub Actions", "Vercel", "pytest", "Sentry"],
+      links: [
+        { label: "Repositório no GitHub", url: "https://github.com/Pantercode/BIiKo_AI", primary: true }
+      ],
+      intro: ["Do lado da empresa: publicar a vaga em 3 passos, negociar com os candidatos, pagar por Pix, cartão, boleto ou TED, liberar o pagamento e conversar com o <b>Consultor IA</b> (\"quanto gastei esse mês?\"). Do lado do colaborador: ver bicos perto de casa, negociar o valor, fazer check-in com foto e localização, acompanhar do Pix da empresa até o dinheiro na conta e mostrar uma identidade digital com QR que muda a cada 5 minutos."],
+      sections: [
+        { h: "As três partes", ul: [
+          "<b>Portal das empresas (React + Vite):</b> painel com contagem regressiva do Pix, vagas com profissão da CBO e sugestão de preço justo, candidatos, contratos, relatório mensal com CSV, equipe e páginas públicas de validação com assinatura no dedo.",
+          "<b>App do colaborador (React Native + Expo):</b> cadastro com CPF, selfie e documento pela câmera, desbloqueio por digital ou rosto, bicos dentro do raio, negociação, check-in com cerca de 300 m, treinamentos, kit, botão de emergência e exclusão de conta.",
+          "<b>API (Python + FastAPI):</b> autenticação, cadastro, vagas, propostas, contratos, pagamentos, webhooks, painel da equipe e um worker que roda a cada 10 minutos."
+        ] },
+        { h: "IA especialista no negócio", p: ["Cada mensagem passa por camadas, da mais certa para a mais flexível:"], ol: [
+          "<b>Dados da conta:</b> \"quando eu recebo?\" ou \"quem está trabalhando?\" são respondidas com dados reais do banco, sem IA e sem errar número.",
+          "<b>Base fixa do negócio:</b> perguntas sobre seguro, taxa e adicionais saem da documentação.",
+          "<b>Gemini especialista:</b> recebe a base de conhecimento inteira e os dados da conta, com instrução para nunca inventar valores; também classifica a intenção em JSON com nível de confiança.",
+          "<b>Nenhuma pergunta se perde:</b> sem resposta segura, a pergunta vai para o painel da equipe; um robô rascunha a resposta e ela só entra na base depois de aprovada por uma pessoa."
+        ] },
+        { h: "Robô D-1 das profissões (CBO)", p: ["Mantém as 2.684 ocupações da Classificação Brasileira de Ocupações atualizadas todo dia às 03:00: carga completa numa tabela de staging, <b>merge</b> na tabela oficial (insere, atualiza, desativa e reativa, sem apagar), histórico de cada mudança e classificação das profissões novas pelas regras e pelo Gemini. Arquivos suspeitos (menos de 2.000 linhas) não alteram nada."] },
+        { h: "Regras de negócio", ul: [
+          "Dias úteis com feriados nacionais, móveis e locais; prazo do Pix e repasse em até 2 dias úteis, nunca antes do check-out.",
+          "Comissão, desconto do kit, transporte, adicionais noturno, sábado, domingo e feriado, fidelidade e reputação com níveis Bronze a Diamante.",
+          "Pix com BR Code gerado pelo sistema, negociação com até 3 contrapropostas e respostas pelo WhatsApp.",
+          "Os exemplos numéricos da documentação viraram testes automáticos."
+        ] },
+        { h: "Qualidade e publicação", ul: [
+          "<b>43 testes</b> automatizados (regras, fluxo completo, IA simulada e robô da CBO) e checagem de tipos no portal e no app.",
+          "<b>Docker Compose</b> com API, worker e PostgreSQL; GitHub Actions para testes e o robô diário.",
+          "Pronto para a <b>Vercel</b> (portal, app web e API) e para um servidor open source com HTTPS, PostGIS, MinIO, Metabase e backup diário."
+        ] }
+      ],
+      images: [
+        { src: "img/biko-1.jpg", cap: "Portal das empresas: prazo do Pix em destaque, vagas abertas e quem está trabalhando" },
+        { src: "img/biko-2.jpg", cap: "Contratos e pagamentos com o Consultor IA respondendo com os dados da empresa" },
+        { src: "img/biko-3.jpg", cap: "App do colaborador no iPhone: assistente, bicos, negociação, identidade digital e ajuda" },
+        { src: "img/biko-4.jpg", cap: "O mesmo app no Android, gerado do mesmo código com Expo" },
+        { src: "img/biko-5.jpg", cap: "O portal das empresas no celular, em uma coluna com menu embaixo" }
+      ]
     },
 
     /* ===================== LOOKER STUDIO ===================== */

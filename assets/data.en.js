@@ -62,6 +62,7 @@ window.PORTFOLIO_EN = {
   ],
 
   categories: {
+    web: "Web Applications",
     appscript: "AI Agents · Apps Script",
     "agentes-py-js": "AI Agents · Python · JavaScript"
   },
@@ -299,6 +300,104 @@ window.PORTFOLIO_EN = {
       title: "Real Estate Price Analysis",
       summary: "A notebook analyzing real estate prices, built in Google Colab.",
       links: ["Open notebook in Colab"]
+    },
+
+    /* ===================== IOT ===================== */
+    "radar-do-ar": {
+      title: "Radar do Ar · IoT Air Quality Platform with ESP32 and an AI Agent",
+      subtitle: "From sensor to Telegram: C++ ESP32, MQTT, a Python pipeline, a live map and an AI analyst that doesn't make up numbers",
+      summary: "Air quality data exists, but it's scattered across different APIs, lacks context and is hard to understand for non-specialists. Radar do Ar (\"Air Radar\") brings it all together: an in-house <b>ESP32</b> and public sensors send readings, a <b>Python</b> pipeline cleans and stores everything in <b>PostgreSQL/TimescaleDB</b>, a <b>real-time dashboard</b> shows the map of São Paulo, and a <b>Gemini-powered data analyst</b> answers in plain Portuguese, with how confident the answer is and what to do. The same analyst works on <b>Telegram</b>, sends automatic alerts and generates a standardized <b>PDF report</b>.",
+      links: ["GitHub repository"],
+      intro: ["Sample question: <i>\"Is today a good day to go running in São Paulo?\"</i> Answer: <i>\"Yes, the air is good: median PM2.5 is 12.4 µg/m³ across 38 sensors, below the WHO limit of 15. High confidence: many sensors agree. Prefer the morning.\"</i> Every number in that answer is checked against the data before it reaches the screen."],
+      sections: [
+        { h: "Results", ul: [
+          "<b>100% accuracy</b> in the agent's evaluations (10 out of 10 questions, with real Gemini and fixed data).",
+          "<b>1,114 tokens per question</b> on average, against a target of at most 2,500.",
+          "<b>64 automated tests</b> passing, with no network and no API key.",
+          "<b>0 unsourced numbers</b> published: anything that doesn't match the data is corrected or flagged."
+        ] },
+        { h: "From sensor to dashboard", ol: [
+          "<b>Device:</b> ESP32 firmware in C++ (PlatformIO, DHT22 sensor), tested in the Wokwi simulator, plus a custom C++17 simulator with 4 devices and a hand-written MQTT client.",
+          "<b>Messaging:</b> readings arrive over MQTT (local Mosquitto, HiveMQ Cloud with TLS in production).",
+          "<b>Ingestion:</b> Python collectors for Sensor.Community, OpenAQ, INMET and Open-Meteo (50 cities in the state), scheduled with APScheduler.",
+          "<b>Pipeline:</b> normalizes to UTC, drops values outside the physical range, removes duplicates, aggregates by hour and day and detects anomalies with a robust z-score and the WHO limit.",
+          "<b>Database:</b> PostgreSQL 16 with TimescaleDB (hypertables and continuous aggregates); on Render, which lacks the extension, the project creates materialized views with the same names.",
+          "<b>API and dashboard:</b> FastAPI with REST and WebSocket feeds a React dashboard with a live dark map, filtering by the visible map area, forecasts, comparisons and a neighborhood ranking."
+        ] },
+        { h: "The agent harness", p: ["An LLM on its own is expensive, unpredictable and sometimes makes up numbers. The harness is the Python layer around Gemini that solves this with code, not prompts:"], ul: [
+          "<b>Guardrails:</b> rejects off-topic, overly long or prompt-injection questions before calling the model (zero cost).",
+          "<b>Cache, budget and router:</b> repeated questions come from the cache; there are token limits per call and per day; only the tools that are needed are sent to the model.",
+          "<b>Model chain with a circuit breaker:</b> when a model's quota runs out, the next question goes straight to the next model, without waiting.",
+          "<b>Number verifier:</b> every number in the answer is looked up in the tools' data; if it doesn't match, there's one correction attempt and, if it still fails, the answer is flagged.",
+          "<b>Tracer and evals:</b> each question becomes a log line with steps, tokens and timing; CI fails if accuracy drops below 95% or cost exceeds 2,500 tokens."
+        ] },
+        { h: "Statistical analysis", ul: [
+          "Gemini never calculates: every statistic comes from Python.",
+          "<b>Trend:</b> Mann-Kendall test corrected for autocorrelation and Sen's slope; STL decomposition.",
+          "<b>Period comparison:</b> difference in means with a 95% confidence interval via block bootstrap.",
+          "<b>Forecast:</b> AutoETS (statsforecast) with backtesting (MAE, MAPE) and a 90% band via conformal prediction."
+        ] },
+        { h: "Telegram, alerts and report", ul: [
+          "<b>Telegram bot:</b> button menu (air now, worst neighborhood, forecast, alerts), free text and plain language; standard answers cost 0 tokens.",
+          "<b>Automatic alerts:</b> a warning when the air exceeds the WHO limit or has an unusual spike.",
+          "<b>PDF report:</b> a standard 10-page template with 19 charts, always the same sections in the same order and a unique code; Gemini writes only the cover's one-sentence summary, which is also verified."
+        ] },
+        { h: "Main Components", ul: [
+          "<b>C++ / ESP32:</b> firmware, Wokwi simulator and a native simulator compiled in Docker.",
+          "<b>Python:</b> ingestion, pipeline, analysis, API, agent, PDF and bot.",
+          "<b>PostgreSQL + TimescaleDB:</b> time series and hourly and daily aggregates.",
+          "<b>React + MapLibre + ECharts:</b> responsive dashboard with 7 screens (Dashboard, Compare, Forecast, Sensors, Alerts, Reports, Analyst).",
+          "<b>Docker, GitHub Actions and Render:</b> one command starts everything locally; CI runs lint, tests, build and evals; Render publishes the API, worker, site and database."
+        ] }
+      ],
+      images: [
+        "Dashboard: live map, indicators, neighborhood ranking and the data analyst",
+        "Full architecture in 8 layers, from sensor to Telegram",
+        "Mobile version: dashboard, forecast and analyst",
+        "Telegram bot answering in plain language, with a button menu",
+        "The 10 pages of the standardized PDF report"
+      ]
+    },
+
+    /* ===================== WEB APPLICATIONS ===================== */
+    "biko-ai": {
+      title: "Bikô Aí · Gig Platform with a Web Portal, Mobile App and AI",
+      subtitle: "Connects businesses and families with people looking for gigs: a React portal, a React Native app, a FastAPI API and a Gemini-powered advisor",
+      summary: "<b>Got a gig? Bikô Aí.</b> (\"bico\" is Brazilian slang for a short gig). A platform that connects businesses and families who need someone for one or a few days with people looking for gigs. It has three parts: the <b>business portal</b> (React + Vite), the <b>worker app</b> (React Native + Expo, one codebase for Android, iPhone and the browser) and a <b>Python/FastAPI API</b> with PostgreSQL that holds the business rules, payments, WhatsApp and the <b>Gemini AI</b>, which answers as a business expert using the account's own data.",
+      links: ["GitHub repository"],
+      intro: ["For businesses: post a job in 3 steps, negotiate with candidates, pay by Pix, card, bank slip or wire transfer, release the payment and chat with the <b>AI Advisor</b> (\"how much did I spend this month?\"). For workers: see gigs near home, negotiate the rate, check in with a photo and location, follow the money from the business's Pix to their account and show a digital ID with a QR code that changes every 5 minutes."],
+      sections: [
+        { h: "The three parts", ul: [
+          "<b>Business portal (React + Vite):</b> dashboard with a Pix countdown, job posts with the official occupation (CBO) and a fair-price suggestion, candidates, contracts, a monthly report with CSV export, team management and public validation pages with finger signatures.",
+          "<b>Worker app (React Native + Expo):</b> sign-up with CPF, selfie and ID through the camera, fingerprint or face unlock, gigs within a radius, negotiation, check-in within a 300 m geofence, trainings, kit, an emergency button and account deletion.",
+          "<b>API (Python + FastAPI):</b> authentication, sign-up, jobs, proposals, contracts, payments, webhooks, the team dashboard and a worker that runs every 10 minutes."
+        ] },
+        { h: "AI that knows the business", p: ["Each message goes through layers, from the most certain to the most flexible:"], ol: [
+          "<b>Account data:</b> \"when do I get paid?\" or \"who is working?\" are answered with real data from the database, without AI and without getting numbers wrong.",
+          "<b>Fixed business knowledge:</b> questions about insurance, fees and add-ons come from the documentation.",
+          "<b>Gemini expert:</b> receives the whole knowledge base and the account data, instructed never to make up values; it also classifies intent as JSON with a confidence level.",
+          "<b>No question gets lost:</b> without a safe answer, the question goes to the team dashboard; a bot drafts the answer and it only enters the knowledge base after a person approves it."
+        ] },
+        { h: "D-1 occupations bot (CBO)", p: ["Keeps the 2,684 occupations of the Brazilian Classification of Occupations up to date every day at 03:00: a full load into a staging table, a <b>merge</b> into the official table (insert, update, deactivate and reactivate, never delete), a history of every change and classification of new occupations by rules and by Gemini. Suspicious files (under 2,000 rows) change nothing."] },
+        { h: "Business rules", ul: [
+          "Business days with national, movable and local holidays; Pix deadline and payout within 2 business days, never before check-out.",
+          "Commission, kit discount, transportation, night, Saturday, Sunday and holiday add-ons, loyalty and reputation with Bronze to Diamond levels.",
+          "Pix with a system-generated BR Code, negotiation with up to 3 counteroffers and replies over WhatsApp.",
+          "The numeric examples from the documentation became automated tests."
+        ] },
+        { h: "Quality and deployment", ul: [
+          "<b>43 automated tests</b> (rules, full flow, simulated AI and the CBO bot) plus type checking in the portal and the app.",
+          "<b>Docker Compose</b> with the API, worker and PostgreSQL; GitHub Actions for tests and the daily bot.",
+          "Ready for <b>Vercel</b> (portal, web app and API) and for an open-source server with HTTPS, PostGIS, MinIO, Metabase and daily backups."
+        ] }
+      ],
+      images: [
+        "Business portal: Pix deadline front and center, open jobs and who is working",
+        "Contracts and payments with the AI Advisor answering from the business's data",
+        "Worker app on iPhone: assistant, gigs, negotiation, digital ID and help",
+        "The same app on Android, built from the same code with Expo",
+        "The business portal on a phone, in one column with a bottom menu"
+      ]
     },
 
     /* ===================== LOOKER STUDIO ===================== */
