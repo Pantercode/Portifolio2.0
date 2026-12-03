@@ -354,9 +354,12 @@ window.PORTFOLIO = {
       id: "radar-do-ar", cat: "iot", title: "Radar do Ar · Plataforma IoT de Qualidade do Ar com ESP32 e Agente de IA",
       subtitle: "Do sensor ao Telegram: ESP32 em C++, MQTT, pipeline em Python, mapa ao vivo e um analista em IA que não inventa números",
       summary: "Dados de qualidade do ar existem, mas estão espalhados em APIs diferentes, sem contexto e difíceis de entender para quem não é especialista. O Radar do Ar junta tudo num lugar só: um <b>ESP32</b> próprio e sensores públicos enviam as leituras, um pipeline em <b>Python</b> limpa e guarda tudo em <b>PostgreSQL/TimescaleDB</b>, um <b>dashboard em tempo real</b> mostra o mapa da cidade de São Paulo e um <b>analista de dados com Gemini</b> responde em português simples, com a confiança da resposta e o que fazer. O mesmo analista atende no <b>Telegram</b>, envia alertas automáticos e gera um <b>relatório PDF</b> padronizado.",
-      stack: ["C++", "ESP32", "PlatformIO", "Wokwi", "MQTT", "Mosquitto", "HiveMQ Cloud", "Python 3.12", "FastAPI", "WebSocket", "Pydantic", "SQLAlchemy", "PostgreSQL 16", "TimescaleDB", "Pandas", "NumPy", "statsmodels", "statsforecast", "Google Gemini", "Function Calling", "ReportLab", "Matplotlib", "Telegram Bot", "React 18", "Vite", "Tailwind CSS", "MapLibre GL", "ECharts", "Docker", "GitHub Actions", "Render", "pytest", "Ruff"],
+      stack: ["C++", "ESP32", "PlatformIO", "Wokwi", "MQTT", "Mosquitto", "HiveMQ Cloud", "Python 3.12", "FastAPI", "WebSocket", "Pydantic", "SQLAlchemy", "PostgreSQL 16", "TimescaleDB", "Pandas", "NumPy", "statsmodels", "statsforecast", "Google Gemini", "Function Calling", "ReportLab", "Matplotlib", "Telegram Bot", "React 18", "Vite", "Tailwind CSS", "MapLibre GL", "ECharts", "Docker", "GitHub Actions", "Vercel", "Neon Postgres", "pytest", "Ruff"],
+      live: true,
       links: [
-        { label: "Repositório no GitHub", url: "https://github.com/Pantercode/radar_do_ar_iot", primary: true }
+        { label: "Aplicação web (Painel ao vivo)", url: "https://radar-do-ar.vercel.app/", primary: true },
+        { label: "Relatórios PDF", url: "https://radar-do-ar.vercel.app/#relatorios" },
+        { label: "Repositório no GitHub", url: "https://github.com/Pantercode/radar_do_ar_iot" }
       ],
       intro: ["Exemplo de pergunta: <i>\"Hoje é um bom dia para correr em São Paulo?\"</i> Resposta: <i>\"Sim, o ar está bom: a mediana de PM2.5 é 12,4 µg/m³ em 38 sensores, abaixo do limite de 15 da OMS. Confiança alta: muitos sensores concordam. Prefira o período da manhã.\"</i> Cada número dessa resposta é conferido contra os dados antes de aparecer na tela."],
       sections: [
@@ -371,7 +374,7 @@ window.PORTFOLIO = {
           "<b>Mensageria:</b> as leituras chegam por MQTT (Mosquitto local, HiveMQ Cloud com TLS em produção).",
           "<b>Ingestão:</b> coletores em Python para Sensor.Community, OpenAQ, INMET e Open-Meteo (50 cidades do estado), agendados com APScheduler.",
           "<b>Pipeline:</b> normaliza para UTC, descarta valores fora da faixa física, remove duplicatas, agrega por hora e dia e detecta anomalias com z-score robusto e o limite da OMS.",
-          "<b>Banco:</b> PostgreSQL 16 com TimescaleDB (hypertables e agregados contínuos); no Render, que não tem a extensão, o projeto cria visões materializadas com os mesmos nomes.",
+          "<b>Banco:</b> PostgreSQL 16 com TimescaleDB (hypertables e agregados contínuos) no ambiente local; na Vercel o banco é o Neon Postgres, que não tem a extensão, e o projeto cria visões materializadas com os mesmos nomes.",
           "<b>API e painel:</b> FastAPI com REST e WebSocket alimenta um dashboard em React com mapa escuro ao vivo, filtro pela área visível no mapa, previsão, comparação e ranking de bairros."
         ] },
         { h: "O harness do agente", p: ["Um LLM sozinho é caro, imprevisível e às vezes inventa números. O harness é a camada de Python em volta do Gemini que resolve isso com código, não com prompt:"], ul: [
@@ -397,7 +400,7 @@ window.PORTFOLIO = {
           "<b>Python:</b> ingestão, pipeline, análises, API, agente, PDF e bot.",
           "<b>PostgreSQL + TimescaleDB:</b> séries temporais e agregados por hora e dia.",
           "<b>React + MapLibre + ECharts:</b> painel responsivo com 7 telas (Painel, Comparar, Previsão, Sensores, Alertas, Relatórios, Analista).",
-          "<b>Docker, GitHub Actions e Render:</b> um comando sobe tudo localmente; o CI roda lint, testes, build e evals; o Render publica API, worker, site e banco."
+          "<b>Docker, GitHub Actions e Vercel:</b> um comando sobe tudo localmente; o CI roda lint, testes, build e evals; a Vercel publica, a custo zero, o site, a API como função Python e um cron diário de coleta, com o banco no Neon Postgres."
         ] }
       ],
       images: [

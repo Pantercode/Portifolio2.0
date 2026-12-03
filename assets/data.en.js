@@ -307,7 +307,7 @@ window.PORTFOLIO_EN = {
       title: "Radar do Ar · IoT Air Quality Platform with ESP32 and an AI Agent",
       subtitle: "From sensor to Telegram: C++ ESP32, MQTT, a Python pipeline, a live map and an AI analyst that doesn't make up numbers",
       summary: "Air quality data exists, but it's scattered across different APIs, lacks context and is hard to understand for non-specialists. Radar do Ar (\"Air Radar\") brings it all together: an in-house <b>ESP32</b> and public sensors send readings, a <b>Python</b> pipeline cleans and stores everything in <b>PostgreSQL/TimescaleDB</b>, a <b>real-time dashboard</b> shows the map of São Paulo, and a <b>Gemini-powered data analyst</b> answers in plain Portuguese, with how confident the answer is and what to do. The same analyst works on <b>Telegram</b>, sends automatic alerts and generates a standardized <b>PDF report</b>.",
-      links: ["GitHub repository"],
+      links: ["Web app (live dashboard)", "PDF reports", "GitHub repository"],
       intro: ["Sample question: <i>\"Is today a good day to go running in São Paulo?\"</i> Answer: <i>\"Yes, the air is good: median PM2.5 is 12.4 µg/m³ across 38 sensors, below the WHO limit of 15. High confidence: many sensors agree. Prefer the morning.\"</i> Every number in that answer is checked against the data before it reaches the screen."],
       sections: [
         { h: "Results", ul: [
@@ -321,7 +321,7 @@ window.PORTFOLIO_EN = {
           "<b>Messaging:</b> readings arrive over MQTT (local Mosquitto, HiveMQ Cloud with TLS in production).",
           "<b>Ingestion:</b> Python collectors for Sensor.Community, OpenAQ, INMET and Open-Meteo (50 cities in the state), scheduled with APScheduler.",
           "<b>Pipeline:</b> normalizes to UTC, drops values outside the physical range, removes duplicates, aggregates by hour and day and detects anomalies with a robust z-score and the WHO limit.",
-          "<b>Database:</b> PostgreSQL 16 with TimescaleDB (hypertables and continuous aggregates); on Render, which lacks the extension, the project creates materialized views with the same names.",
+          "<b>Database:</b> PostgreSQL 16 with TimescaleDB (hypertables and continuous aggregates) locally; on Vercel the database is Neon Postgres, which lacks the extension, so the project creates materialized views with the same names.",
           "<b>API and dashboard:</b> FastAPI with REST and WebSocket feeds a React dashboard with a live dark map, filtering by the visible map area, forecasts, comparisons and a neighborhood ranking."
         ] },
         { h: "The agent harness", p: ["An LLM on its own is expensive, unpredictable and sometimes makes up numbers. The harness is the Python layer around Gemini that solves this with code, not prompts:"], ul: [
@@ -347,7 +347,7 @@ window.PORTFOLIO_EN = {
           "<b>Python:</b> ingestion, pipeline, analysis, API, agent, PDF and bot.",
           "<b>PostgreSQL + TimescaleDB:</b> time series and hourly and daily aggregates.",
           "<b>React + MapLibre + ECharts:</b> responsive dashboard with 7 screens (Dashboard, Compare, Forecast, Sensors, Alerts, Reports, Analyst).",
-          "<b>Docker, GitHub Actions and Render:</b> one command starts everything locally; CI runs lint, tests, build and evals; Render publishes the API, worker, site and database."
+          "<b>Docker, GitHub Actions and Vercel:</b> one command starts everything locally; CI runs lint, tests, build and evals; Vercel publishes, at zero cost, the site, the API as a Python function and a daily collection cron, with the database on Neon Postgres."
         ] }
       ],
       images: [
