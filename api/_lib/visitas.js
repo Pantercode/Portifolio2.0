@@ -1,41 +1,117 @@
-// Armazenamento das visitas (Upstash Redis via REST, sem dependências).
-// Na Vercel: Storage > Upstash Redis > Connect. A integração cria KV_REST_API_URL e KV_REST_API_TOKEN.
+// Armazenamento das visitas num arquivo CSV privado no Vercel Blob (visitas/visitas.csv).
+// Cada visita entra como uma linha avulsa em visitas/visitas-novas/ e é juntada ao CSV principal quando o painel abre.
+// Na Vercel: Storage > Blob (acesso privado) conectado ao projeto cria BLOB_READ_WRITE_TOKEN.
+// O arquivo não tem link público: só estas funções do servidor leem e gravam.
 // Arquivos em api/ que começam com "_" não viram rotas.
 
-export const CHAVE = "portfolio:visitas";
-export const MAX_REGISTROS = 20000;
-export const RETENCAO_DIAS = 365; // registros mais antigos são ignorados e somem com o limite da lista
+import { get, head, put, del, list, BlobPreconditionFailedError, BlobNotFoundError } from "@vercel/blob";
 
-const url = () => process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "";
-const token = () => process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "";
-export const configurado = () => Boolean(url() && token());
+export const RETENCAO_DIAS = 365;   // linhas mais antigas saem do arquivo na próxima gravação
+export const MAX_LINHAS = 20000;
+const CAMINHO = () => process.env.VISITAS_CSV || "visitas/visitas.csv";
+const COLUNAS = ["data_hora_utc", "dia", "horario", "tipo", "sessao", "origem", "site_origem", "idioma", "aparelho", "dominio"];
+const TIPO = { v: "visita", d: "dominio", x: "excluir" };
+const TIPO_INV = { visita: "v", dominio: "d", excluir: "x" };
+const TZ = "America/Sao_Paulo";
+const fmtDia = new Intl.DateTimeFormat("pt-BR", { timeZone: TZ, day: "2-digit", month: "2-digit", year: "numeric" });
+const fmtHora = new Intl.DateTimeFormat("pt-BR", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
-async function pipeline(comandos) {
-  const r = await fetch(url().replace(/\/$/, "") + "/pipeline", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token()}`, "Content-Type": "application/json" },
-    body: JSON.stringify(comandos)
-  });
-  if (!r.ok) throw new Error(`Redis respondeu ${r.status}`);
-  const out = await r.json();
-  const erro = out.find(x => x && x.error);
-  if (erro) throw new Error(erro.error);
-  return out.map(x => x.result);
+export const configurado = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+
+const campo = v => String(v ?? "").replace(/[",\r\n]/g, " ").trim(); // os valores já vêm validados; isso só garante o CSV
+
+function linhaDe(r) {
+  const d = new Date(r.t);
+  return [r.t, fmtDia.format(d), fmtHora.format(d), TIPO[r.k] || r.k, r.sid || "", r.o || "", r.r || "", r.l || "",
+    r.k === "v" ? (r.m ? "celular" : "computador") : "", r.dom || ""].map(campo).join(",");
 }
 
+function registroDe(linha) {
+  const c = linha.split(",");
+  return { t: c[0], k: TIPO_INV[c[3]] || c[3], sid: c[4] || null, o: c[5] || undefined, r: c[6] || null,
+    l: c[7] || undefined, m: c[8] === "celular", dom: c[9] || undefined };
+}
+
+const naoExiste = e => e instanceof BlobNotFoundError || /not.?found|404/i.test(String(e?.message));
+
+async function lerArquivo() {
+  let info;
+  try { info = await head(CAMINHO()); } catch (e) { if (naoExiste(e)) return { texto: "", etag: null }; throw e; }
+  const res = await get(info.url, { access: "private", useCache: false });
+  if (!res || res.statusCode !== 200) return { texto: "", etag: null };
+  // A ETag vem do head: no download de arquivos maiores ela chega "fraca" (W/"...") e o ifMatch recusaria.
+  return { texto: await new Response(res.stream).text(), etag: info.etag };
+}
+
+const linhasDe = texto => texto.split(/\r?\n/).slice(1).filter(Boolean);
+const limite = () => Date.now() - RETENCAO_DIAS * 864e5;
+const NOVAS = () => CAMINHO().replace(/\.csv$/, "") + "-novas/"; // ex.: visitas/visitas-novas/
+const OPCOES = { access: "private", contentType: "text/csv; charset=utf-8", addRandomSuffix: false, cacheControlMaxAge: 60 };
+const conflito = e => e instanceof BlobPreconditionFailedError || /precondition|already exists|412|409/i.test(String(e?.message));
+
+// Cada visita é gravada como uma linha CSV própria em visitas/visitas-novas/ (nunca há duas gravações no mesmo arquivo).
 export async function gravar(registro) {
-  await pipeline([["LPUSH", CHAVE, JSON.stringify(registro)], ["LTRIM", CHAVE, 0, MAX_REGISTROS - 1]]);
+  const nome = `${registro.t.replace(/[:.]/g, "-")}-${registro.sid || "x"}-${Math.random().toString(36).slice(2, 8)}.csv`;
+  await put(NOVAS() + nome, linhaDe(registro) + "\n", OPCOES);
+}
+
+async function listarNovas() {
+  const blobs = [];
+  let cursor;
+  do {
+    const r = await list({ prefix: NOVAS(), limit: 1000, cursor });
+    blobs.push(...r.blobs); cursor = r.hasMore ? r.cursor : undefined;
+  } while (cursor);
+  return blobs;
+}
+
+// Junta as linhas novas no arquivo principal (visitas/visitas.csv), tira as mais antigas que a retenção e apaga as avulsas.
+async function consolidar() {
+  const novas = await listarNovas();
+  if (!novas.length) return;
+  const textos = [];
+  for (let i = 0; i < novas.length; i += 25) {
+    textos.push(...await Promise.all(novas.slice(i, i + 25).map(async b => {
+      const r = await get(b.url, { access: "private", useCache: false });
+      return r && r.statusCode === 200 ? (await new Response(r.stream).text()).trim() : "";
+    })));
+  }
+  let ultimoErro;
+  for (let tentativa = 0; tentativa < 4; tentativa++) {
+    const { texto, etag } = await lerArquivo();
+    const corte = limite();
+    const linhas = [...linhasDe(texto), ...textos.filter(Boolean)]
+      .filter(l => Date.parse(l.slice(0, l.indexOf(","))) >= corte)
+      .sort((a, b) => a.slice(0, 24).localeCompare(b.slice(0, 24)));
+    const csv = [COLUNAS.join(","), ...linhas.slice(-MAX_LINHAS)].join("\n") + "\n";
+    try {
+      await put(CAMINHO(), csv, { ...OPCOES, ...(etag ? { ifMatch: etag } : { allowOverwrite: false }) });
+      for (let i = 0; i < novas.length; i += 500) await del(novas.slice(i, i + 500).map(b => b.url));
+      return;
+    } catch (e) {
+      if (!conflito(e)) throw e;
+      ultimoErro = e;
+      await new Promise(r => setTimeout(r, 150 + Math.random() * 350));
+    }
+  }
+  throw new Error("Não foi possível consolidar o CSV agora: " + (ultimoErro?.message || ""));
 }
 
 export async function ler() {
-  const [lista] = await pipeline([["LRANGE", CHAVE, 0, -1]]);
-  const limite = Date.now() - RETENCAO_DIAS * 864e5;
-  return (lista || []).map(s => { try { return JSON.parse(s); } catch { return null; } })
-    .filter(r => r && Date.parse(r.t) >= limite);
+  await consolidar();
+  const corte = limite();
+  return linhasDe((await lerArquivo()).texto).map(registroDe).filter(r => r.t && Date.parse(r.t) >= corte);
+}
+
+export async function lerCsv() {
+  await consolidar();
+  return (await lerArquivo()).texto;
 }
 
 export async function apagarTudo() {
-  await pipeline([["DEL", CHAVE]]);
+  const novas = await listarNovas();
+  for (let i = 0; i < novas.length; i += 500) await del(novas.slice(i, i + 500).map(b => b.url));
+  try { await del(CAMINHO()); } catch (e) { if (!(e instanceof BlobNotFoundError)) throw e; }
 }
 
 export function lerCorpo(req) {

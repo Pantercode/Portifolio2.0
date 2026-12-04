@@ -145,5 +145,16 @@
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
 
+  // O arquivo exatamente como está guardado no servidor (visitas/visitas.csv), com todas as linhas.
+  $("csvBruto").onclick = async () => {
+    try {
+      const { csv } = await chamar({ acao: "csv", token });
+      if (!csv) { $("msg").textContent = "O arquivo ainda está vazio."; return; }
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
+      a.download = "visitas.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    } catch (err) { tratarErro(err); }
+  };
+
   if (token) { mostrarPainel(true); carregar(); } else { $("senha").focus(); }
 })();

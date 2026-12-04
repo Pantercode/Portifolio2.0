@@ -68,9 +68,14 @@ por 365 dias. Quem ativa o Global Privacy Control / Do Not Track não é registr
 
 O painel fica em `/gestao` (botão "Gestão" no rodapé) e só abre com a senha, conferida no servidor.
 
+Os dados ficam num **arquivo CSV privado** no Vercel Blob: `visitas/visitas.csv` (colunas `data_hora_utc, dia,
+horario, tipo, sessao, origem, site_origem, idioma, aparelho, dominio`, horário de Brasília). Cada visita é gravada
+como uma linha avulsa em `visitas/visitas-novas/` e entra no CSV principal quando o painel é aberto, assim visitas
+simultâneas nunca se sobrescrevem. O painel baixa o CSV do período ou o arquivo completo.
+
 Para ligar na Vercel:
-1. **Storage → Create Database → Upstash Redis** (plano grátis) → conecte ao projeto. A Vercel cria
-   `KV_REST_API_URL` e `KV_REST_API_TOKEN` sozinha.
+1. **Storage → Create → Blob**, com acesso **privado**, conectado ao projeto. A Vercel cria `BLOB_READ_WRITE_TOKEN`
+   sozinha. (Pelo terminal: `vercel blob create-store portfolio-visitas --access private --yes`.)
 2. Em **Settings → Environment Variables**, adicione:
    - `ADMIN_PASSWORD` = a senha da página de gestão (8+ caracteres).
    - `EXCLUIR_EMAILS` = seu e-mail (ou vários, separados por vírgula). Quem digitar um desses no cartão
@@ -80,7 +85,7 @@ Para ligar na Vercel:
 LinkedIn é detectado pela página de origem e pelo navegador interno do app. Para garantir, use links com
 `?utm_source=linkedin` nos posts e no perfil (ex.: `https://seusite.vercel.app/?utm_source=linkedin`).
 
-Arquivos: `api/visita.js` (registro), `api/gestao.js` (login e dados), `api/_lib/visitas.js` (banco),
+Arquivos: `api/visita.js` (registro), `api/gestao.js` (login e dados), `api/_lib/visitas.js` (CSV no Blob),
 `assets/visitas.js` (registro e cartão), `gestao.html` + `assets/gestao.js` (painel).
 
 ## Base de conhecimento da IA
