@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Gestão · Visitantes do portfólio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/gestao.css" />
+</head>
+<body class="gestao">
+  <div class="bg"><div class="bg-grid"></div></div>
+
+  <header class="g-top">
+    <a class="g-back" href="index.html">&larr; Portfólio</a>
+    <h1>Gestão <span>· visitantes</span></h1>
+    <div class="g-actions" id="acoes" hidden>
+      <select id="periodo" aria-label="Período">
+        <option value="7">Últimos 7 dias</option>
+        <option value="30" selected>Últimos 30 dias</option>
+        <option value="90">Últimos 90 dias</option>
+        <option value="365">Últimos 12 meses</option>
+      </select>
+      <button type="button" id="atualizar">Atualizar</button>
+      <button type="button" id="csv">Exportar CSV</button>
+      <button type="button" id="sair" class="ghost">Sair</button>
+    </div>
+  </header>
+
+  <main class="g-main">
+    <form class="g-login" id="login" autocomplete="off">
+      <h2>Área restrita</h2>
+      <p class="muted">Somente a gestão do portfólio tem acesso.</p>
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" autocomplete="current-password" required />
+      <button type="submit">Entrar</button>
+      <p class="g-msg" id="msgLogin" role="alert"></p>
+    </form>
+
+    <div id="painel" hidden>
+      <p class="g-msg" id="msg" role="status"></p>
+
+      <div class="g-kpis" id="kpis"></div>
+
+      <section class="g-card">
+        <h2>Empresas e domínios</h2>
+        <p class="muted">Domínios dos e-mails que os visitantes escolheram informar. O e-mail completo nunca é salvo.</p>
+        <div class="g-table"><table id="tDominios"></table></div>
+      </section>
+
+      <section class="g-card">
+        <h2>Origem das visitas</h2>
+        <div class="g-table"><table id="tOrigens"></table></div>
+      </section>
+
+      <section class="g-card">
+        <h2>Visitas por dia e horário</h2>
+        <p class="muted">Horário de Brasília. Mostra as 300 mais recentes do período; o CSV traz todas.</p>
+        <div class="g-table"><table id="tVisitas"></table></div>
+      </section>
+
+      <section class="g-card g-lgpd">
+        <h2>Privacidade (LGPD)</h2>
+        <p class="muted">São guardados só a data e o horário, a origem (LinkedIn, Google, direto...), o site de origem, o idioma, se foi celular e, quando o visitante informa, o domínio do e-mail. Sem nome, sem IP, sem cookies. Os registros valem por <span id="retencao">365</span> dias. Seus próprios acessos não entram na contagem.</p>
+        <button type="button" id="apagar" class="danger">Apagar todos os dados de visitas</button>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/gestao.js"></script>
+</body>
+</html>

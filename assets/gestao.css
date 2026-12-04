@@ -1,0 +1,52 @@
+/* Página de gestão (gestao.html) */
+.gestao{min-height:100vh}
+.g-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px;padding:16px clamp(16px,4vw,48px);
+  background:linear-gradient(180deg,rgba(1,8,2,.92),rgba(1,8,2,.6));backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.g-top h1{font-size:20px}
+.g-top h1 span{color:var(--muted);font-weight:500}
+.g-back{color:var(--muted);text-decoration:none;font-size:14px}
+.g-back:hover{color:var(--teal)}
+.g-actions{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
+.g-actions[hidden]{display:none}
+.gestao button,.gestao select{font:600 13px var(--sans);padding:9px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);cursor:pointer}
+.gestao button:hover{border-color:var(--teal)}
+.gestao button.ghost{background:none;color:var(--muted)}
+.gestao button.danger{border-color:rgba(255,210,63,.4);color:var(--gold);background:none}
+.gestao button:disabled{opacity:.6;cursor:wait}
+
+.g-main{max-width:1180px;margin:0 auto;padding:28px clamp(16px,4vw,48px) 64px}
+.g-login{max-width:380px;margin:9vh auto 0;padding:28px;background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);display:flex;flex-direction:column;gap:10px}
+.g-login[hidden]{display:none}
+.g-login h2{font-size:22px}
+.g-login p{margin:0 0 6px}
+.g-login label{font-size:13px;color:var(--muted)}
+.g-login input{padding:11px 13px;border-radius:12px;border:1px solid var(--line2);background:rgba(0,0,0,.35);color:var(--text);font:inherit}
+.g-login input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,255,65,.15)}
+.g-login button[type=submit]{background:var(--teal);color:#021204;border:0;margin-top:6px;padding:11px}
+.g-msg{min-height:1.2em;margin:0;color:var(--gold);font-size:14px}
+
+.g-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 18px}
+.g-kpi{padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.g-kpi b{display:block;font:700 30px/1.1 var(--display)}
+.g-kpi span{color:var(--muted);font-size:13px}
+.g-kpi small{display:block;color:var(--teal);font:500 12px var(--mono);margin-top:4px}
+
+.g-card{padding:20px;margin-bottom:16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.g-card h2{font-size:17px;margin-bottom:4px}
+.g-card > p{margin:0 0 12px;font-size:13.5px}
+.g-table{overflow-x:auto}
+.g-table table{width:100%;border-collapse:collapse;font-size:13.5px}
+.g-table th{text-align:left;font:500 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap}
+.g-table td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.g-table td.num,.g-table th.num{text-align:right;font-variant-numeric:tabular-nums}
+.g-table .vazio{color:var(--muted);white-space:normal}
+.g-tag{display:inline-block;padding:2px 9px;border-radius:999px;font:500 11.5px var(--mono);border:1px solid var(--line2);color:var(--muted)}
+.g-tag.linkedin{color:#7cc4ff;border-color:rgba(124,196,255,.4)}
+.g-tag.corp{color:var(--teal);border-color:rgba(0,255,65,.35)}
+.g-lgpd .danger{margin-top:4px}
+
+@media (max-width:820px){
+  .g-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g-actions{margin-left:0;width:100%}
+  .g-actions select{flex:1 1 100%}
+}

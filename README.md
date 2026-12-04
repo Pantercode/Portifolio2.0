@@ -59,6 +59,30 @@ com limite de 20 perguntas a cada 10 minutos por visitante.
 Sem a chave (ou ao abrir o site localmente), o chat funciona em **modo demonstração**:
 ele busca nos projetos e devolve links, sem IA.
 
+## Visitantes e área de gestão (`/gestao`)
+
+O site registra cada visita (uma por sessão) com **dia e horário, origem** (LinkedIn, Google, GitHub, direto,
+outros sites), idioma e se foi pelo celular. Um cartão opcional pede o e-mail profissional e o servidor guarda
+**só o domínio** (ex.: `empresa.com.br`). Não grava nome, IP, e-mail completo nem cookies; os registros valem
+por 365 dias. Quem ativa o Global Privacy Control / Do Not Track não é registrado.
+
+O painel fica em `/gestao` (botão "Gestão" no rodapé) e só abre com a senha, conferida no servidor.
+
+Para ligar na Vercel:
+1. **Storage → Create Database → Upstash Redis** (plano grátis) → conecte ao projeto. A Vercel cria
+   `KV_REST_API_URL` e `KV_REST_API_TOKEN` sozinha.
+2. Em **Settings → Environment Variables**, adicione:
+   - `ADMIN_PASSWORD` = a senha da página de gestão (8+ caracteres).
+   - `EXCLUIR_EMAILS` = seu e-mail (ou vários, separados por vírgula). Quem digitar um desses no cartão
+     não é contado, e aquele navegador deixa de contar. Entrar em `/gestao` também desliga a contagem no navegador.
+3. **Redeploy.**
+
+LinkedIn é detectado pela página de origem e pelo navegador interno do app. Para garantir, use links com
+`?utm_source=linkedin` nos posts e no perfil (ex.: `https://seusite.vercel.app/?utm_source=linkedin`).
+
+Arquivos: `api/visita.js` (registro), `api/gestao.js` (login e dados), `api/_lib/visitas.js` (banco),
+`assets/visitas.js` (registro e cartão), `gestao.html` + `assets/gestao.js` (painel).
+
 ## Base de conhecimento da IA
 
 A IA responde usando `assets/data.js` (projetos, trajetória, certificações) **e** `api/_knowledge/linkedin.md`
