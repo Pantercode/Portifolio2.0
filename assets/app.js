@@ -179,8 +179,11 @@
   let state = { cat: "all", q: "", sel: null };
   const catsEl = $("#cats");
   function renderCats() {
-    const items = [{ id: "all", label: L("Todos os projetos", "All projects"), n: P.length }, { id: "live", label: L("Agentes IA · Python · JavaScript", "AI Agents · Python · JavaScript"), n: liveCount },
-      ...D.categories.filter(c => !c.hidden).map(c => ({ id: c.id, label: c.label, n: P.filter(p => p.cat === c.id).length }))];
+    // "Todos os projetos" fica no topo; as demais áreas seguem em ordem alfabética (no idioma da página).
+    const areas = [{ id: "live", label: L("Agentes IA · Python · JavaScript", "AI Agents · Python · JavaScript"), n: liveCount },
+      ...D.categories.filter(c => !c.hidden).map(c => ({ id: c.id, label: c.label, n: P.filter(p => p.cat === c.id).length }))]
+      .sort((a, b) => a.label.localeCompare(b.label, window.LANG === "en" ? "en" : "pt-BR", { sensitivity: "base" }));
+    const items = [{ id: "all", label: L("Todos os projetos", "All projects"), n: P.length }, ...areas];
     catsEl.innerHTML = items.map(c => `<button class="cat ${state.cat === c.id && !state.q ? "active" : ""}" data-cat="${c.id}" type="button"><span class="n">${c.n}</span><span class="l">${esc(c.label)}${c.sub ? `<small class="cat-sub">${esc(c.sub)}</small>` : ""}</span></button>`).join("");
     $$(".cat", catsEl).forEach(b => b.addEventListener("click", () => selectCat(b.dataset.cat)));
   }
