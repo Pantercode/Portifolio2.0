@@ -63,6 +63,7 @@ window.PORTFOLIO_EN = {
 
   categories: {
     web: "Web Applications",
+    visao: "Computer Vision",
     appscript: "AI Agents · Apps Script",
     "agentes-py-js": "AI Agents · Python · JavaScript"
   },
@@ -73,6 +74,7 @@ window.PORTFOLIO_EN = {
     "Arquitetura Medalhão": "Medallion Architecture",
     "Agentes de IA": "AI Agents",
     "Busca híbrida": "Hybrid search",
+    "Visão multimodal": "Multimodal vision",
     "API pública": "Public API",
     "Finanças": "Finance",
     "Séries temporais": "Time series",
@@ -397,6 +399,56 @@ window.PORTFOLIO_EN = {
         "Worker app on iPhone: assistant, gigs, negotiation, digital ID and help",
         "The same app on Android, built from the same code with Expo",
         "The business portal on a phone, in one column with a bottom menu"
+      ]
+    },
+
+    /* ===================== COMPUTER VISION ===================== */
+    "leitor-expressoes": {
+      title: "Expression Reader · In-Browser Computer Vision with Multimodal AI",
+      subtitle: "Expression, gaze, gestures and objects read from the webcam in real time with MediaPipe, and any object identified by Gemini",
+      summary: "An app that reads, live from the webcam, the <b>facial expression</b>, the <b>gaze direction</b>, <b>hands and gestures</b> and the <b>objects</b> in view. All the computer vision runs <b>in the browser itself</b> with <b>MediaPipe</b> (WebAssembly + GPU): the video never leaves the device. When the person shows something new, a single photo goes to <b>Gemini</b>, which identifies <b>any object</b> and returns its name, details and position as JSON. It works on desktop, tablet and phone, and there's also a desktop version in <b>Python with OpenCV</b>.",
+      links: ["Web app (Open the Reader)", "GitHub repository"],
+      intro: ["Just click <b>Turn on camera</b>: within seconds the panel shows the expression, where the head and eyes are pointing, how often the person blinks, hand gestures and the objects in view. Hold a mug, a key or a book still in front of the camera and the AI tells you what it is."],
+      sections: [
+        { h: "What it reads", ul: [
+          "<b>Expression:</b> 52 <i>blendshapes</i> (facial muscles) compared against the person's own neutral face and smoothed over time.",
+          "<b>Gaze:</b> head yaw, pitch and roll in degrees and iris position, measured separately.",
+          "<b>Hands and gestures:</b> 21 points per hand; gestures come from rules based on distances between fingers.",
+          "<b>Objects:</b> 80 common categories marked live, plus any other object identified by Gemini.",
+          "<b>Attention:</b> blinks per minute, closed-eyes alert, attention percentage, multiple faces, a chart and an event log."
+        ] },
+        { h: "How gaze direction is calculated", ol: [
+          "<b>Measure:</b> yaw is the nose position between the sides of the face; pitch, between forehead and chin; eyes, the iris position inside the eye (points from the 478-point Face Mesh).",
+          "<b>Compare with calibration:</b> each measurement minus the average of the neutral face, so it works with the camera at any angle. An animated ring around the face guides calibration.",
+          "<b>Decide and stabilize:</b> past the threshold it becomes left, right, up or down; the value must hold for 450 ms before it's announced, so it doesn't flicker between directions."
+        ] },
+        { h: "Architecture", ul: [
+          "<b>On the device:</b> webcam → MediaPipe (face, hands, objects) → analysis (expression, gaze, gestures) → screen, panel and voice. The canvas is drawn mirrored and the panel updates 10 times per second.",
+          "<b>In the cloud, only when needed:</b> if the image is still and the scene changed, a 640 px photo goes to a Vercel serverless function, which calls Gemini Flash-Lite and returns, as JSON, the name, details and bounding box of each object.",
+          "<b>Python version:</b> the same logic in an OpenCV window, with MediaPipe on the CPU, voice via pyttsx3 and .mp4 recording."
+        ] },
+        { h: "AI cost under control", ul: [
+          "About <b>800 tokens per analysis</b>, with each call's usage logged on the server.",
+          "Cheapest model first (Flash-Lite) with automatic fallback, minimal reasoning and answers capped at 600 tokens.",
+          "Photo downscaled to 640 px at 80% JPEG; automatic identification limited to 4 per minute and 8 analyses per minute per visitor."
+        ] },
+        { h: "Privacy and security", ul: [
+          "The <b>video is processed on the device</b> and never stored; only one photo goes to the AI, when the person shows something or asks for an analysis.",
+          "The Gemini key stays on the server only; the function validates image size, allowed origin and a per-IP limit.",
+          "The AI is instructed not to identify the person or infer sensitive attributes."
+        ] },
+        { h: "Main Components", ul: [
+          "<b>public/app.js:</b> computer vision, drawing, voice, recording (.webm and .png) and AI calls.",
+          "<b>public/hero.js:</b> the 3D gyroscope on the opening screen, in Three.js.",
+          "<b>api/analyze.js:</b> serverless function that validates, rate-limits and calls Gemini.",
+          "<b>python/visao.py:</b> desktop version with OpenCV, MediaPipe and Gemini."
+        ] }
+      ],
+      images: [
+        "Opening screen on desktop, with the 3D gyroscope and the readings panel",
+        "Mobile version, with buttons in a grid",
+        "Features: expression, gaze, hands, objects, calibration, voice, recording and responsive layout",
+        "How gaze direction is calculated from face and iris landmarks"
       ]
     },
 

@@ -7,7 +7,7 @@
   const esc = (s = "") => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const strip = (s = "") => s.replace(/<[^>]+>/g, "");
   const catById = Object.fromEntries(D.categories.map(c => [c.id, c]));
-  const COLORS = { "agentes-py-js": "#f5e04a", powerbi: "#00ff41", looker: "#00ff41", metabase: "#00ff41", python: "#b6ff3b", iot: "#b6ff3b", web: "#3bd1ff",dbt: "#b6ff3b", "etl-ia": "#f5e04a", appscript: "#f5e04a", langchain: "#f5e04a", sql: "#ffd23f" };
+  const COLORS = { "agentes-py-js": "#f5e04a", powerbi: "#00ff41", looker: "#00ff41", metabase: "#00ff41", python: "#b6ff3b", iot: "#b6ff3b", web: "#3bd1ff", visao: "#8ccfff", dbt: "#b6ff3b", "etl-ia": "#f5e04a", appscript: "#f5e04a", langchain: "#f5e04a", sql: "#ffd23f" };
   const ICONS = {
     chart: '<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
     code: '<svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>',
@@ -16,6 +16,7 @@
     flow: '<svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 8l5 8M18 8l-5 8"/></svg>',
     layers: '<svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>',
     chip: '<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>',
+    eye: '<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
     globe: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>',
     grid: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
     img: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>'

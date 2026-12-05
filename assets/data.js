@@ -92,6 +92,7 @@ window.PORTFOLIO = {
     { id: "python", label: "Python", icon: "code" },
     { id: "iot", label: "IoT", icon: "chip" },
     { id: "web", label: "Aplicações Web", icon: "globe" },
+    { id: "visao", label: "Visão Computacional", icon: "eye" },
     { id: "sql", label: "SQL", icon: "db" },
     { id: "appscript", label: "Agentes de IA · Apps Script", icon: "spark" },
     { id: "langchain", label: "LangChain · JS · Gemini", icon: "spark" },
@@ -453,6 +454,61 @@ window.PORTFOLIO = {
         { src: "img/biko-3.jpg", cap: "App do colaborador no iPhone: assistente, bicos, negociação, identidade digital e ajuda" },
         { src: "img/biko-4.jpg", cap: "O mesmo app no Android, gerado do mesmo código com Expo" },
         { src: "img/biko-5.jpg", cap: "O portal das empresas no celular, em uma coluna com menu embaixo" }
+      ]
+    },
+
+    /* ===================== VISÃO COMPUTACIONAL ===================== */
+    {
+      id: "leitor-expressoes", cat: "visao", title: "Leitor de Expressões · Visão Computacional no Navegador com IA Multimodal",
+      subtitle: "Expressão, olhar, gestos e objetos lidos pela webcam em tempo real com MediaPipe, e qualquer objeto identificado pelo Gemini",
+      summary: "Aplicação que lê, ao vivo pela webcam, a <b>expressão do rosto</b>, a <b>direção do olhar</b>, as <b>mãos e gestos</b> e os <b>objetos</b> em cena. Toda a visão computacional roda <b>no próprio navegador</b> com <b>MediaPipe</b> (WebAssembly + GPU): o vídeo nunca sai do dispositivo. Quando a pessoa mostra algo diferente, uma única foto vai para o <b>Gemini</b>, que identifica <b>qualquer objeto</b> e devolve nome, detalhe e posição em JSON. Funciona no computador, tablet e celular, e tem uma versão desktop em <b>Python com OpenCV</b>.",
+      stack: ["JavaScript", "MediaPipe Tasks", "WebAssembly", "WebGL / GPU", "Face Landmarker", "Blendshapes", "Hand Landmarker", "Object Detection", "Google Gemini", "Visão multimodal", "Structured Output (JSON)", "Three.js", "Canvas API", "Web Speech API", "MediaRecorder", "Node.js", "Vercel Serverless", "Python", "OpenCV", "NumPy", "Pillow", "pyttsx3"],
+      live: true,
+      links: [
+        { label: "Aplicação web (Abrir o Leitor)", url: "https://leitor-de-expressoes.vercel.app/", primary: true },
+        { label: "Repositório no GitHub", url: "https://github.com/Pantercode/Visao_computacional_LLM" }
+      ],
+      intro: ["Basta clicar em <b>Ativar câmera</b>: em segundos o painel mostra a expressão, para onde a cabeça e os olhos apontam, quantas vezes a pessoa pisca, os gestos das mãos e os objetos à vista. Mostre uma caneca, uma chave ou um livro parado em frente à câmera e a IA diz o que é."],
+      sections: [
+        { h: "O que ele lê", ul: [
+          "<b>Expressão:</b> 52 <i>blendshapes</i> (músculos do rosto) comparados com o rosto neutro da própria pessoa e suavizados ao longo do tempo.",
+          "<b>Olhar:</b> giro, elevação e inclinação da cabeça em graus e posição da íris, medidos separadamente.",
+          "<b>Mãos e gestos:</b> 21 pontos por mão; os gestos saem de regras de distância entre os dedos.",
+          "<b>Objetos:</b> 80 categorias comuns marcadas ao vivo e qualquer outro objeto identificado pelo Gemini.",
+          "<b>Atenção:</b> piscadas por minuto, alerta de olhos fechados, percentual de atenção, vários rostos, gráfico e registro de eventos."
+        ] },
+        { h: "Como a direção do olhar é calculada", ol: [
+          "<b>Medir:</b> o giro é a posição do nariz entre as laterais do rosto; a elevação, entre testa e queixo; os olhos, a posição da íris dentro do olho (pontos do Face Mesh de 478 pontos).",
+          "<b>Comparar com a calibração:</b> cada medida menos a média do rosto neutro, então funciona com a câmera em qualquer ângulo. Um anel animado em volta do rosto guia a calibração.",
+          "<b>Decidir e estabilizar:</b> passou do limiar, vira esquerda, direita, cima ou baixo; o valor precisa se manter por 450 ms antes de ser anunciado, para não piscar entre direções."
+        ] },
+        { h: "Arquitetura", ul: [
+          "<b>No dispositivo:</b> webcam → MediaPipe (rosto, mãos, objetos) → análise (expressão, olhar, gestos) → tela, painel e voz. O canvas é desenhado espelhado e o painel atualiza 10 vezes por segundo.",
+          "<b>Na nuvem, só quando precisa:</b> se a imagem está parada e a cena mudou, uma foto de 640 px vai para uma função serverless na Vercel, que chama o Gemini Flash-Lite e devolve, em JSON, o nome, o detalhe e a caixa de cada objeto.",
+          "<b>Versão Python:</b> a mesma lógica em uma janela OpenCV, com MediaPipe na CPU, voz com pyttsx3 e gravação em .mp4."
+        ] },
+        { h: "Custo de IA sob controle", ul: [
+          "Cerca de <b>800 tokens por análise</b>, com o consumo de cada chamada registrado no servidor.",
+          "Modelo mais barato primeiro (Flash-Lite) com troca automática, raciocínio mínimo e resposta limitada a 600 tokens.",
+          "Foto reduzida para 640 px em JPEG 80%; identificação automática limitada a 4 por minuto e 8 análises por minuto por visitante."
+        ] },
+        { h: "Privacidade e segurança", ul: [
+          "O <b>vídeo é processado no dispositivo</b> e nunca é armazenado; só uma foto vai para a IA, quando a pessoa mostra algo ou pede uma análise.",
+          "A chave do Gemini fica só no servidor; a função valida tamanho da imagem, origem permitida e limite por IP.",
+          "A IA é instruída a não identificar a pessoa nem inferir atributos sensíveis."
+        ] },
+        { h: "Componentes Principais", ul: [
+          "<b>public/app.js:</b> visão computacional, desenho, voz, gravação (.webm e .png) e chamadas à IA.",
+          "<b>public/hero.js:</b> giroscópio 3D da tela de abertura em Three.js.",
+          "<b>api/analyze.js:</b> função serverless que valida, limita e chama o Gemini.",
+          "<b>python/visao.py:</b> versão desktop com OpenCV, MediaPipe e Gemini."
+        ] }
+      ],
+      images: [
+        { src: "img/visao-1.jpg", cap: "Tela de abertura no computador, com o giroscópio 3D e o painel de leituras" },
+        { src: "img/visao-2.jpg", cap: "Versão para celular, com os botões em grade" },
+        { src: "img/visao-3.png", cap: "Recursos: expressão, olhar, mãos, objetos, calibração, voz, gravação e layout responsivo" },
+        { src: "img/visao-4.png", cap: "Como a direção do olhar é calculada a partir dos pontos do rosto e da íris" }
       ]
     },
 
