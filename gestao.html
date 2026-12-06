@@ -48,6 +48,12 @@
       <div class="g-kpis" id="kpis"></div>
 
       <section class="g-card">
+        <h2>Empresas e redes</h2>
+        <p class="muted">Domínio da rede de onde cada visita veio, sem o visitante informar nada. Quem acessa da rede da empresa aparece com o domínio dela; de casa ou do 4G aparece o provedor de internet.</p>
+        <div class="g-table"><table id="tDominios"></table></div>
+      </section>
+
+      <section class="g-card">
         <h2>Visitas por dia</h2>
         <p class="muted">Horário de Brasília. "Do LinkedIn" conta quem chegou pelo site ou pelo app do LinkedIn.</p>
         <div class="g-table"><table id="tDias"></table></div>
@@ -66,7 +72,7 @@
 
       <section class="g-card g-lgpd">
         <h2>Privacidade (LGPD)</h2>
-        <p class="muted">São guardados só o dia e o horário, a origem (LinkedIn, Google, direto...), o site de origem, o idioma e se foi pelo celular. Sem nome, sem e-mail, sem IP, sem cookies. Os registros valem por <span id="retencao">365</span> dias. Seus próprios acessos não entram na contagem: entre nesta página uma vez em cada navegador ou abra o site com <code>?nao-contar</code> no fim do endereço.</p>
+        <p class="muted">São guardados só o dia e o horário, a origem (LinkedIn, Google, direto...), o site de origem, o idioma, se foi pelo celular e o domínio da rede (consultado no DNS a partir do IP, que é descartado na hora). Sem nome, sem e-mail, sem IP, sem cookies. Os registros valem por <span id="retencao">365</span> dias. Seus próprios acessos não entram na contagem: entre nesta página uma vez em cada navegador ou abra o site com <code>?nao-contar</code> no fim do endereço.</p>
         <button type="button" id="apagar" class="danger">Apagar todos os dados de visitas</button>
       </section>
     </div>

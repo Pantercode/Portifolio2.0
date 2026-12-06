@@ -4,6 +4,7 @@
 // O arquivo não tem link público: só estas funções do servidor leem e gravam.
 // Arquivos em api/ que começam com "_" não viram rotas.
 
+import { reverse } from "node:dns/promises";
 import { get, head, put, del, list, BlobPreconditionFailedError, BlobNotFoundError } from "@vercel/blob";
 
 export const RETENCAO_DIAS = 365;   // linhas mais antigas saem do arquivo na próxima gravação
@@ -146,6 +147,27 @@ export function origemDe({ ref = "", utm = "", ua = "" }) {
   if (u.includes("github") || /(^|\.)github\.(com|io)$/.test(r)) return "github";
   if (/(^|\.)(bing\.com|duckduckgo\.com|search\.yahoo\.com)$/.test(r)) return "busca";
   return "outro";
+}
+
+// Domínio da rede de onde a visita veio, pelo DNS reverso do IP (ex.: proxy.empresa.com.br -> empresa.com.br).
+// Consulta só o DNS, sem serviços de terceiros. O IP é usado apenas nesta consulta e nunca é gravado.
+// Em casa ou no 4G o resultado é o provedor de internet; o painel separa empresas de provedores.
+const SEGUNDO_NIVEL = new Set(["com", "net", "org", "gov", "edu", "mil", "co", "ac", "adv", "eng", "ind", "inf", "art", "tec", "coop", "ltd", "plc", "ne", "or", "go"]);
+const IP_PRIVADO = /^(10\.|127\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|::1$|f[cd][0-9a-f]{2}:|fe80:)/i;
+
+export function dominioRegistravel(host = "") {
+  const p = String(host).toLowerCase().replace(/\.$/, "").split(".").filter(Boolean);
+  if (p.length < 2 || p.some(x => !/^[a-z0-9-]+$/.test(x))) return "";
+  const n = p.at(-1).length === 2 && SEGUNDO_NIVEL.has(p.at(-2)) && p.length >= 3 ? 3 : 2;
+  return p.slice(-n).join(".").slice(0, 100);
+}
+
+export async function dominioDaRede(ip) {
+  if (!ip || ip === "anon" || IP_PRIVADO.test(ip)) return "";
+  try {
+    const nomes = await Promise.race([reverse(ip), new Promise(r => setTimeout(() => r([]), 1500))]);
+    return dominioRegistravel(nomes && nomes[0]);
+  } catch { return ""; }
 }
 
 export const limparHost = (s = "") => String(s).toLowerCase().replace(/[^a-z0-9.-]/g, "").slice(0, 100);

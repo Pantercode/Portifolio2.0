@@ -62,14 +62,15 @@ ele busca nos projetos e devolve links, sem IA.
 ## Visitantes e área de gestão (`/gestao`)
 
 O site registra cada visita (uma por sessão) com **dia e horário, origem** (LinkedIn, Google, GitHub, direto,
-outros sites), idioma e se foi pelo celular. Nada aparece na tela do visitante. Não grava nome, e-mail, IP nem
+outros sites), idioma, se foi pelo celular e o **domínio da rede** de onde veio (DNS reverso do IP: na rede de uma
+empresa aparece `empresa.com.br`; em casa ou no 4G, o provedor). O IP é descartado na hora. Nada aparece na tela do visitante. Não grava nome, e-mail, IP nem
 cookies; os registros valem por 365 dias. Quem ativa o Global Privacy Control / Do Not Track não é registrado.
 (Um site não consegue saber o e-mail de quem visita sem a pessoa digitar.)
 
 O painel fica em `/gestao` (botão "Gestão" no rodapé) e só abre com a senha, conferida no servidor.
 
 Os dados ficam num **arquivo CSV privado** no Vercel Blob: `visitas/visitas.csv` (colunas `data_hora_utc, dia,
-horario, tipo, sessao, origem, site_origem, idioma, aparelho, dominio`; `dominio` fica vazio, horário de Brasília). Cada visita é gravada
+horario, tipo, sessao, origem, site_origem, idioma, aparelho, dominio`; `dominio` é o domínio da rede, horário de Brasília). Cada visita é gravada
 como uma linha avulsa em `visitas/visitas-novas/` e entra no CSV principal quando o painel é aberto, assim visitas
 simultâneas nunca se sobrescrevem. O painel baixa o CSV do período ou o arquivo completo.
 

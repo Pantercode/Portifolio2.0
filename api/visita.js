@@ -1,8 +1,8 @@
 // Vercel Serverless Function · POST /api/visita
-// Registra uma visita anônima: dia e horário, origem, site de origem, idioma e tipo de aparelho.
-// Não recebe nem grava nome, e-mail ou IP.
+// Registra uma visita anônima: dia e horário, origem, site de origem, idioma, tipo de aparelho e o domínio
+// da rede de onde veio (DNS reverso). Não recebe nem grava nome, e-mail ou IP.
 
-import { configurado, gravar, lerCorpo, ipDe, limitador, origemDe, limparHost, ROBO } from "./_lib/visitas.js";
+import { configurado, gravar, lerCorpo, ipDe, limitador, origemDe, limparHost, dominioDaRede, ROBO } from "./_lib/visitas.js";
 
 const limite = limitador(40, 10 * 60 * 1000);
 const SID = /^[a-z0-9]{8,32}$/i;
@@ -30,7 +30,8 @@ export default async function handler(req, res) {
         o: origemDe({ ref, utm: String(b.utm || "").slice(0, 60), ua }),
         r: ref || null,
         l: b.lang === "en" ? "en" : "pt",
-        m: Boolean(b.mobile)
+        m: Boolean(b.mobile),
+        dom: (await dominioDaRede(ip)) || undefined // só o domínio da rede; o IP não é gravado
       });
       return res.status(204).end();
     }
