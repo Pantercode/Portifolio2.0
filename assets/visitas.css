@@ -3,23 +3,3 @@
 .gestao-link{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-decoration:none;
   padding:4px 10px;border:1px solid var(--line);border-radius:999px;transition:color .2s,border-color .2s}
 .gestao-link:hover{color:var(--teal);border-color:var(--line2)}
-
-/* Cartão opcional do e-mail (assets/visitas.js) */
-.vis-card{position:fixed;right:18px;bottom:18px;z-index:45;width:min(340px,calc(100vw - 36px));padding:18px 18px 14px;
-  background:var(--panel2);border:1px solid var(--line2);border-radius:var(--r);backdrop-filter:blur(14px);
-  box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 24px rgba(0,255,65,.08);
-  opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s;pointer-events:none}
-.vis-card.on{opacity:1;transform:none;pointer-events:auto}
-.vis-h{display:block;font-family:var(--display);font-size:16px;margin:0 26px 6px 0}
-.vis-p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.5}
-.vis-p b{color:var(--text)}
-.vis-f{display:flex;gap:8px}
-.vis-f input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:rgba(0,0,0,.35);color:var(--text);font:inherit;font-size:14px}
-.vis-f input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,255,65,.15)}
-.vis-card.err .vis-f input{border-color:var(--gold)}
-.vis-f button{padding:10px 14px;border-radius:12px;border:0;background:var(--teal);color:#021204;font:600 14px var(--sans);cursor:pointer}
-.vis-f button:disabled{opacity:.6;cursor:wait}
-.vis-s{display:block;margin-top:9px;color:var(--dim);font-size:11.5px}
-.vis-x{position:absolute;top:8px;right:10px;width:30px;height:30px;border:0;border-radius:50%;background:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
-.vis-x:hover{color:var(--text);background:rgba(255,255,255,.06)}
-@media (max-width:820px){.vis-card{right:12px;left:12px;bottom:76px;width:auto}}

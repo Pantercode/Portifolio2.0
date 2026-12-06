@@ -3,8 +3,6 @@
   const $ = id => document.getElementById(id);
   const API = "/api/gestao";
   const TZ = "America/Sao_Paulo";
-  const PESSOAIS = new Set(["gmail.com", "googlemail.com", "hotmail.com", "hotmail.com.br", "outlook.com", "outlook.com.br", "live.com", "msn.com",
-    "yahoo.com", "yahoo.com.br", "icloud.com", "me.com", "bol.com.br", "uol.com.br", "terra.com.br", "ig.com.br", "proton.me", "protonmail.com", "aol.com"]);
   const ORIGENS = { linkedin: "LinkedIn", google: "Google", github: "GitHub", busca: "Outros buscadores", direto: "Direto (link ou digitado)", outro: "Outros sites" };
 
   const fmtDia = new Intl.DateTimeFormat("pt-BR", { timeZone: TZ, day: "2-digit", month: "2-digit", year: "numeric" });
@@ -69,17 +67,12 @@
     } catch (err) { tratarErro(err); }
   }
 
-  // Junta visitas e domínios do mesmo acesso (sid) e tira os acessos marcados como do dono do site.
+  // Visitas do período escolhido, mais recentes primeiro (ignora acessos antigos marcados como do dono do site).
   function dadosDoPeriodo() {
-    const dias = Number($("periodo").value);
-    const desde = Date.now() - dias * 864e5;
+    const desde = Date.now() - Number($("periodo").value) * 864e5;
     const excluidos = new Set(registros.filter(r => r.k === "x" && r.sid).map(r => r.sid));
-    const noPeriodo = registros.filter(r => Date.parse(r.t) >= desde && !(r.sid && excluidos.has(r.sid)));
-    const visitas = noPeriodo.filter(r => r.k === "v").sort((a, b) => b.t.localeCompare(a.t));
-    const dominios = noPeriodo.filter(r => r.k === "d");
-    const domPorSid = new Map(dominios.filter(d => d.sid).map(d => [d.sid, d.dom]));
-    visitas.forEach(v => { v.dom = v.sid ? domPorSid.get(v.sid) || "" : ""; });
-    return { visitas, dominios };
+    return registros.filter(r => r.k === "v" && Date.parse(r.t) >= desde && !(r.sid && excluidos.has(r.sid)))
+      .sort((a, b) => b.t.localeCompare(a.t));
   }
 
   function tabela(el, cabecalho, linhas, vazio) {
@@ -90,54 +83,48 @@
   const tagOrigem = o => `<span class="g-tag ${o === "linkedin" ? "linkedin" : ""}">${esc(ORIGENS[o] || o)}</span>`;
 
   function desenhar() {
-    const { visitas, dominios } = dadosDoPeriodo();
+    const visitas = dadosDoPeriodo();
     const total = visitas.length;
     const linkedin = visitas.filter(v => v.o === "linkedin").length;
     const celular = visitas.filter(v => v.m).length;
-
-    // domínios agregados
-    const agg = new Map();
-    dominios.forEach(d => {
-      const a = agg.get(d.dom) || { dom: d.dom, n: 0, li: false, primeiro: d.t, ultimo: d.t };
-      a.n++; a.li = a.li || d.o === "linkedin";
-      if (d.t < a.primeiro) a.primeiro = d.t; if (d.t > a.ultimo) a.ultimo = d.t;
-      agg.set(d.dom, a);
-    });
-    const listaDom = [...agg.values()].sort((a, b) => b.ultimo.localeCompare(a.ultimo));
-    const corporativos = listaDom.filter(d => !PESSOAIS.has(d.dom)).length;
+    const hojeTxt = dia(new Date().toISOString());
+    const hoje = visitas.filter(v => dia(v.t) === hojeTxt).length;
 
     $("kpis").innerHTML = [
       [total, "Visitas", ""],
       [linkedin, "Vieram do LinkedIn", pct(linkedin, total) + " das visitas"],
-      [corporativos, "Empresas (domínios corporativos)", `${listaDom.length} domínio(s) no total`],
+      [hoje, "Visitas hoje", hojeTxt],
       [pct(celular, total), "Pelo celular", `${total - celular} pelo computador`]
     ].map(([v, l, s]) => `<div class="g-kpi"><b>${v}</b><span>${l}</span>${s ? `<small>${s}</small>` : ""}</div>`).join("");
 
-    tabela($("tDominios"), [["Domínio"], ["Tipo"], ["Vezes", "num"], ["Veio do LinkedIn"], ["Primeira vez"], ["Última vez"]],
-      listaDom.map(d => `<tr><td><b>${esc(d.dom)}</b></td>
-        <td>${PESSOAIS.has(d.dom) ? `<span class="g-tag">pessoal</span>` : `<span class="g-tag corp">corporativo</span>`}</td>
-        <td class="num">${d.n}</td><td>${d.li ? `<span class="g-tag linkedin">sim</span>` : "não"}</td>
-        <td>${dia(d.primeiro)} ${hora(d.primeiro)}</td><td>${dia(d.ultimo)} ${hora(d.ultimo)}</td></tr>`),
-      "Nenhum visitante informou o e-mail neste período.");
+    // resumo por dia (mais recente primeiro)
+    const porDia = new Map();
+    visitas.forEach(v => {
+      const d = dia(v.t), a = porDia.get(d) || { d, sem: diaSemana(v.t), n: 0, li: 0, primeira: v.t, ultima: v.t };
+      a.n++; if (v.o === "linkedin") a.li++;
+      if (v.t < a.primeira) a.primeira = v.t; if (v.t > a.ultima) a.ultima = v.t;
+      porDia.set(d, a);
+    });
+    tabela($("tDias"), [["Dia"], ["Semana"], ["Visitas", "num"], ["Do LinkedIn", "num"], ["Primeira"], ["Última"]],
+      [...porDia.values()].map(a => `<tr><td><b>${a.d}</b></td><td>${a.sem}</td><td class="num">${a.n}</td>
+        <td class="num">${a.li ? `<span class="g-tag linkedin">${a.li}</span>` : "0"}</td><td>${hora(a.primeira)}</td><td>${hora(a.ultima)}</td></tr>`),
+      "Nenhuma visita neste período.");
 
     const porOrigem = Object.keys(ORIGENS).map(o => [o, visitas.filter(v => v.o === o).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
     tabela($("tOrigens"), [["Origem"], ["Visitas", "num"], ["%", "num"]],
       porOrigem.map(([o, n]) => `<tr><td>${tagOrigem(o)}</td><td class="num">${n}</td><td class="num">${pct(n, total)}</td></tr>`),
       "Nenhuma visita neste período.");
 
-    tabela($("tVisitas"), [["Dia"], ["Semana"], ["Horário"], ["Origem"], ["Site de origem"], ["Idioma"], ["Aparelho"], ["Domínio"]],
+    tabela($("tVisitas"), [["Dia"], ["Semana"], ["Horário"], ["Origem"], ["Site de origem"], ["Idioma"], ["Aparelho"]],
       visitas.slice(0, 300).map(v => `<tr><td>${dia(v.t)}</td><td>${diaSemana(v.t)}</td><td>${hora(v.t)}</td><td>${tagOrigem(v.o)}</td>
-        <td>${esc(v.r || "–")}</td><td>${v.l === "en" ? "Inglês" : "Português"}</td><td>${v.m ? "Celular" : "Computador"}</td><td>${esc(v.dom || "–")}</td></tr>`),
+        <td>${esc(v.r || "–")}</td><td>${v.l === "en" ? "Inglês" : "Português"}</td><td>${v.m ? "Celular" : "Computador"}</td></tr>`),
       "Nenhuma visita neste período.");
   }
 
   $("csv").onclick = () => {
-    const { visitas, dominios } = dadosDoPeriodo();
-    const linhas = [["Dia", "Horário", "Origem", "Site de origem", "Idioma", "Aparelho", "Domínio"]];
-    visitas.forEach(v => linhas.push([dia(v.t), hora(v.t), ORIGENS[v.o] || v.o, v.r || "", v.l === "en" ? "Inglês" : "Português", v.m ? "Celular" : "Computador", v.dom || ""]));
-    // domínios enviados em acessos sem visita registrada no período (raro) também entram
-    const comVisita = new Set(visitas.map(v => v.dom).filter(Boolean));
-    dominios.filter(d => !comVisita.has(d.dom)).forEach(d => linhas.push([dia(d.t), hora(d.t), ORIGENS[d.o] || d.o, "", "", "", d.dom]));
+    const visitas = dadosDoPeriodo();
+    const linhas = [["Dia", "Semana", "Horário", "Origem", "Site de origem", "Idioma", "Aparelho"]];
+    visitas.forEach(v => linhas.push([dia(v.t), diaSemana(v.t), hora(v.t), ORIGENS[v.o] || v.o, v.r || "", v.l === "en" ? "Inglês" : "Português", v.m ? "Celular" : "Computador"]));
     const csv = "﻿" + linhas.map(l => l.map(c => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\r\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
