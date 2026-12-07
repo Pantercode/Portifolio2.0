@@ -92,6 +92,7 @@ window.PORTFOLIO = {
     { id: "python", label: "Python", icon: "code" },
     { id: "databricks", label: "Databricks", icon: "bricks" },
     { id: "kafka", label: "Kafka · Streaming", icon: "flow" },
+    { id: "beam", label: "Apache Beam", icon: "pipe" },
     { id: "iot", label: "IoT", icon: "chip" },
     { id: "web", label: "Aplicações Web", icon: "globe" },
     { id: "visao", label: "Visão Computacional", icon: "eye" },
@@ -804,7 +805,7 @@ window.PORTFOLIO = {
     },
 
     {
-      id: "gharchive-beam", cat: "python", title: "GH Archive · Pipeline Medalhão com Apache Beam, PySpark e DuckDB",
+      id: "gharchive-beam", cat: "beam", title: "GH Archive · Pipeline Medalhão com Apache Beam, PySpark e DuckDB",
       summary: "Pipeline de dados sobre os eventos públicos do GitHub (<a href=\"https://www.gharchive.org/\" target=\"_blank\" rel=\"noopener\">GH Archive</a>) em arquitetura medalhão até a camada <b>diamond</b>. A bronze usa <b>Apache Beam</b>, a silver usa <b>PySpark</b>, e a gold e a diamond rodam no <b>DuckDB</b> com procedures, dimensões <b>SCD tipo 2</b> e quality gates. A orquestração é do <b>Airflow 3</b>, a infraestrutura é provisionada por <b>Terraform</b> com esteira <b>CI/CD</b>, e um assistente <b>RAG</b> (Gemini) responde perguntas sobre os dados e sobre o próprio projeto.",
       stack: ["Python 3.12", "Apache Beam", "PySpark", "Java (JRE)", "DuckDB", "SQL", "Parquet", "Requests", "Pandas", "NumPy", "Apache Airflow 3", "PostgreSQL", "Docker", "Docker Compose", "Terraform", "Google Cloud (GCP)", "Cloud Storage", "Secret Manager", "Artifact Registry", "Workload Identity Federation", "GitHub Actions", "CI/CD", "Google Gemini (google-genai)", "RAG", "BM25", "Embeddings", "Texto-para-SQL", "Streamlit", "pytest", "Ruff"],
       links: [
