@@ -55,7 +55,7 @@
   /* ---------- image with graceful fallback ---------- */
   /* imagem com substituto desenhado caso o arquivo não exista/carregue */
   function imgHTML(src, alt, kind = "gallery", extra = "") {
-    return `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" data-kind="${kind}" data-extra="${esc(extra)}" onerror="window.__imgFail&&window.__imgFail(this)" />`;
+    return `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" data-kind="${kind}" data-extra="${esc(extra)}" />`;
   }
   const ABBR = { "PL-900": "PL-900", "DP-900": "DP-900", "AZ-900": "AZ-900", "Scrum": "SFPC", "Business Intelligence": "BIFPC", "Lean Six Sigma": "LSSWB", "Databricks Lakehouse": "LAKE", "Google Analytics": "GA" };
   const ISSUER_COLOR = { Microsoft: "#b6ff3b", CertiProf: "#00ff41", Databricks: "#d4ff3b", Google: "#f5e04a", Alura: "#00ff41" };
@@ -81,6 +81,12 @@
     const fig = img.closest("figure"); if (fig) fig.classList.add("no-img");
     img.outerHTML = fallbackHTML(kind, img.alt, img.dataset.extra);
   };
+  // Sem onerror="..." no HTML: a política de segurança (CSP) bloqueia scripts embutidos.
+  // Um único ouvinte na fase de captura pega a falha de qualquer imagem criada por imgHTML.
+  document.addEventListener("error", e => {
+    const t = e.target;
+    if (t && t.tagName === "IMG" && t.dataset.kind && t.isConnected) window.__imgFail(t);
+  }, true);
 
   /* ---------- background stars ---------- */
   (function stars() {
