@@ -20,7 +20,7 @@ window.PORTFOLIO = {
       { label: "GitHub", url: "https://github.com/Pantercode/" }
     ],
     // Contato direto: aparece numa linha abaixo das redes sociais e no rodapé.
-    contact: { whatsapp: "https://wa.me/553182602142?s=t", email: "marcelloliveirafull@gmail.com" },
+    contact: { whatsapp: "https://wa.me/553182602142?s=t" },
     skillsImage: "img/biografia-1.jpg",
     skillGroups: [
       // Só o que aparece em projeto do portfólio ou na trajetória profissional: cada item tem um exemplo para mostrar na entrevista.

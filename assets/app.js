@@ -459,56 +459,11 @@
   const soc = person.social.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${SOCIAL_ICON[s.label] || ""}${esc(s.label)}</a>`).join("");
   $("#social").innerHTML = soc;
 
-  // WhatsApp e e-mail. O e-mail (mailto) abre direto o programa de e-mail que o visitante já usa, com a mensagem endereçada.
+  // WhatsApp: aparece numa linha abaixo das redes sociais e no rodapé.
   const ct = person.contact || {};
-  const MAIL_ICON = '<svg viewBox="0 0 24 24" class="ico-mail"><path d="M3 5h18v14H3z"/><path d="M3 6l9 7 9-7"/></svg>';
-  function contactHTML() {
-    let h = "";
-    if (ct.whatsapp) h += `<a class="wa" href="${esc(ct.whatsapp)}" target="_blank" rel="noopener">${SOCIAL_ICON.WhatsApp}WhatsApp</a>`;
-    // href mailto fica como reserva caso o JavaScript não rode; o clique abre o formulário que envia direto.
-    if (ct.email) h += `<a class="mail" data-mail href="mailto:${esc(ct.email)}">${MAIL_ICON}E-mail</a>`;
-    return h;
-  }
+  const contactHTML = () => ct.whatsapp ? `<a class="wa" href="${esc(ct.whatsapp)}" target="_blank" rel="noopener">${SOCIAL_ICON.WhatsApp}WhatsApp</a>` : "";
   $("#contact").innerHTML = contactHTML();
   $("#socialFoot").innerHTML = soc + contactHTML();
-
-  /* ---------- FORMULÁRIO DE E-MAIL: o visitante escreve e o site envia (FormSubmit) ---------- */
-  const mbox = $("#mailbox"), mform = $("#mailForm"), mmsg = $("#mbMsg"), msend = $("#mbSend");
-  let mFoco = null;
-  function abrirMail(e) {
-    e.preventDefault(); mFoco = document.activeElement;
-    mmsg.textContent = ""; mmsg.className = "mb-msg"; msend.disabled = false; mform.hidden = false;
-    mbox.classList.add("open"); mbox.setAttribute("aria-hidden", "false");
-    setTimeout(() => mform.nome.focus(), 30);
-  }
-  function fecharMail() { mbox.classList.remove("open"); mbox.setAttribute("aria-hidden", "true"); if (mFoco && mFoco.focus) mFoco.focus(); }
-  $$("[data-mail]").forEach(a => a.addEventListener("click", abrirMail));
-  $("#mbClose").addEventListener("click", fecharMail);
-  mbox.addEventListener("click", e => { if (e.target === mbox) fecharMail(); });
-  addEventListener("keydown", e => { if (e.key === "Escape" && mbox.classList.contains("open")) fecharMail(); });
-  mform.addEventListener("input", () => { if (mmsg.classList.contains("erro")) { mmsg.textContent = ""; mmsg.className = "mb-msg"; } });
-  mform.addEventListener("submit", async e => {
-    e.preventDefault();
-    const nome = mform.nome.value.trim(), email = mform.email.value.trim(), msg = mform.mensagem.value.trim();
-    if (!nome || !msg || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      mmsg.className = "mb-msg erro"; mmsg.textContent = L("Preencha nome, um e-mail válido e a mensagem.", "Fill in your name, a valid email and the message."); return;
-    }
-    if (mform._honey.value) { fecharMail(); return; } // robô
-    msend.disabled = true; mmsg.className = "mb-msg"; mmsg.textContent = L("Enviando…", "Sending…");
-    try {
-      const r = await fetch(`https://formsubmit.co/ajax/${ct.email}`, {
-        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ nome, email, mensagem: msg, _replyto: email, _subject: `Portfólio: mensagem de ${nome}`, _template: "table", _captcha: "false" })
-      });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status);
-      mform.reset(); mmsg.className = "mb-msg ok"; mmsg.textContent = L("Mensagem enviada! Respondo em breve.", "Message sent! I'll reply soon.");
-      setTimeout(fecharMail, 2200);
-    } catch (err) {
-      msend.disabled = false; mmsg.className = "mb-msg erro";
-      mmsg.textContent = L("Não foi possível enviar agora. Tente pelo WhatsApp.", "Couldn't send right now. Please try WhatsApp.");
-    }
-  });
   $("#certGrid").innerHTML = D.certifications.map(c => `<div class="glass cert reveal"><div class="img">${imgHTML(c.img, c.name, "cert", c.issuer)}</div><b>${esc(c.name)}</b><small class="muted" style="text-align:center;font-size:12px;margin-top:-8px">${esc(c.issuer || "")}</small></div>`).join("");
   $("#courseGrid").innerHTML = D.courses.map(c => `<a class="glass course reveal" href="${esc(c.url)}" target="_blank" rel="noopener">
       <span class="badge">${c.img ? imgHTML(c.img, c.name, "course", c.kind) : esc(c.kind)}</span>
