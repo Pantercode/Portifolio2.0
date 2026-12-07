@@ -80,34 +80,27 @@
     const cv = document.body.appendChild(Object.assign(document.createElement("canvas"), { className: "fx-rain", ariaHidden: "true" }));
     const cx = cv.getContext("2d"), GL = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホABCDEF<>#$%";
     const FS = 16;
-    let W = 0, H = 0, cols = [], running = false, raf = 0, last = 0, endAt = 0;
-    const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); };
+    let W = 0, H = 0, cols = [], last = 0;
+    const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); fill(); };
+    // uma coluna nova nasce acima da tela, em x aleatório; `spread` espalha o início para não caírem todas juntas
+    const spawn = (spread = .2) => ({ x: Math.floor(Math.random() * W / FS) * FS, y: -Math.random() * H * spread, v: .6 + Math.random() * .9, len: 8 + (Math.random() * 14 | 0) });
+    const fill = () => { const n = Math.max(6, Math.round(W / 110)); while (cols.length < n) cols.push(spawn(1.2)); cols.length = n; }; // poucas colunas espalhadas
     size(); addEventListener("resize", size);
-    function burst() {
-      if (running || document.hidden || document.documentElement.classList.contains("fx-tv-on")) return schedule();
-      const n = Math.max(6, Math.round(W / 110));                     // poucas colunas espalhadas
-      cols = Array.from({ length: n }, () => ({ x: Math.floor(Math.random() * W / FS) * FS, y: -Math.random() * H * .6, v: .6 + Math.random() * .9, len: 8 + (Math.random() * 14 | 0) }));
-      running = true; endAt = performance.now() + 4200 + Math.random() * 2500;
-      cv.classList.add("on");
-      raf = requestAnimationFrame(tick);
-    }
+    // chuva contínua: cada coluna que sai por baixo renasce no topo, então sempre há letras passando
     function tick(t) {
-      if (t - last < 50) { raf = requestAnimationFrame(tick); return; }
+      requestAnimationFrame(tick);
+      if (t - last < 50 || document.hidden || document.documentElement.classList.contains("fx-tv-on")) return;
       last = t;
       cx.fillStyle = "rgba(0,0,0,.18)"; cx.globalCompositeOperation = "destination-out"; cx.fillRect(0, 0, W, H);
       cx.globalCompositeOperation = "source-over"; cx.font = `${FS}px "JetBrains Mono", monospace`;
-      let alive = 0;
-      cols.forEach(c => {
+      cols.forEach((c, i) => {
         c.y += FS * c.v;
-        if (c.y - c.len * FS < H) alive++;
+        if (c.y - c.len * FS > H) { cols[i] = spawn(); return; }
         cx.fillStyle = Math.random() < .1 ? "#f5e04a" : "#ffd29a"; cx.fillText(GL[Math.random() * GL.length | 0], c.x, c.y);
         cx.fillStyle = "#ff9a2e"; cx.fillText(GL[Math.random() * GL.length | 0], c.x, c.y - FS);
       });
-      if (t > endAt || !alive) { cv.classList.remove("on"); setTimeout(() => { cx.clearRect(0, 0, W, H); running = false; schedule(); }, 1600); return; }
-      raf = requestAnimationFrame(tick);
     }
-    function schedule() { setTimeout(burst, 9000 + Math.random() * 12000); } // a cada 9 a 21 segundos
-    setTimeout(burst, 6000);
+    setTimeout(() => { cv.classList.add("on"); requestAnimationFrame(tick); }, 3000);
   }
 
   /* ---------- cursor ---------- */
