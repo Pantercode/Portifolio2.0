@@ -10,22 +10,22 @@
 window.PORTFOLIO_EN = {
   person: {
     role: "Data Supervisor",
-    tagline: "Data Analysis · Analytics Engineering · AI Agents and RAG",
+    tagline: "Analytics Engineering · Generative AI, LLM and RAG · Data Analysis",
     location: "Belo Horizonte, MG · Brazil",
     bioTitle: "About me",
-    bio: "Hi! I'm Marcell Felipe, and I work with data on two fronts that complement each other: Data Analysis and Analytics Engineering. On the engineering side, I build the foundation: dimensional modeling, layered pipelines (medallion architecture) with dbt, SQL, Python and PySpark, quality tests and CI/CD, so the numbers are reliable and easy to use. On the analysis side, I turn that foundation into decisions: KPIs, Power BI and Looker Studio dashboards and analyses that tell the story behind the numbers, for areas such as finance, logistics, operations, healthcare and sales. On top of that, I build AI agents and RAG applications: assistants that answer questions in natural language about a business's data and documents, with hybrid search, tool calling, cited sources and measured accuracy. Today I'm a Data Supervisor at Shopee, where I lead the data team and the operation's analytical intelligence. Before that, as an Analytics Engineer at DUX Company, I designed the Gold and Diamond layers of the Data Lakehouse serving FP&A, logistics, credit, controllership and CX. Explore the projects below and feel free to reach out on LinkedIn."
+    bio: "I'm a Data Supervisor at Shopee, where I lead the data team and the analytical intelligence of the SOC MG4 logistics operation. My specialty is Analytics Engineering: I design the data layer a company trusts to make decisions. As an Analytics Engineer at DUX Company, I architected the Gold and Diamond layers of the Data Lakehouse with dbt, BigQuery and CI/CD, serving FP&A, credit and collections, logistics, S&OP, controllership and CX. I work with dimensional modeling, SCD Type 2, data contracts, semantic layers and Write-Audit-Publish, so no number reaches the business without passing tests. In generative AI, I build agents and RAG applications in production: hybrid search with pgvector, tool calling, Text-to-SQL, answers with cited sources and accuracy measured through automated evaluation, using LangGraph, LangChain and Google Gemini. I close the loop with analysis: KPIs and dashboards in Power BI and Looker Studio that tell the story behind the numbers. More than 6 years across operations management and data, at companies such as Shopee, Vale, Saúde Petrobras and DUX Company."
   },
 
   skillGroups: [
-    "Data Analysis, BI and Visualization",
     "Analytics Engineering",
-    "Generative AI, Agents and RAG",
-    "Languages and Python",
+    "Generative AI, LLM and RAG",
     "Data Engineering and Orchestration",
     "Databases and Data Warehouses",
+    "Languages and Python",
+    "Data Analysis, BI and Visualization",
     "Cloud",
     "Automation and Low-code",
-    "Web and Design"
+    "Web"
   ],
 
   career: [
@@ -96,7 +96,7 @@ window.PORTFOLIO_EN = {
     /* ===================== POWER BI ===================== */
     "crime-mg": {
       title: "Crime in Minas Gerais",
-      summary: "I carried out a detailed analysis using a public API provided by the state on its website, capturing 12 years of crime data (rapes, homicides, robberies and kidnappings) and the total number of records across Minas Gerais, broken down by segment. The goal is to quantify crime, not to disparage the state or its people.",
+      summary: "Public safety dashboard for Minas Gerais with 12 years of incidents pulled from the CGE-MG public API: rapes, homicides, robberies and kidnappings, attempted and completed. DAX measures compare year over year and month over month and compute daily, monthly and yearly averages by municipality.",
       links: ["Data source (CGE-MG)"],
       sections: [
         { h: "1. Records", p: ["We surveyed the total number of police reports by city, with daily, monthly and yearly analyses. We also compared the current year with the previous one, month by month."] },
@@ -109,7 +109,7 @@ window.PORTFOLIO_EN = {
     },
     "ambev": {
       title: "AMBEV Financial Analysis",
-      summary: "I carried out a detailed analysis of the PDF report published by Ambev, focusing on the Income Statement (DRE) data: costs, gross revenue and other relevant financial items. The analysis was objective and impartial, focusing only on financial and operational aspects. The data came from a public PDF released by AMBEV.",
+      summary: "Ambev's income statement for 2017 to 2019, rebuilt from its public Investor Relations filings: revenue, COGS, gross profit, operating expenses, EBIT, financial result and taxes. It includes a DAX scenario simulator that applies percentage changes to revenue, cost and expenses and shows the impact on margin and EBIT.",
       links: ["AMBEV reports (Investor Relations)"],
       sections: [
         { h: "1. Income Statement (DRE)",
@@ -132,12 +132,8 @@ window.PORTFOLIO_EN = {
     },
     "israel-palestina": {
       title: "Israel and Palestine Conflict",
-      summary: "I carefully examined the data available in CSV format on Kaggle. It is essential to stress that the analysis was conducted impartially, without any political or ideological bias toward Palestine or Israel, in recognition that armed conflicts involve many actors, each with their own motivations and consequences.",
+      summary: "Analysis of fatalities in the Israel and Palestine conflict from a public Kaggle dataset: victims by nationality, age group (a calculated column following international standards), gender, district, type of ammunition and type of injury, with cross-filtering and daily, monthly and yearly trends.",
       links: ["Dataset on Kaggle"],
-      intro: [
-        "It is important to remember that a war has many perspectives and impacts. Some profit from selling weapons, while others face the loss of loved ones and the terrible consequences of violence. It is also crucial to recognize that many leaders often hold influence over those with less information and fewer resources, while they themselves enjoy privileges in safe places.",
-        "By taking an impartial, data-centered approach, our analysis aims to provide an objective understanding of the events and trends related to the conflict, encouraging informed, fact-based discussion and raising awareness of the human impact of conflict."
-      ],
       sections: [
         { h: "1. Fatalities", p: ["I conducted a thorough analysis of fatalities from different perspectives, including the victims' nationality and total fatalities at daily, monthly and yearly levels. I also built several filters for detailed analysis by criteria such as the type of ammunition involved, the victims' place of residence, the affected districts, the type of injury and the year.", "This multidimensional approach aims to give a comprehensive view of fatalities in the context of the conflict, helping identify significant patterns, correlations and trends that contribute to a deeper understanding of its human implications."] },
         { h: "2. Age group", p: ["In this step, I created a calculated column that turns ages into age groups following recognized international standards. It allows deeper analysis, making it easier to filter and analyze fatalities by geographic region, age group, percentage by age group, percentage by gender, type of ammunition used, victims' citizenship and the type of injury that caused the death.", "This enriched approach gives a more detailed understanding of the victims' characteristics and of the events related to the fatalities. It contributes to a more complete and contextualized view of the conflict's human impact, which can be essential to assess its implications and look for appropriate solutions."] },
@@ -146,7 +142,7 @@ window.PORTFOLIO_EN = {
     },
     "polos": {
       title: "Customer Performance and Revenue by Learning Center",
-      summary: "I carried out a thorough analysis of the data in an Excel spreadsheet focused on education centers and their customers. The analysis is split into three pages, each focusing on specific aspects of the data.",
+      summary: "Sales performance dashboard for education centers: payments and sign-ups by week, month and year; conversion by state, center, city, sales channel and admission type; overdue invoices and the average time between sign-up and payment.",
       sections: [
         { h: "1. Payments and Sign-ups", p: ["I surveyed payments in detail on a weekly, monthly and yearly basis. The analysis considered the state, the learning center, the city, the sales channel, the admission method and the conversion value."] },
         { h: "2. Student Analysis", p: ["A detailed analysis of students: the total number of students by gender (male and female), the number of overdue and late payment slips, conversion by gender and, finally, a breakdown by state covering sign-ups and payments."] },
@@ -155,7 +151,7 @@ window.PORTFOLIO_EN = {
     },
     "faturamento-clientes": {
       title: "Revenue and Customer Analysis",
-      summary: "I examined sales and customer records provided in an Excel spreadsheet. The analysis is presented in four pages.",
+      summary: "Revenue and customer-base dashboard for an internet provider, in four pages: revenue and margin by plan and city, customer base trends, voluntary and involuntary churn, an ABC curve of cities using the Pareto principle, and a loss funnel.",
       sections: [
         { h: "1. Revenue", p: ["Here I assess revenue over time, by month and city. I also examine sales margin and revenue by plan, highlighting performance by city."] },
         { h: "2. Customers", p: ["Here I assess customer evolution on a yearly, monthly, quarterly and daily basis. I highlight the share of voluntary churn, when a customer chooses to leave their internet plan within 1 year, and involuntary churn, caused by dissatisfaction such as poor service or plan suspension for non-payment."] },
@@ -165,7 +161,7 @@ window.PORTFOLIO_EN = {
     },
     "ecommerce": {
       title: "E-commerce Analysis",
-      summary: "I analyzed the sales records of an e-commerce business using an open-data Excel file available on Kaggle.",
+      summary: "E-commerce sales dashboard with public Kaggle data: revenue trends by category, rankings by city and by seller, margin compared with the previous month, and freight analysis by country, region and category.",
       sections: [
         { h: "1. Sales Evolution", p: ["We analyzed revenue by category, assessed trends over time and ranked sales by city and by seller. I also examine the margin percentage, comparing the current value with the previous month."] },
         { h: "2. Shipping", p: ["In this section, I analyze shipping by country, with filters by month, product category, city and region. I also run an exploratory analysis focused on the highest shipping costs."] }
@@ -173,7 +169,7 @@ window.PORTFOLIO_EN = {
     },
     "covid-pbi": {
       title: "SARS-CoV-2 (Covid-19) Analysis",
-      summary: "I analyzed Covid-19 records from an open-data Excel file available on Kaggle.",
+      summary: "Covid-19 time-series dashboard with public data: deaths and cases by country and month, case fatality rate (deaths over cases), cumulative cases and an interactive ranking of how the disease spread in each country.",
       sections: [
         { h: "1. Deaths", p: ["In this step, I assess fatalities by month and by country over time. I compare fatalities with the number of cases and track the ratio of deaths to total cases."] },
         { h: "2. KPI", p: ["An analysis of how cases evolved, based on tables with time-series data on the spread of Covid, plus a comparison of cumulative cases."] },
@@ -182,7 +178,7 @@ window.PORTFOLIO_EN = {
     },
     "bebidas": {
       title: "Drinks Around the World",
-      summary: "I analyzed Kaggle data on spirits, draft beer and beer, wine and the consumption of any kind of alcoholic beverage worldwide. In some countries, religion forbids drinking. Even so, people find a way to make their own drinks, and for the countries with the strictest bans a typical local drink was listed, for which I collected images.",
+      summary: "Dashboard of worldwide alcohol consumption by country, with public Kaggle data: spirits, wine and beer in absolute and percentage terms, including countries with religious restrictions on drinking and each one's typical beverage.",
       sections: [
         { h: "1. Alcoholic drinks", p: ["In this step, I quantify the consumption of different types of drinks, such as spirits, wine, beer and draft beer, and assess overall alcohol consumption worldwide."] },
         { h: "2. Percentage and Total Analysis", p: ["Here I assess the absolute total and the percentage values for each country."] }
@@ -192,7 +188,7 @@ window.PORTFOLIO_EN = {
     /* ===================== METABASE ===================== */
     "comexstat": {
       title: "Integrated Analysis of Brazilian Imports via the ComexStat API",
-      summary: "This project aims to understand Brazil's import and export landscape using official data from the ComexStat API. It was motivated by recent discussions about global trade policy and international tariffs, such as those proposed by Donald Trump, with an analytical and technical focus and no political bias.",
+      summary: "Foreign trade pipeline with official data: Python extraction from the ComexStat API (imports by municipality, product, country of origin, FOB value, quantity and transport mode), normalized load into PostgreSQL and Metabase dashboards with yearly trends, top 10 countries and municipalities, and share by transport mode.",
       links: ["GitHub repository", "Project PDF"],
       sections: [
         { h: "Process Steps", ol: [
@@ -211,7 +207,7 @@ window.PORTFOLIO_EN = {
     /* ===================== PYTHON ===================== */
     "pop-carceraria": {
       title: "Prison Population of Minas Gerais",
-      summary: "This notebook presents a comprehensive analysis of the prison population of the state of Minas Gerais. Through a series of visualizations and data tables, we explore different aspects of the data to uncover insights and patterns.",
+      summary: "Exploratory analysis in Python of the prison population of Minas Gerais: data cleaning and typing, descriptive statistics, distribution of inmates by prison and city, and an interactive Plotly time series, with a plain-language reading of each chart for a non-technical audience.",
       links: ["PDF generated from the Jupyter Notebook"],
       sections: [
         { ul: [
@@ -229,10 +225,10 @@ window.PORTFOLIO_EN = {
     },
     "violencia-mulher": {
       title: "Violence Against Women",
-      summary: "This notebook details a data analysis of violence against women in Minas Gerais from 2013 to 2023. Using ETL (Extract, Transform, Load) techniques and joining several data sources, we structured the information in a Star Schema model. In Power BI, we explored several aspects of this data to identify significant patterns and insights about violence against women in the region.",
+      summary: "Pipeline on violence against women in Minas Gerais from 2013 to 2023: PySpark ETL of 10 CSV files, a star schema with calendar, municipality and fatality dimensions, Parquet files in Google Cloud Storage, load into BigQuery and analysis in Power BI.",
       links: ["PDF generated from the Jupyter Notebook"],
       sections: [
-        { p: ["In this advanced project, we start by installing the PySpark libraries needed for the ETL of 10 CSV files. After reading them, we merge the data into a single compiled file. We clean the data by removing null or blank records, rename columns and change the victims column from String to Integer. We select the relevant data to build Star Schema tables, including Calendar, Municipality and Fatality dimensions. Finally, we convert the data to Parquet for better performance and store it in BigQuery through Google Cloud Storage."] }
+        { p: ["The PySpark ETL reads the 10 CSV files and merges them into a single dataset, removes null or blank records, standardizes column names and converts the victim count from text to integer. It then builds the star schema (Calendar, Municipality and Fatality dimensions), writes the tables as Parquet to Google Cloud Storage and loads them into BigQuery, where Power BI consumes them."] }
       ],
       images: [
         "Parquet tables stored in the Cloud Storage bucket",
@@ -549,7 +545,7 @@ window.PORTFOLIO_EN = {
     /* ===================== LOOKER STUDIO ===================== */
     "performance-comercial": {
       title: "Sales Performance",
-      summary: "This dashboard was built to monitor the company's main sales performance indicators. The interface is interactive and responsive, with filters for Year, Month, Category, Product Line and State.",
+      summary: "Executive sales performance dashboard in Looker Studio: revenue, number of sales, average ticket, weight shipped and customer coverage, with historical trends, a geographic view and filters by year, month, category, product line and state.",
       links: ["Open in Looker Studio"],
       sections: [
         { h: "Key Indicators (KPIs)", ul: [
@@ -577,7 +573,7 @@ window.PORTFOLIO_EN = {
     "sql-ecommerce": {
       title: "Analysis and Classification of E-commerce Companies",
       subtitle: "Focused on platform specialization",
-      summary: "This project is a complex, optimized SQL analysis designed to extract valuable insights from a dataset of companies specialized in e-commerce development. The main goal is to identify and classify companies by their focus on specific platforms (Shopify, Magento, WooCommerce, Others), determine how diverse their work is, and correlate this with company size and geographic location.",
+      summary: "Analytical BigQuery query that classifies e-commerce development companies by their main platform (Shopify, Magento, WooCommerce and others), measures how many platforms each one works with and crosses that with company size and location. It uses CTEs, window functions and arrays to build rankings by platform.",
       links: ["Dataset on Kaggle"],
       code: "Query (BigQuery)",
       images: ["Sample of the output data"],
@@ -612,6 +608,49 @@ window.PORTFOLIO_EN = {
     },
 
     /* ===================== DBT ===================== */
+    "dbt-finance-planning": {
+      title: "FP&A with dbt · P&L, Aging and Budget vs Actual with Contracts, Semantic Layer and Write-Audit-Publish",
+      summary: "End-to-end financial planning (FP&A) for a fictional distributor, Aurora Distribuidora S.A. The project delivers a <b>management P&L</b>, <b>receivables aging</b> and <b>budget vs actual</b>, with data contracts, a MetricFlow semantic layer, Great Expectations and a production release only after audit (Write-Audit-Publish), all orchestrated in Airflow 3 with Cosmos.",
+      links: ["GitHub repository"],
+      intro: ["The numbers in a financial close have to reconcile. The project treats every step as a contract: data lands in an audit database, goes through dbt tests and Great Expectations suites, and only then is published to production in a single transaction. If anything critical fails, production keeps the previous version."],
+      sections: [
+        { h: "Data products", ul: [
+          "<b>Management P&L:</b> revenue, COGS, expenses, EBITDA and margins by month, cost center and account (<code>fct_dre_gerencial</code>, <code>rpt_dre_gerencial</code>).",
+          "<b>Receivables aging:</b> overdue buckets, delinquency, required loan-loss provision, DSO and CEI (<code>fct_aging_carteira</code>, <code>rpt_aging_resumo</code>, <code>rpt_indicadores_cobranca</code>).",
+          "<b>Budget vs actual:</b> budget, forecasts and actuals side by side, with forecast accuracy measured by WAPE and bias (<code>fct_orcado_vs_realizado</code>, <code>fct_acuracia_forecast</code>, <code>rpt_acuracia_forecast</code>)."
+        ] },
+        { h: "Practices applied", ul: [
+          "<b>Data contracts:</b> <code>contract.enforced</code> on the marts and ODCS v3 contracts checked against the dbt manifest.",
+          "<b>Semantic layer (MetricFlow):</b> 6 semantic models, 26 metrics (including YTD, YoY and semi-additive) and 4 saved queries exported to CSV.",
+          "<b>Great Expectations (GX Core 1.x):</b> 5 YAML suites with 31 expectations, each with critical or warning severity.",
+          "<b>Write-Audit-Publish:</b> writes to <code>fpa_audit.duckdb</code>, audits, fingerprints the tables and publishes atomically to <code>fpa_prod.duckdb</code> through the <code>wap_publicar</code> macro.",
+          "<b>History:</b> SCD Type 2 snapshot of customer credit ratings."
+        ] },
+        { h: "Synthetic data that tells a story", p: ["The data comes from a scenario layer (deterministic by default, or written by Google Gemini with <code>--gemini</code>) and a deterministic engine, so reconciliations always close: ledger, chart of accounts, cost centers, customers, invoices, receipts, budget versions and PTAX exchange rates."] },
+        { h: "What to look for in the results", ul: [
+          "<b>2024 and 2025:</b> growth of about 1.2% per month and an EBITDA margin between 7% and 8%.",
+          "<b>From April 2026:</b> sales drop 8% and COGS comes under pressure. 2026 EBITDA falls, budget attainment worsens and the March 2026 forecast has the largest WAPE and bias.",
+          "<b>Collections from March 2026:</b> customers rated C, D or unrated start paying later. Delinquency, required provision and DSO rise; CEI falls.",
+          "<b>Quality:</b> Great Expectations passes with warnings (revenue attainment outside 85% to 115% and CEI below 50%) without blocking the release."
+        ] },
+        { h: "Orchestration and CI", ul: [
+          "<b>Airflow 3 + Astronomer Cosmos:</b> one task per dbt node, from extraction to the production release.",
+          "<b>Assets:</b> the release triggers the <code>fpa_relatorios_semanticos</code> DAG, which runs the MetricFlow saved queries and writes the CSVs.",
+          "<b>Docker Compose</b> to start the environment and <code>make wap</code> to run the full flow locally.",
+          "<b>GitHub Actions:</b> every pull request runs the full Write-Audit-Publish."
+        ] },
+        { h: "By the numbers", ul: [
+          "9 sources, 30 models (10 staging, 4 intermediate, 12 marts and 4 reports), 4 seeds and 1 snapshot.",
+          "11 model contracts, 105 data tests, 4 unit tests and 3 ODCS contracts.",
+          "About 57 thousand ledger rows and 31 thousand aging rows, plus 3 documented exposures."
+        ] }
+      ],
+      images: [
+        "Architecture: sources, audit database, quality gate and production release",
+        "dbt project lineage (generated from manifest.json): 43 nodes and 55 dependencies",
+        "Airflow DAG with Cosmos and the Asset-triggered reports DAG"
+      ]
+    },
     "educacao-dbt": {
       title: "Education · ETL Pipeline with Python + dbt in Docker",
       summary: "This project implements a complete ETL pipeline for INEP/IBGE education data using Python, dbt and PostgreSQL, all orchestrated in Docker containers. The goal is to extract, organize and serve data in structured layers (Bronze → Silver → Gold), optimizing analysis and visualization in BI tools such as Power BI or Looker Studio.",

@@ -103,13 +103,16 @@
     size(); draw(); addEventListener("resize", size);
   })();
 
+  // Projetos que abrem primeiro no explorador (ordem definida em data.js → featured).
+  const FEATURED = (D.featured || []).map(id => P.find(p => p.id === id)).filter(Boolean);
+
   /* ---------- HERO BOARD ---------- */
   const techs = new Set(P.flatMap(p => p.stack || []));
   const dashCount = P.filter(p => p.embed && (p.embed.type === "powerbi" || p.embed.type === "looker")).length;
   const liveCount = P.filter(p => p.live).length;
 
   $(".orb").style.background = `url(${D.person.photo}) center/cover, #041106`;
-  $("#heroLead").textContent = `${D.person.role} · ${D.person.tagline}. ${L(`${P.length} projetos reais, de dashboards executivos a pipelines em camadas e apps com agentes de IA.`, `${P.length} real projects, from executive dashboards to layered pipelines and apps with AI agents.`)}`;
+  $("#heroLead").textContent = `${D.person.role} · ${D.person.tagline}. ${L(`${P.length} projetos: pipelines com dbt, contratos e testes de qualidade, agentes de IA com RAG em produção e dashboards executivos.`, `${P.length} projects: dbt pipelines with contracts and quality tests, AI agents with RAG in production and executive dashboards.`)}`;
   $("#hubSub").innerHTML = `<span class="tag tag-cat">${P.length} ${L("projetos", "projects")}</span><span class="tag tag-live">${liveCount} ${L("no ar", "live")}</span>`;
 
   const kpis = [
@@ -171,21 +174,22 @@
     li.addEventListener("mouseenter", () => { $$("li", arc).forEach(x => x.classList.toggle("hot", x === li)); drawLinks(p.id); showMini(p); });
     li.addEventListener("click", () => openProject(p.id));
   });
-  const featured = P.find(p => p.id === "censo-escolar") || P[0];
+  const featured = FEATURED[0] || P[0];
   showMini(featured);
   requestAnimationFrame(() => drawLinks(featured.id));
   addEventListener("resize", () => drawLinks());
   document.fonts && document.fonts.ready.then(() => drawLinks(featured.id));
 
   /* ---------- EXPLORER ---------- */
-  let state = { cat: "all", q: "", sel: null };
+  let state = { cat: "destaques", q: "", sel: null };
   const catsEl = $("#cats");
   function renderCats() {
     // "Todos os projetos" fica no topo; as demais áreas seguem em ordem alfabética (no idioma da página).
     const areas = [{ id: "live", label: L("Agentes IA · Python · JavaScript", "AI Agents · Python · JavaScript"), n: liveCount },
       ...D.categories.filter(c => !c.hidden).map(c => ({ id: c.id, label: c.label, n: P.filter(p => p.cat === c.id).length }))]
       .sort((a, b) => a.label.localeCompare(b.label, window.LANG === "en" ? "en" : "pt-BR", { sensitivity: "base" }));
-    const items = [{ id: "all", label: L("Todos os projetos", "All projects"), n: P.length }, ...areas];
+    const items = [{ id: "all", label: L("Todos os projetos", "All projects"), n: P.length },
+      { id: "destaques", label: L("★ Destaques", "★ Featured"), n: FEATURED.length, sub: L("Analytics Engineering · IA e RAG", "Analytics Engineering · AI and RAG") }, ...areas];
     catsEl.innerHTML = items.map(c => `<button class="cat ${state.cat === c.id && !state.q ? "active" : ""}" data-cat="${c.id}" type="button"><span class="n">${c.n}</span><span class="l">${esc(c.label)}${c.sub ? `<small class="cat-sub">${esc(c.sub)}</small>` : ""}</span></button>`).join("");
     $$(".cat", catsEl).forEach(b => b.addEventListener("click", () => selectCat(b.dataset.cat)));
   }
@@ -199,12 +203,13 @@
       });
     }
     if (state.cat === "all") return P;
+    if (state.cat === "destaques") return FEATURED;
     if (state.cat === "live") return P.filter(p => p.live);
     return P.filter(p => p.cat === state.cat);
   }
   function renderList() {
     const list = filtered();
-    $("#plistTitle").textContent = state.q ? L(`Resultados para “${state.q}”`, `Results for “${state.q}”`) : state.cat === "all" ? L("Todos os projetos", "All projects") : state.cat === "live" ? L("Agentes IA · Python · JavaScript", "AI Agents · Python · JavaScript") : catById[state.cat].label;
+    $("#plistTitle").textContent = state.q ? L(`Resultados para “${state.q}”`, `Results for “${state.q}”`) : state.cat === "all" ? L("Todos os projetos", "All projects") : state.cat === "destaques" ? L("Projetos em destaque", "Featured projects") : state.cat === "live" ? L("Agentes IA · Python · JavaScript", "AI Agents · Python · JavaScript") : catById[state.cat].label;
     $("#plistCount").textContent = `${list.length} ${list.length === 1 ? L("projeto", "project") : L("projetos", "projects")}`;
     if (!list.length) { $("#plist").innerHTML = `<li class="muted" style="padding:20px">${L("Nenhum projeto encontrado. Tente “Python”, “Power BI” ou “Gemini”.", "No projects found. Try “Python”, “Power BI” or “Gemini”.")}</li>`; return; }
     if (!state.sel || !list.some(p => p.id === state.sel)) state.sel = list[0].id;

@@ -10,26 +10,27 @@ window.PORTFOLIO = {
     name: "Marcell Felipe",
     fullName: "Marcell Felipe de Paula Oliveira",
     role: "Supervisor de Dados",
-    tagline: "Análise de Dados · Analytics Engineering · Agentes de IA e RAG",
+    tagline: "Analytics Engineering · IA Generativa, LLM e RAG · Análise de Dados",
     location: "Belo Horizonte, MG · Brasil",
     photo: "img/foto-perfil.png",
     bioTitle: "Quem sou eu",
-    bio: "Olá! Sou Marcell Felipe e trabalho com dados em duas frentes que se completam: Análise de Dados e Analytics Engineering. Na engenharia, construo a base: modelagem dimensional, pipelines em camadas (arquitetura medalhão) com dbt, SQL, Python e PySpark, testes de qualidade e CI/CD, para que os números sejam confiáveis e fáceis de usar. Na análise, transformo essa base em decisão: indicadores, dashboards em Power BI e Looker Studio e análises que contam a história por trás dos números, para áreas como finanças, logística, operações, saúde e comercial. Somado a isso, desenvolvo agentes de IA e aplicações com RAG: assistentes que respondem em linguagem natural sobre os dados e documentos de um negócio, com busca híbrida, chamada de ferramentas, resposta com a fonte citada e acurácia medida. Hoje sou Supervisor de Dados na Shopee, onde lidero o time de dados e a inteligência analítica da operação. Antes, como Analytics Engineer na DUX Company, arquitetei as camadas Gold e Diamond do Data Lakehouse que atendiam FP&A, logística, crédito, controladoria e CX. Explore os projetos abaixo e fique à vontade para me chamar no LinkedIn.",
+    bio: "Sou Supervisor de Dados na Shopee, onde lidero o time de dados e a inteligência analítica da operação logística do SOC MG4. Minha especialidade é Analytics Engineering: desenho a camada de dados em que a empresa confia para decidir. Como Analytics Engineer na DUX Company, arquitetei as camadas Gold e Diamond do Data Lakehouse com dbt, BigQuery e CI/CD, atendendo FP&A, crédito e cobrança, logística, S&OP, controladoria e CX. Trabalho com modelagem dimensional, SCD Tipo 2, contratos de dados, semantic layer e Write-Audit-Publish, para que nenhum número chegue ao negócio sem passar por testes. Na IA generativa, construo agentes e aplicações RAG em produção: busca híbrida com pgvector, chamada de ferramentas, Texto-para-SQL, respostas com a fonte citada e acurácia medida com avaliação automatizada, usando LangGraph, LangChain e Google Gemini. Fecho o ciclo na análise: indicadores e dashboards em Power BI e Looker Studio que contam a história por trás dos números. São mais de 6 anos entre gestão de operação e dados, em empresas como Shopee, Vale, Saúde Petrobras e DUX Company.",
     social: [
       { label: "LinkedIn", url: "https://www.linkedin.com/in/marcell-felipe-de-paula-oliveira-219525199/" },
       { label: "GitHub", url: "https://github.com/Pantercode/" }
     ],
     skillsImage: "img/biografia-1.jpg",
     skillGroups: [
-      { h: "Análise de Dados, BI e Visualização", items: ["Power BI", "DAX", "Power Query", "Excel", "Google Sheets", "Looker Studio", "Metabase", "GoodData", "Apache Superset", "MicroStrategy", "GA4"] },
-      { h: "Analytics Engineering", items: ["dbt", "Modelagem Dimensional (Kimball)", "Star Schema", "SCD Tipo 2", "Arquitetura Medalhão", "Semantic Layer", "Data Quality", "Great Expectations", "Write-Audit-Publish", "Data Contracts"] },
-      { h: "IA Generativa, Agentes e RAG", items: ["Agentes de IA", "RAG", "Busca híbrida", "LangGraph", "LangChain", "Google Gemini", "OpenAI API", "Claude", "MCP", "Function Calling", "pgvector", "Ragas", "Pydantic"] },
-      { h: "Linguagens e Python", items: ["SQL", "Python", "Pandas", "NumPy", "Polars", "PySpark", "Scikit-learn", "Matplotlib", "Seaborn", "Plotly", "Plotly Dash", "Streamlit", "FastAPI", "Jupyter"] },
-      { h: "Engenharia de Dados e Orquestração", items: ["ETL / ELT", "Apache Airflow", "Prefect", "Dagster", "Apache Spark", "Apache Beam", "Databricks", "Kafka", "Airbyte", "Fivetran", "Data Factory", "Docker", "Git", "GitHub Actions", "CI/CD", "Terraform"] },
-      { h: "Bancos e Data Warehouses", items: ["BigQuery", "Snowflake", "AWS Redshift", "DuckDB", "PostgreSQL", "MySQL", "SQL Server", "Oracle", "MongoDB", "Supabase", "Presto / Trino", "Delta Lake", "Parquet"] },
-      { h: "Cloud", items: ["Google Cloud", "Cloud Storage", "AWS S3", "AWS Glue", "AWS Lambda", "Microsoft Azure", "Microsoft Fabric", "Render", "Vercel"] },
-      { h: "Automação e Low-code", items: ["Google Apps Script", "AppSheet", "Power Automate", "Power Apps", "n8n", "clasp"] },
-      { h: "Web e Design", items: ["HTML", "CSS", "JavaScript", "D3.js", "Figma"] }
+      // Só o que aparece em projeto do portfólio ou na trajetória profissional: cada item tem um exemplo para mostrar na entrevista.
+      { h: "Analytics Engineering", items: ["dbt", "Modelagem Dimensional (Kimball)", "Star Schema", "SCD Tipo 2", "Arquitetura Medalhão", "Semantic Layer (MetricFlow)", "Data Contracts", "Data Quality", "Great Expectations", "Write-Audit-Publish"] },
+      { h: "IA Generativa, LLM e RAG", items: ["Agentes de IA", "RAG", "Busca híbrida", "pgvector", "LangGraph", "LangChain", "Google Gemini", "Claude", "Function Calling", "Texto-para-SQL", "Ragas", "Pydantic"] },
+      { h: "Engenharia de Dados e Orquestração", items: ["ETL / ELT", "PySpark", "Databricks", "Delta Lake", "Apache Airflow", "Prefect", "Apache Beam", "Kafka", "Docker", "Git", "GitHub Actions", "CI/CD"] },
+      { h: "Bancos e Data Warehouses", items: ["BigQuery", "Snowflake", "DuckDB", "PostgreSQL", "SQL Server", "Oracle", "Presto / Trino", "Supabase", "Parquet"] },
+      { h: "Linguagens e Python", items: ["SQL", "Python", "Pandas", "NumPy", "Scikit-learn", "Plotly", "Plotly Dash", "Streamlit", "FastAPI", "Jupyter"] },
+      { h: "Análise de Dados, BI e Visualização", items: ["Power BI", "DAX", "Power Query", "Excel", "Looker Studio", "Metabase", "GoodData", "MicroStrategy", "Google Analytics"] },
+      { h: "Cloud", items: ["Google Cloud", "Cloud Storage", "Microsoft Azure", "Render", "Vercel"] },
+      { h: "Automação e Low-code", items: ["Google Apps Script", "Power Automate", "Power Apps", "clasp"] },
+      { h: "Web", items: ["HTML", "CSS", "JavaScript", "D3.js"] }
     ],
     get skills() { return this.skillGroups.flatMap(g => g.items); }
   },
@@ -106,11 +107,14 @@ window.PORTFOLIO = {
     { id: "agentes-py-js", label: "Agentes IA · Python · JavaScript", icon: "spark", hidden: true }
   ],
 
+  // Abrem primeiro no explorador, nesta ordem: Analytics Engineering e engenharia, depois IA com RAG.
+  featured: ["dbt-finance-planning", "museus-brasil", "etl-kafka", "bikes-lakehouse", "raiz-rag", "altivo"],
+
   projects: [
     /* ===================== POWER BI ===================== */
     {
       id: "crime-mg", cat: "powerbi", title: "Crime em Minas Gerais",
-      summary: "Realizei uma análise detalhada através de uma API pública disponível pelo estado no site, onde foram captados dados de 12 anos referentes a crimes, sendo eles estupros, homicídios, roubos e sequestros, e o total de registros feitos em toda Minas, divididos por cada segmento. O intuito aqui é quantificar os crimes e não denegrir o estado nem sua população.",
+      summary: "Painel de segurança pública de Minas Gerais com 12 anos de ocorrências captadas da API pública da CGE-MG: estupros, homicídios, roubos e sequestros, tentados e consumados. Medidas DAX comparam ano a ano e mês a mês e calculam médias diárias, mensais e anuais por município.",
       stack: ["Power BI", "API pública", "DAX"],
       embed: { type: "powerbi", url: PB("eyJrIjoiMTA4MGI5MDgtNzg5ZS00ODRkLTk3Y2EtYzA3OGNlMmFhMzViIiwidCI6ImUzMTEwYjIyLTMyMGEtNGVkNy1hNzcxLWFhZWQ1ZWRmYTE4NCJ9") },
       links: [{ label: "Fonte dos dados (CGE-MG)", url: "https://homologa.cge.mg.gov.br/dataset/crimes-violentos" }],
@@ -125,7 +129,7 @@ window.PORTFOLIO = {
     },
     {
       id: "ambev", cat: "powerbi", title: "Análise Financeira AMBEV",
-      summary: "Realizei uma análise detalhada do relatório em PDF fornecido pela Ambev, com foco específico nos dados da Demonstração do Resultado do Exercício (DRE), abrangendo custos, receita bruta e outros elementos financeiros pertinentes. É fundamental destacar que a análise foi executada de forma objetiva e imparcial, concentrando-se exclusivamente nos aspectos financeiros e operacionais. Os dados para análise foram obtidos de um PDF público disponibilizado pela AMBEV.",
+      summary: "DRE da Ambev de 2017 a 2019 reconstruída a partir das demonstrações públicas de Relações com Investidores: receita, CMV, resultado bruto, despesas operacionais, EBIT, resultado financeiro e impostos. Inclui um simulador de cenários em DAX que aplica variações percentuais em receita, custo e despesa e mostra o impacto na margem e no EBIT.",
       stack: ["Power BI", "DAX", "Finanças"],
       embed: { type: "powerbi", url: PB("eyJrIjoiZjU4YzI5NmItMDEzZi00NzZkLTlmYjMtNWM2Njc5NWJkZmJhIiwidCI6ImUzMTEwYjIyLTMyMGEtNGVkNy1hNzcxLWFhZWQ1ZWRmYTE4NCJ9") },
       links: [{ label: "Relatórios AMBEV (RI)", url: "https://ri.ambev.com.br/relatorios-publicacoes/divulgacao-de-resultados/" }],
@@ -150,14 +154,10 @@ window.PORTFOLIO = {
     },
     {
       id: "israel-palestina", cat: "powerbi", title: "Conflito Israel e Palestina",
-      summary: "Examinei cuidadosamente os dados disponíveis em formato CSV no Kaggle. É fundamental enfatizar que a análise desses dados foi conduzida de maneira imparcial, sem qualquer viés político ou ideológico em relação à Palestina ou Israel. Isso se deve ao reconhecimento de que em conflitos armados, diversos atores estão envolvidos, cada um com suas próprias motivações e consequências.",
+      summary: "Análise das fatalidades do conflito Israel e Palestina a partir de um dataset público do Kaggle: vítimas por nacionalidade, faixa etária (coluna calculada em padrão internacional), gênero, distrito, tipo de munição e tipo de lesão, com filtros cruzados e evolução diária, mensal e anual.",
       stack: ["Power BI", "Kaggle", "DAX"],
       embed: { type: "powerbi", url: PB("eyJrIjoiNTk5NjIyM2QtMGU5YS00YjBiLTgzN2YtMGI3YTk0MjIxNTBlIiwidCI6ImUzMTEwYjIyLTMyMGEtNGVkNy1hNzcxLWFhZWQ1ZWRmYTE4NCJ9") },
       links: [{ label: "Dataset no Kaggle", url: "https://www.kaggle.com/datasets/willianoliveiragibin/fatalities-in-the-israeli-palestinian" }],
-      intro: [
-        "É importante lembrar que em uma guerra, existem múltiplas perspectivas e impactos. Há aqueles que lucram com a venda de armas, enquanto outros enfrentam a perda de entes queridos e as terríveis consequências da violência. Além disso, é crucial reconhecer que muitos líderes, por vezes, detêm influência sobre aqueles que têm menos informação e recursos, enquanto eles próprios desfrutam de privilégios em locais seguros.",
-        "Ao adotar uma abordagem imparcial e centrada nos dados, nossa análise visa fornecer uma compreensão objetiva dos eventos e tendências relacionados ao conflito, buscando promover discussões informadas e baseadas em fatos, com o objetivo de aumentar a conscientização sobre o impacto humano nas situações de conflito."
-      ],
       sections: [
         { h: "1. Fatalidades", p: ["Conduzi uma análise minuciosa das fatalidades, abordando diferentes perspectivas, incluindo a nacionalidade das vítimas, o total de fatalidades em níveis diários, mensais e anuais. Além disso, implementei diversos filtros que permitem a análise detalhada com base em critérios como o tipo de munição envolvida, a localização de residência das vítimas, os distritos afetados, o tipo de lesão sofrida e o ano correspondente.", "Essa abordagem multidimensional da análise dos dados visa proporcionar uma visão abrangente das fatalidades no contexto do conflito, permitindo-nos identificar padrões, correlações e tendências significativas que podem contribuir para uma compreensão mais profunda das implicações humanas dessa situação."] },
         { h: "2. Faixa etária", p: ["Nesta etapa, foi criada uma coluna calculada que transforma as idades em faixas etárias, seguindo padrões internacionais reconhecidos. Essa coluna permite uma análise mais aprofundada, facilitando a filtragem e a análise das fatalidades com base em região geográfica, faixa etária, percentual por faixa etária, percentual por gênero, tipo de munição utilizada, cidadania das vítimas e o tipo de lesão que resultou na fatalidade.", "Essa abordagem enriquecida da análise dos dados possibilita uma compreensão mais detalhada das características das vítimas e dos eventos relacionados às fatalidades. Ela contribui para uma visão mais completa e contextualizada do impacto humano do conflito, o que pode ser fundamental para a avaliação de suas implicações e a busca por soluções apropriadas."] },
@@ -166,18 +166,18 @@ window.PORTFOLIO = {
     },
     {
       id: "polos", cat: "powerbi", title: "Performance de Clientes e Faturamento dos Polos",
-      summary: "Realizei uma análise minuciosa dos dados contidos na planilha do Excel, que se concentra em polos educacionais e seus clientes. Essa análise foi dividida em três páginas ou seções distintas, cada uma com foco em aspectos específicos dos dados.",
+      summary: "Painel de performance comercial de polos de ensino: pagamentos e cadastros por semana, mês e ano; conversão por UF, polo, cidade, canal de vendas e forma de ingresso; inadimplência de boletos e tempo médio entre o cadastro e o pagamento.",
       stack: ["Power BI", "Excel", "DAX"],
       embed: { type: "powerbi", url: PB("eyJrIjoiNDM2ZTA0NDUtM2RkMy00MTIxLWJjZmQtZGI0OGEzYjg0ZmM3IiwidCI6ImUzMTEwYjIyLTMyMGEtNGVkNy1hNzcxLWFhZWQ1ZWRmYTE4NCJ9") },
       sections: [
         { h: "1. Pagamentos e Cadastros", p: ["Realizei um levantamento detalhado dos pagamentos, analisando-os em bases semanais, mensais e anuais. Esta análise levou em consideração fatores como o estado (UF), o polo de ensino, a cidade, o canal de vendas utilizado, a forma de ingresso na faculdade e o valor da conversão."] },
-        { h: "2. Alunos por Análises", p: ["Estou realizando uma análise detalhada sobre os alunos. Neste estudo, considero o total de alunos, diferenciados por gênero (masculino e feminino). Avalio também a quantidade de boletos vencidos e atrasados. Adicionalmente, analiso a conversão baseada no gênero dos alunos. Por fim, faço uma avaliação segmentada por estado, abordando cadastros e pagamentos."] },
+        { h: "2. Alunos por Análises", p: ["Perfil da base de alunos: total por gênero, boletos vencidos e em atraso, conversão por gênero e cadastros e pagamentos segmentados por estado."] },
         { h: "3. Semanas e Polos", p: ["Analisei os cadastros semanais, o tempo médio de pagamento de boletos e a duração entre o cadastro e o pagamento em dias."] }
       ]
     },
     {
       id: "faturamento-clientes", cat: "powerbi", title: "Análise de Faturamento e Clientes",
-      summary: "Examinei os registros de vendas e clientes fornecidos em uma planilha Excel. Esta análise é apresentada em quatro páginas.",
+      summary: "Painel de faturamento e base de clientes de um provedor de internet em quatro páginas: faturamento e margem por plano e cidade, evolução da base, churn voluntário e involuntário, curva ABC de cidades pelo princípio de Pareto e funil de perdas.",
       stack: ["Power BI", "Excel", "Pareto / ABC"],
       embed: { type: "powerbi", url: PB("eyJrIjoiMDU3OTMwYTMtNDFlMy00YjVjLWI2NzAtZDcwNTM2NmJlYTcxIiwidCI6ImUzMTEwYjIyLTMyMGEtNGVkNy1hNzcxLWFhZWQ1ZWRmYTE4NCJ9") },
       sections: [
@@ -189,7 +189,7 @@ window.PORTFOLIO = {
     },
     {
       id: "ecommerce", cat: "powerbi", title: "Análise E-commerce",
-      summary: "Analisei os registros de vendas de um e-commerce utilizando um arquivo Excel de dados abertos disponível no site Kaggle.",
+      summary: "Painel de vendas de e-commerce com dados públicos do Kaggle: evolução do faturamento por categoria, ranking por cidade e por vendedor, margem comparada ao mês anterior e análise de frete por país, região e categoria.",
       stack: ["Power BI", "Kaggle", "DAX"],
       embed: { type: "powerbi", url: PB("eyJrIjoiYmNkZjAwNjgtNGRiMi00MmU3LTlkMzctNGYwMjU4ZDcxOWMwIiwidCI6ImUzMTEwYjIyLTMyMGEtNGVkNy1hNzcxLWFhZWQ1ZWRmYTE4NCJ9") },
       sections: [
@@ -199,7 +199,7 @@ window.PORTFOLIO = {
     },
     {
       id: "covid-pbi", cat: "powerbi", title: "Análise de SARS-CoV-2 (Covid-19)",
-      summary: "Analisei os registros de Covid-19 através de um arquivo em Excel de dados abertos, disponível no site do Kaggle.",
+      summary: "Painel de séries temporais da Covid-19 com dados públicos: óbitos e casos por país e por mês, letalidade (óbitos sobre casos), casos acumulados e um ranking interativo da evolução da doença em cada país.",
       stack: ["Power BI", "Kaggle", "Séries temporais"],
       embed: { type: "powerbi", url: PB("eyJrIjoiMDJiMTAzMGQtMzVjMy00OWIzLTg2MGYtMTU4ZjI2ZGY5NTYxIiwidCI6ImUzMTEwYjIyLTMyMGEtNGVkNy1hNzcxLWFhZWQ1ZWRmYTE4NCJ9") },
       sections: [
@@ -210,7 +210,7 @@ window.PORTFOLIO = {
     },
     {
       id: "bebidas", cat: "powerbi", title: "Bebidas ao e pelo Mundo",
-      summary: "Analisei os dados oriundos do Kaggle sobre bebidas destiladas, consumo de chopp ou cervejas, vinhos e o consumo de qualquer tipo de bebida alcoólica no mundo. Vale lembrar que, em alguns países, a religião proíbe o consumo. No entanto, independentemente da proibição, o ser humano encontra uma maneira de produzir a bebida e, nos países em que a repressão é maior, foi informada uma bebida típica, da qual coletei as imagens.",
+      summary: "Painel do consumo mundial de álcool por país, com dados públicos do Kaggle: destilados, vinhos e cervejas em valores absolutos e percentuais, incluindo os países com restrição religiosa ao consumo e a bebida típica de cada um.",
       stack: ["Power BI", "Kaggle", "DAX"],
       embed: { type: "powerbi", url: PB("eyJrIjoiZTdhZWNhMmYtMTk5Mi00Y2RhLWE5NGEtZjI4YWQ3NDk0NGM5IiwidCI6ImUzMTEwYjIyLTMyMGEtNGVkNy1hNzcxLWFhZWQ1ZWRmYTE4NCJ9") },
       sections: [
@@ -222,7 +222,7 @@ window.PORTFOLIO = {
     /* ===================== METABASE ===================== */
     {
       id: "comexstat", cat: "metabase", title: "Análise Integrada das Importações Brasileiras via API do ComexStat",
-      summary: "Este projeto visa compreender o cenário das importações e exportações brasileiras a partir de dados oficiais disponibilizados pela API do ComexStat. A motivação surgiu diante das discussões recentes sobre políticas comerciais globais e taxações internacionais, como as propostas por Donald Trump, com foco analítico e técnico, sem viés político.",
+      summary: "Pipeline de comércio exterior com dados oficiais: extração em Python da API do ComexStat (importações por município, produto, país de origem, valor FOB, quantidade e modal), carga normalizada em PostgreSQL e dashboards no Metabase com evolução anual, top 10 países e municípios e participação por modal de transporte.",
       stack: ["Python", "API ComexStat", "PostgreSQL", "Metabase"],
       embed: { type: "pdf", url: DRIVE_EMBED("1Z_h15d6QDDtUj629ELlwLvLL_QYEHgAr") },
       links: [
@@ -246,7 +246,7 @@ window.PORTFOLIO = {
     /* ===================== PYTHON ===================== */
     {
       id: "pop-carceraria", cat: "python", title: "População Carcerária de Minas Gerais",
-      summary: "Este notebook apresenta uma análise abrangente da população carcerária do estado de Minas Gerais. Através de uma série de visualizações e tabelas de dados, exploramos diferentes aspectos dos dados para descobrir insights e padrões.",
+      summary: "Análise exploratória em Python da população carcerária de Minas Gerais: limpeza e tipagem dos dados, estatística descritiva, distribuição de detentos por penitenciária e cidade e série temporal interativa em Plotly, com a leitura de cada gráfico escrita para um público não técnico.",
       stack: ["Python", "Jupyter", "Pandas", "Plotly"],
       embed: { type: "pdf", url: DRIVE_EMBED("1XgbSMIFJ-nnbhLL4xVbr0v6kl3B_W58K") },
       links: [{ label: "PDF gerado do Jupyter Notebook", url: DRIVE("1XgbSMIFJ-nnbhLL4xVbr0v6kl3B_W58K") }],
@@ -266,12 +266,12 @@ window.PORTFOLIO = {
     },
     {
       id: "violencia-mulher", cat: "python", title: "Violência Contra a Mulher",
-      summary: "Este notebook detalha a análise de dados sobre violência contra a mulher em Minas Gerais, cobrindo o período de 2013 a 2023. Utilizando técnicas de ETL (Extração, Transformação e Carregamento) e a junção de diversas fontes de dados, conseguimos estruturar as informações em um modelo Star Schema. Através do Power BI, exploramos diversos aspectos desses dados para identificar padrões e insights significativos sobre a violência contra a mulher na região.",
+      summary: "Pipeline sobre violência contra a mulher em Minas Gerais de 2013 a 2023: ETL em PySpark de 10 arquivos CSV, modelo estrela com dimensões de calendário, município e fatalidade, gravação em Parquet no Google Cloud Storage, carga no BigQuery e análise no Power BI.",
       stack: ["PySpark", "Star Schema", "Parquet", "Cloud Storage", "BigQuery", "Power BI"],
       embed: { type: "pdf", url: DRIVE_EMBED("1rJGmepLhhKq6vudcHYZl5hGl3mf3y_y1") },
       links: [{ label: "PDF gerado do Jupyter Notebook", url: DRIVE("1rJGmepLhhKq6vudcHYZl5hGl3mf3y_y1") }],
       sections: [
-        { p: ["Neste projeto avançado, começamos instalando as bibliotecas necessárias do PySpark para o ETL de 10 arquivos CSV. Após a leitura, unificamos os dados em um único arquivo compilado. Realizamos a limpeza de dados, removendo registros nulos ou em branco, renomeamos colunas e alteramos a tipagem da coluna de vítimas de String para Inteiro. Selecionamos os dados relevantes para criar tabelas em formato Star Schema, incluindo dimensões como Calendário, Município e Fatalidade. Finalmente, transformamos os dados em um arquivo Parquet para melhor desempenho e os armazenamos no BigQuery através do Google Cloud Storage."] }
+        { p: ["O ETL em PySpark lê os 10 arquivos CSV e os unifica numa única base, remove registros nulos ou em branco, padroniza os nomes das colunas e converte a contagem de vítimas de texto para inteiro. Em seguida monta o modelo estrela (dimensões Calendário, Município e Fatalidade), grava as tabelas em Parquet no Google Cloud Storage e carrega no BigQuery, de onde o Power BI consome."] }
       ],
       images: [
         { src: "img/python-0.jpg", cap: "Tabelas em formato Parquet armazenadas no bucket do Cloud Storage" },
@@ -612,7 +612,7 @@ window.PORTFOLIO = {
     /* ===================== LOOKER STUDIO ===================== */
     {
       id: "performance-comercial", cat: "looker", title: "Performance Comercial",
-      summary: "Este dashboard foi desenvolvido com o objetivo de monitorar os principais indicadores de desempenho comercial da empresa. A interface é interativa e responsiva, permitindo análises por filtros como Ano, Mês, Categoria, Linha e Estado.",
+      summary: "Dashboard executivo de performance comercial no Looker Studio: faturamento, quantidade de vendas, ticket médio, peso movimentado e cobertura de clientes, com evolução histórica, visão geográfica e filtros por ano, mês, categoria, linha e estado.",
       stack: ["Looker Studio", "KPIs", "Geo"],
       embed: { type: "looker", url: "https://lookerstudio.google.com/embed/reporting/97d19117-2936-474e-a6d5-41a17e7270a7" },
       links: [{ label: "Abrir no Looker Studio", url: "https://lookerstudio.google.com/reporting/97d19117-2936-474e-a6d5-41a17e7270a7" }],
@@ -642,7 +642,7 @@ window.PORTFOLIO = {
     {
       id: "sql-ecommerce", cat: "sql", title: "Análise e Classificação de Empresas de E-commerce",
       subtitle: "Com foco em especialização por plataforma",
-      summary: "Este projeto consiste em uma análise SQL complexa e otimizada, projetada para extrair insights valiosos de um conjunto de dados de empresas especializadas em desenvolvimento de e-commerce. O objetivo principal é identificar e classificar empresas com base em seu foco em plataformas específicas (Shopify, Magento, WooCommerce, Outras), determinar sua diversidade de atuação e correlacionar essas informações com o porte da empresa e sua localização geográfica.",
+      summary: "Query analítica no BigQuery que classifica empresas de desenvolvimento de e-commerce pela plataforma principal (Shopify, Magento, WooCommerce e outras), mede em quantas plataformas cada uma atua e cruza isso com porte e localização. Usa CTEs, window functions e arrays para gerar rankings por plataforma.",
       stack: ["SQL", "BigQuery", "CTEs", "Window Functions", "Arrays"],
       links: [{ label: "Dataset no Kaggle", url: "https://www.kaggle.com/datasets/nuritasthedataist/ecommerce-companies-dataset" }],
       sections: [
@@ -679,6 +679,50 @@ window.PORTFOLIO = {
     },
 
     /* ===================== DBT ===================== */
+    {
+      id: "dbt-finance-planning", cat: "dbt", title: "FP&A com dbt · DRE, Aging e Previsto x Realizado com Contratos, Semantic Layer e Write-Audit-Publish",
+      summary: "Planejamento financeiro (FP&A) de ponta a ponta para uma distribuidora fictícia, a Aurora Distribuidora S.A. O projeto entrega <b>DRE gerencial</b>, <b>aging da carteira de cobrança</b> e <b>previsto x realizado</b>, com contratos de dados, semantic layer em MetricFlow, Great Expectations e publicação em produção só depois da auditoria (Write-Audit-Publish), tudo orquestrado no Airflow 3 com Cosmos.",
+      stack: ["dbt Core 1.12", "DuckDB", "SQL", "MetricFlow", "Data Contracts", "ODCS", "Great Expectations", "Write-Audit-Publish", "SCD Tipo 2", "Modelagem Dimensional (Kimball)", "Apache Airflow 3", "Astronomer Cosmos", "Docker", "GitHub Actions", "Python", "Parquet", "Google Gemini", "Finanças"],
+      links: [{ label: "Repositório no GitHub", url: "https://github.com/Pantercode/dbt_finance_planning", primary: true }],
+      intro: ["Os números de um fechamento financeiro precisam bater. O projeto trata cada etapa como contrato: o dado entra num banco de auditoria, passa por testes do dbt e por suítes do Great Expectations, e só então é publicado em produção numa transação única. Se algo crítico falha, produção continua com a versão anterior."],
+      sections: [
+        { h: "Produtos de dados", ul: [
+          "<b>DRE gerencial:</b> receita, CMV, despesas, EBITDA e margens por mês, centro de custo e conta (<code>fct_dre_gerencial</code>, <code>rpt_dre_gerencial</code>).",
+          "<b>Aging da carteira de cobrança:</b> faixas de vencimento, inadimplência, PDD requerida, DSO e CEI (<code>fct_aging_carteira</code>, <code>rpt_aging_resumo</code>, <code>rpt_indicadores_cobranca</code>).",
+          "<b>Previsto x realizado:</b> orçado, forecasts e realizado lado a lado, com acurácia de forecast por WAPE e viés (<code>fct_orcado_vs_realizado</code>, <code>fct_acuracia_forecast</code>, <code>rpt_acuracia_forecast</code>)."
+        ] },
+        { h: "Boas práticas aplicadas", ul: [
+          "<b>Contratos de dados:</b> <code>contract.enforced</code> nos marts e contratos ODCS v3 conferidos contra o manifest do dbt.",
+          "<b>Semantic layer (MetricFlow):</b> 6 semantic models, 26 métricas (incluindo YTD, YoY e semi-aditivas) e 4 saved queries exportadas para CSV.",
+          "<b>Great Expectations (GX Core 1.x):</b> 5 suítes em YAML com 31 expectativas, cada uma com severidade crítica ou de alerta.",
+          "<b>Write-Audit-Publish:</b> escrita em <code>fpa_audit.duckdb</code>, auditoria, impressão digital das tabelas e publicação atômica em <code>fpa_prod.duckdb</code> pela macro <code>wap_publicar</code>.",
+          "<b>Histórico:</b> snapshot SCD Tipo 2 do rating de crédito dos clientes."
+        ] },
+        { h: "Dados sintéticos que contam uma história", p: ["Os dados são gerados por uma camada de cenário (determinística por padrão, ou escrita pelo Google Gemini com <code>--gemini</code>) e um motor determinístico, para que as conciliações sempre fechem: razão, plano de contas, centros de custo, clientes, faturas, recebimentos, versões de orçamento e câmbio PTAX."] },
+        { h: "O que observar nos resultados", ul: [
+          "<b>2024 e 2025:</b> crescimento de cerca de 1,2% ao mês e margem EBITDA entre 7% e 8%.",
+          "<b>A partir de abril de 2026:</b> vendas 8% menores e pressão no CMV. O EBITDA de 2026 cai, o atingimento do orçamento piora e o forecast de março de 2026 tem o maior WAPE e o maior viés.",
+          "<b>Cobrança a partir de março de 2026:</b> clientes com rating C, D ou sem rating passam a pagar pior. Sobem inadimplência, PDD requerida e DSO; o CEI cai.",
+          "<b>Qualidade:</b> o Great Expectations aprova com alertas (atingimento de receita fora de 85% a 115% e CEI abaixo de 50%), sem bloquear a publicação."
+        ] },
+        { h: "Orquestração e CI", ul: [
+          "<b>Airflow 3 + Astronomer Cosmos:</b> uma task por nó do dbt, da extração até a publicação em produção.",
+          "<b>Assets:</b> a publicação dispara a DAG <code>fpa_relatorios_semanticos</code>, que roda as saved queries do MetricFlow e gera os CSVs.",
+          "<b>Docker Compose</b> para subir o ambiente e <code>make wap</code> para rodar o fluxo completo localmente.",
+          "<b>GitHub Actions:</b> cada pull request roda o Write-Audit-Publish inteiro."
+        ] },
+        { h: "Em números", ul: [
+          "9 fontes, 30 modelos (10 staging, 4 intermediate, 12 marts e 4 reports), 4 seeds e 1 snapshot.",
+          "11 contratos de modelo, 105 testes de dados, 4 testes unitários e 3 contratos ODCS.",
+          "Cerca de 57 mil linhas no razão e 31 mil linhas de aging, além de 3 exposures documentadas."
+        ] }
+      ],
+      images: [
+        { src: "img/dbt-fin-1.png", cap: "Arquitetura: origens, banco de auditoria, portão de qualidade e publicação em produção" },
+        { src: "img/dbt-fin-2.png", cap: "Linhagem do projeto dbt (gerada a partir do manifest.json): 43 nós e 55 dependências" },
+        { src: "img/dbt-fin-3.png", cap: "DAG do Airflow com Cosmos e a DAG de relatórios disparada por Asset" }
+      ]
+    },
     {
       id: "educacao-dbt", cat: "dbt", title: "Educação · Pipeline ETL com Python + dbt em Docker",
       summary: "Este projeto implementa um pipeline de ETL completo para dados educacionais do INEP/IBGE, utilizando Python, dbt e PostgreSQL, todos orquestrados em contêineres Docker. O objetivo é extrair, organizar e disponibilizar dados em camadas estruturadas (Bronze → Silver → Gold), otimizando a análise e a visualização em ferramentas de BI como Power BI ou Looker Studio.",
