@@ -65,7 +65,8 @@ window.PORTFOLIO_EN = {
     web: "Web Applications",
     visao: "Computer Vision",
     appscript: "AI Agents · Apps Script",
-    "agentes-py-js": "AI Agents · Python · JavaScript"
+    "agentes-py-js": "AI Agents · Python · JavaScript",
+    kafka: "Kafka · Streaming"
   },
 
 

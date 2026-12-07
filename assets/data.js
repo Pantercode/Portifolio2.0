@@ -91,6 +91,7 @@ window.PORTFOLIO = {
     { id: "powerbi", label: "Power BI", icon: "chart" },
     { id: "python", label: "Python", icon: "code" },
     { id: "databricks", label: "Databricks", icon: "bricks" },
+    { id: "kafka", label: "Kafka · Streaming", icon: "flow" },
     { id: "iot", label: "IoT", icon: "chip" },
     { id: "web", label: "Aplicações Web", icon: "globe" },
     { id: "visao", label: "Visão Computacional", icon: "eye" },
@@ -319,7 +320,7 @@ window.PORTFOLIO = {
       ]
     },
     {
-      id: "etl-kafka", cat: "python", title: "ETL Streaming Financeiro · Kafka, PySpark Structured Streaming e Delta Lake",
+      id: "etl-kafka", cat: "kafka", title: "ETL Streaming Financeiro · Kafka, PySpark Structured Streaming e Delta Lake",
       subtitle: "Banco Central, exchanges de cripto e dados macro em tempo real, do Kafka até um modelo estrela com SCD tipo 2",
       summary: "Pipeline de dados em tempo real que coleta de 9 fontes reais (Banco Central SGS e PTAX, Coinbase, Binance, Kraken, Blockchain.com, CoinGecko, Mempool.space, World Bank, US Treasury e FRED), publica tudo no Apache Kafka e processa com PySpark Structured Streaming em arquitetura medalhão sobre Delta Lake. O gold é um modelo estrela com 3 dimensões SCD tipo 2, 6 fatos, candles OHLCV em streaming e marts analíticos, publicado num data warehouse PostgreSQL. Ingestão exactly-once, MERGE idempotente, quarentena de mensagens inválidas e checagens de qualidade de dados. Tudo sobe com um <code>docker compose up</code> e funciona offline em modo mock.",
       stack: ["Apache Kafka (KRaft)", "Kafka UI", "PySpark 3.5", "Structured Streaming", "Delta Lake 3.2", "Arquitetura Medalhão", "SCD Tipo 2", "Star Schema", "PostgreSQL 16", "Python 3.12", "WebSocket", "APIs REST", "API do Banco Central", "Docker", "Docker Compose", "pytest"],
