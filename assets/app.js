@@ -457,7 +457,52 @@
   $("#skills").innerHTML = (person.skillGroups || [{ items: person.skills }]).map(g =>
     `<div class="skill-group">${g.h ? `<small>${esc(g.h)}</small>` : ""}<div class="chips">${g.items.map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div></div>`).join("");
   const soc = person.social.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${SOCIAL_ICON[s.label] || ""}${esc(s.label)}</a>`).join("");
-  $("#social").innerHTML = soc; $("#socialFoot").innerHTML = soc;
+  $("#social").innerHTML = soc;
+
+  // WhatsApp e e-mail. O e-mail abre um menu para o visitante escolher o próprio provedor.
+  const ct = person.contact || {};
+  const MAIL_ICON = '<svg viewBox="0 0 24 24" class="ico-mail"><path d="M3 5h18v14H3z"/><path d="M3 6l9 7 9-7"/></svg>';
+  function contactHTML(sobe) {
+    let h = "";
+    if (ct.whatsapp) h += `<a class="wa" href="${esc(ct.whatsapp)}" target="_blank" rel="noopener">${SOCIAL_ICON.WhatsApp}WhatsApp</a>`;
+    if (ct.email) {
+      const to = encodeURIComponent(ct.email);
+      const assunto = encodeURIComponent(L("Contato pelo portfólio", "Contact from your portfolio"));
+      const ops = [
+        ["Gmail", `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${assunto}`],
+        ["Outlook / Hotmail", `https://outlook.live.com/mail/0/deeplink/compose?to=${to}&subject=${assunto}`],
+        ["Yahoo Mail", `https://compose.mail.yahoo.com/?to=${to}&subject=${assunto}`],
+        [L("App de e-mail do aparelho", "Device email app"), `mailto:${ct.email}?subject=${assunto}`]
+      ];
+      h += `<span class="mail-wrap${sobe ? " up" : ""}">
+        <button type="button" class="mail-btn" aria-haspopup="true" aria-expanded="false">${MAIL_ICON}${esc(ct.email)}</button>
+        <span class="mail-menu" role="menu">
+          <small>${L("Escrever pelo:", "Write with:")}</small>
+          ${ops.map(([n, u]) => `<a role="menuitem" href="${esc(u)}"${u.startsWith("mailto:") ? "" : ' target="_blank" rel="noopener"'}>${esc(n)}</a>`).join("")}
+          <button type="button" role="menuitem" class="mail-copy">${L("Copiar endereço", "Copy address")}</button>
+        </span>
+      </span>`;
+    }
+    return h;
+  }
+  $("#contact").innerHTML = contactHTML(false);
+  $("#socialFoot").innerHTML = soc + contactHTML(true);
+
+  const fecharMenus = except => $$(".mail-wrap.open").forEach(w => { if (w !== except) { w.classList.remove("open"); $(".mail-btn", w).setAttribute("aria-expanded", "false"); } });
+  $$(".mail-wrap").forEach(w => {
+    const btn = $(".mail-btn", w);
+    btn.addEventListener("click", e => { e.stopPropagation(); fecharMenus(w); const on = w.classList.toggle("open"); btn.setAttribute("aria-expanded", String(on)); });
+    $$(".mail-menu a", w).forEach(a => a.addEventListener("click", () => fecharMenus()));
+    $(".mail-copy", w).addEventListener("click", async e => {
+      e.stopPropagation();
+      const b = e.currentTarget, txt = b.textContent;
+      try { await navigator.clipboard.writeText(ct.email); b.textContent = L("Copiado ✓", "Copied ✓"); }
+      catch (err) { b.textContent = ct.email; }
+      setTimeout(() => { b.textContent = txt; fecharMenus(); }, 1400);
+    });
+  });
+  document.addEventListener("click", e => { if (!e.target.closest(".mail-wrap")) fecharMenus(); });
+  addEventListener("keydown", e => { if (e.key === "Escape") fecharMenus(); });
   $("#certGrid").innerHTML = D.certifications.map(c => `<div class="glass cert reveal"><div class="img">${imgHTML(c.img, c.name, "cert", c.issuer)}</div><b>${esc(c.name)}</b><small class="muted" style="text-align:center;font-size:12px;margin-top:-8px">${esc(c.issuer || "")}</small></div>`).join("");
   $("#courseGrid").innerHTML = D.courses.map(c => `<a class="glass course reveal" href="${esc(c.url)}" target="_blank" rel="noopener">
       <span class="badge">${c.img ? imgHTML(c.img, c.name, "course", c.kind) : esc(c.kind)}</span>
