@@ -174,6 +174,22 @@
     </div>
   </div>
 
+  <!-- ================= CONTATO POR E-MAIL (envia direto, sem abrir programa de e-mail) ================= -->
+  <div class="mailbox" id="mailbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mbTitle">
+    <form class="mb-card glass" id="mailForm" novalidate>
+      <button type="button" class="mb-x" id="mbClose" aria-label="Fechar" data-en-aria-label="Close">×</button>
+      <h3 id="mbTitle" data-en="Send me an email">Me envie um e-mail</h3>
+      <label><span data-en="Your name">Seu nome</span><input name="nome" required maxlength="120" autocomplete="name" /></label>
+      <label><span data-en="Your email (for my reply)">Seu e-mail (para eu responder)</span><input name="email" type="email" required maxlength="160" autocomplete="email" /></label>
+      <label><span data-en="Message">Mensagem</span><textarea name="mensagem" rows="5" required maxlength="4000"></textarea></label>
+      <input type="text" name="_honey" class="mb-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <div class="mb-foot">
+        <span class="mb-msg" id="mbMsg" role="status"></span>
+        <button class="btn btn-primary btn-sm" type="submit" id="mbSend" data-en="Send">Enviar</button>
+      </div>
+    </form>
+  </div>
+
   <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Imagens do projeto" data-en-aria-label="Project images">
     <div class="lb-top">
       <button class="lb-back" type="button" id="lbClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span data-en="Back">Voltar</span></button>
