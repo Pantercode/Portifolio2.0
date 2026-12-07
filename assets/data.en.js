@@ -68,6 +68,7 @@ window.PORTFOLIO_EN = {
     "agentes-py-js": "AI Agents · Python · JavaScript"
   },
 
+
   terms: {
     "Modelagem Dimensional (Kimball)": "Dimensional Modeling (Kimball)",
     "SCD Tipo 2": "SCD Type 2",
@@ -324,6 +325,49 @@ window.PORTFOLIO_EN = {
           "<b>Delta Lake:</b> ACID transactions, MERGE and time travel in the lakehouse.",
           "<b>PostgreSQL 16:</b> consumption data warehouse with views ready for DBeaver, Metabase or Power BI.",
           "<b>Documentation:</b> 8 documents (architecture, sources, topics, dimensional model, SCD2, PySpark, runbook and troubleshooting) and ADRs for the technical decisions."
+        ] }
+      ]
+    },
+    "bikes-lakehouse": {
+      title: "Bikes Lakehouse · Bike-Share Rebalancing on Databricks",
+      subtitle: "Lakeflow Declarative Pipelines, Unity Catalog, MLflow and Asset Bundles: every hour, the list of stations about to run empty or full",
+      summary: "An end-to-end Databricks project with open Citi Bike (New York) data. It ingests historical trips (about 13 million rows over 3 months), the live station status (GBFS) and the weather (Open-Meteo), processes them in a medallion architecture with Lakeflow Declarative Pipelines (DLT) and governs everything in Unity Catalog. Two demand forecasting models (departures and arrivals per station and hour), tracked in MLflow and versioned in the UC Model Registry with champion/challenger, produce every hour the list of stations at risk of running empty or full, with how many bikes to move and a priority. Orchestration is 3 Lakeflow Jobs defined as code in Databricks Asset Bundles, all on serverless compute.",
+      links: ["GitHub repository"],
+      sections: [
+        { h: "The Problem", p: ["Every bike-share system suffers from imbalance: in the morning residential stations empty out and downtown ones fill up, and in the afternoon the flow reverses. Rebalancing trucks are expensive, so the operations question is: <b>which stations should I bring bikes to or take bikes from right now, given the current state, the hour, the day and the weather in the next few hours?</b>"] },
+        { h: "Solution Architecture", pre: "Sources\n  Live GBFS (station_status / information)\n  Citi Bike tripdata (monthly CSV)\n  Open-Meteo (historical + forecast)\n      │  notebooks 01–03\n      ▼\nUnity Catalog · bikes_lakehouse\n  raw.landing (Volume)\n      │  Auto Loader\n      ▼\n  Lakeflow Declarative Pipeline · bikes_medallion\n    bronze ─► silver (expectations · quarantine · SCD2) ─► gold (materialized views)\n      │\n      ▼\n  ml.station_hour_features (feature table · PK + TIMESERIES)\n      │  MLflow\n      ▼\n  UC Models departures / arrivals  @champion / @challenger\n      │  spark_udf\n      ▼\n  gold.rebalancing_recommendations\n\n  ops.pipeline_event_log ◄── pipeline quality metrics" },
+        { h: "Lakeflow Jobs (Workflows)", ul: [
+          "<b>bikes_backfill (manual):</b> UC setup → trips, weather and GBFS ingestion in parallel → pipeline → features → training of both models with <i>for-each</i> → scoring → quality report.",
+          "<b>bikes_live_rebalancing (hourly):</b> GBFS + weather forecast → pipeline → recommendations, with a health rule for runs over 30 minutes.",
+          "<b>bikes_monthly_retrain (15th of each month):</b> ingests the previous month, recomputes features and retrains. The model is only promoted if it beats the current champion.",
+          "<b>Asset Bundles:</b> pipeline and jobs defined as code, with <code>dev</code> and <code>prod</code> targets and deployment via <code>databricks bundle deploy</code>."
+        ] },
+        { h: "Medallion Pipeline and Delta Lake", ul: [
+          "<b>Bronze:</b> Auto Loader (<code>cloudFiles</code>) with incremental ingestion, schema evolution and a rescued data column.",
+          "<b>Silver:</b> expectations (<code>expect</code>, <code>expect_all_or_drop</code>) with metrics in the event log and a quarantine table with the reason in <code>failed_rules</code>. Nothing is silently dropped.",
+          "<b>SCD Type 2:</b> <code>dim_station</code> with AUTO CDC (<code>apply_changes</code>), keeping the history of station capacity and location changes.",
+          "<b>Gold:</b> materialized views ready for the model and for an AI/BI Dashboard.",
+          "<b>Delta in practice:</b> MERGE, Change Data Feed, time travel, RESTORE, constraints, shallow clone, schema evolution and liquid clustering instead of fixed partitions."
+        ] },
+        { h: "Demand Forecasting Model", ul: [
+          "<b>Targets:</b> departures and arrivals per station per hour, one model each.",
+          "<b>Features:</b> hour, day of week, weekend, weather (temperature, feels-like, humidity, rain, snow, wind, clouds, WMO code), location and the station's historical profile, computed on a window before training to avoid leakage.",
+          "<b>Algorithm:</b> <code>HistGradientBoostingRegressor</code> with Poisson loss, suited to counts with many zeros.",
+          "<b>Temporal validation:</b> profile | train | validation | test. Hyperparameter search uses validation, and the final evaluation uses test.",
+          "<b>Baseline:</b> the historical profile itself, what you would do in a spreadsheet. Each run logs the MAE lift over it.",
+          "<b>Champion/challenger:</b> the new version only gets the <code>@champion</code> alias if it beats the current champion on the same test. Rolling back is just moving the pointer."
+        ] },
+        { h: "Rebalancing Recommendation", p: ["Distributed scoring with <code>mlflow.pyfunc.spark_udf</code> projects each station's stock at the end of the horizon: <code>projected_bikes = bikes_now − Σ predicted departures + Σ predicted arrivals</code>."], ul: [
+          "<b>RISCO_VAZIA (empty risk):</b> stations below the safety buffer.",
+          "<b>RISCO_CHEIA (full risk):</b> stations with no free docks.",
+          "Each recommendation includes the suggested number of bikes to bring or remove and a priority."
+        ] },
+        { h: "Governance with Unity Catalog", ul: [
+          "<b>Catalog, schemas and Volumes:</b> files, tables, features and models governed in one place.",
+          "<b>Group grants:</b> analysts only read <code>gold</code>; engineers write to bronze, silver, gold and ml.",
+          "<b>Row filter and column mask:</b> a partner only sees member trips, with rounded coordinates.",
+          "<b>Lineage:</b> tracing from the CSV to the recommendation via <code>system.access.table_lineage</code>.",
+          "<b>Documentation and discovery:</b> tags, comments and <code>information_schema</code> in Catalog Explorer, plus Lakehouse Monitoring for feature table drift."
         ] }
       ]
     },

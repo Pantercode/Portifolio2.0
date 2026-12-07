@@ -90,6 +90,7 @@ window.PORTFOLIO = {
   categories: [
     { id: "powerbi", label: "Power BI", icon: "chart" },
     { id: "python", label: "Python", icon: "code" },
+    { id: "databricks", label: "Databricks", icon: "bricks" },
     { id: "iot", label: "IoT", icon: "chip" },
     { id: "web", label: "Aplicações Web", icon: "globe" },
     { id: "visao", label: "Visão Computacional", icon: "eye" },
@@ -364,6 +365,50 @@ window.PORTFOLIO = {
           "<b>Delta Lake:</b> transações ACID, MERGE e time travel no lakehouse.",
           "<b>PostgreSQL 16:</b> data warehouse de consumo com views prontas para DBeaver, Metabase ou Power BI.",
           "<b>Documentação:</b> 8 documentos (arquitetura, fontes, tópicos, modelo dimensional, SCD2, PySpark, runbook e troubleshooting) e ADRs das decisões técnicas."
+        ] }
+      ]
+    },
+    {
+      id: "bikes-lakehouse", cat: "databricks", title: "Bikes Lakehouse · Rebalanceamento de Bikes Compartilhadas no Databricks",
+      subtitle: "Lakeflow Declarative Pipelines, Unity Catalog, MLflow e Asset Bundles: de hora em hora, a lista de estações que vão esvaziar ou lotar",
+      summary: "Projeto ponta a ponta em Databricks com dados abertos da Citi Bike (Nova York). Ingere viagens históricas (cerca de 13 milhões de linhas em 3 meses), o estado ao vivo das estações (GBFS) e o clima (Open-Meteo), processa em arquitetura medalhão com Lakeflow Declarative Pipelines (DLT) e governa tudo no Unity Catalog. Dois modelos de previsão de demanda (partidas e chegadas por estação e hora), rastreados no MLflow e versionados no UC Model Registry com champion/challenger, geram de hora em hora a lista de estações em risco de ficar vazias ou lotadas, com quantas bikes mover e a prioridade. A orquestração são 3 Lakeflow Jobs definidos como código em Databricks Asset Bundles, tudo em compute serverless.",
+      stack: ["Databricks", "Unity Catalog", "Lakeflow Declarative Pipelines (DLT)", "Lakeflow Jobs", "Databricks Asset Bundles", "Auto Loader", "Delta Lake", "Liquid Clustering", "Change Data Feed", "AUTO CDC (SCD2)", "Expectations", "Feature Store", "MLflow", "UC Model Registry", "Scikit-learn", "PySpark", "Spark SQL", "Serverless", "GBFS", "Open-Meteo"],
+      links: [{ label: "Repositório no GitHub", url: "https://github.com/Pantercode/elt_databricks_delta" }],
+      sections: [
+        { h: "O Problema", p: ["Todo sistema de bikes compartilhadas sofre com desbalanceamento: de manhã as estações residenciais esvaziam e as do centro lotam, e à tarde o fluxo se inverte. Caminhões de rebalanceamento custam caro, então a pergunta da operação é: <b>em quais estações devo levar ou retirar bikes agora, considerando o estado atual, a hora, o dia e o clima das próximas horas?</b>"] },
+        { h: "Arquitetura da Solução", pre: "Fontes\n  GBFS ao vivo (station_status / information)\n  Citi Bike tripdata (CSV mensal)\n  Open-Meteo (histórico + previsão)\n      │  notebooks 01–03\n      ▼\nUnity Catalog · bikes_lakehouse\n  raw.landing (Volume)\n      │  Auto Loader\n      ▼\n  Lakeflow Declarative Pipeline · bikes_medallion\n    bronze ─► silver (expectations · quarentena · SCD2) ─► gold (materialized views)\n      │\n      ▼\n  ml.station_hour_features (feature table · PK + TIMESERIES)\n      │  MLflow\n      ▼\n  UC Models departures / arrivals  @champion / @challenger\n      │  spark_udf\n      ▼\n  gold.rebalancing_recommendations\n\n  ops.pipeline_event_log ◄── métricas de qualidade do pipeline" },
+        { h: "Lakeflow Jobs (Workflows)", ul: [
+          "<b>bikes_backfill (manual):</b> setup do UC → ingestão de viagens, clima e GBFS em paralelo → pipeline → features → treino dos dois modelos com <i>for-each</i> → scoring → relatório de qualidade.",
+          "<b>bikes_live_rebalancing (de hora em hora):</b> GBFS + previsão do tempo → pipeline → recomendações, com regra de saúde para execuções acima de 30 minutos.",
+          "<b>bikes_monthly_retrain (dia 15 de cada mês):</b> ingere o mês anterior, recalcula as features e retreina. Só promove o modelo se ele bater o champion atual.",
+          "<b>Asset Bundles:</b> pipeline e jobs definidos como código, com targets <code>dev</code> e <code>prod</code> e deploy com <code>databricks bundle deploy</code>."
+        ] },
+        { h: "Pipeline Medalhão e Delta Lake", ul: [
+          "<b>Bronze:</b> Auto Loader (<code>cloudFiles</code>) com ingestão incremental, evolução de schema e coluna de resgate.",
+          "<b>Silver:</b> expectations (<code>expect</code>, <code>expect_all_or_drop</code>) com métricas no event log e tabela de quarentena com o motivo em <code>failed_rules</code>. Nada é descartado em silêncio.",
+          "<b>SCD tipo 2:</b> <code>dim_station</code> com AUTO CDC (<code>apply_changes</code>), guardando o histórico de mudanças de capacidade e de localização das estações.",
+          "<b>Gold:</b> materialized views prontas para o modelo e para um AI/BI Dashboard.",
+          "<b>Delta na prática:</b> MERGE, Change Data Feed, time travel, RESTORE, constraints, shallow clone, evolução de schema e liquid clustering no lugar de partições fixas."
+        ] },
+        { h: "Modelo de Previsão de Demanda", ul: [
+          "<b>Alvos:</b> partidas e chegadas por estação por hora, com um modelo para cada.",
+          "<b>Features:</b> hora, dia da semana, fim de semana, clima (temperatura, sensação térmica, umidade, chuva, neve, vento, nuvens, código WMO), localização e perfil histórico da estação, calculado numa janela anterior ao treino para não haver vazamento.",
+          "<b>Algoritmo:</b> <code>HistGradientBoostingRegressor</code> com perda Poisson, adequada a contagens com muitos zeros.",
+          "<b>Validação temporal:</b> perfil | treino | validação | teste. A busca de hiperparâmetros usa a validação, e a avaliação final usa o teste.",
+          "<b>Baseline:</b> o próprio perfil histórico, o que se faria numa planilha. Cada run registra o ganho de MAE sobre ele.",
+          "<b>Champion/challenger:</b> a nova versão só recebe o alias <code>@champion</code> se bater o campeão atual no mesmo teste. Voltar atrás é só trocar o ponteiro."
+        ] },
+        { h: "Recomendação de Rebalanceamento", p: ["O scoring distribuído com <code>mlflow.pyfunc.spark_udf</code> projeta o estoque de cada estação ao fim do horizonte: <code>bikes_projetadas = bikes_agora − Σ partidas previstas + Σ chegadas previstas</code>."], ul: [
+          "<b>RISCO_VAZIA:</b> estações abaixo do colchão de segurança.",
+          "<b>RISCO_CHEIA:</b> estações sem docas livres.",
+          "Cada recomendação traz a quantidade sugerida de bikes a levar ou retirar e uma prioridade."
+        ] },
+        { h: "Governança com Unity Catalog", ul: [
+          "<b>Catálogo, schemas e Volumes:</b> arquivos, tabelas, features e modelos governados num só lugar.",
+          "<b>Grants por grupo:</b> analistas leem só o <code>gold</code>; engenheiros escrevem em bronze, silver, gold e ml.",
+          "<b>Row filter e column mask:</b> um parceiro vê só as viagens de membros, com coordenadas arredondadas.",
+          "<b>Lineage:</b> rastreio do CSV até a recomendação via <code>system.access.table_lineage</code>.",
+          "<b>Documentação e descoberta:</b> tags, comentários e <code>information_schema</code> no Catalog Explorer, além de Lakehouse Monitoring para drift da feature table."
         ] }
       ]
     },
