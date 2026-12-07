@@ -12,11 +12,12 @@ window.PORTFOLIO = {
     role: "Supervisor de Dados",
     tagline: "Analytics Engineering · IA Generativa, LLM e RAG · Análise de Dados",
     location: "Belo Horizonte, MG · Brasil",
-    photo: "img/foto-perfil.png",
+    photo: "img/marcell_bonitao.jpg",
     bioTitle: "Quem sou eu",
     bio: "Sou Supervisor de Dados na Shopee, onde lidero o time de dados e a inteligência analítica da operação logística do SOC MG4. Minha especialidade é Analytics Engineering: desenho a camada de dados em que a empresa confia para decidir. Como Analytics Engineer na DUX Company, arquitetei as camadas Gold e Diamond do Data Lakehouse com dbt, BigQuery e CI/CD, atendendo FP&A, crédito e cobrança, logística, S&OP, controladoria e CX. Trabalho com modelagem dimensional, SCD Tipo 2, contratos de dados, semantic layer e Write-Audit-Publish, para que nenhum número chegue ao negócio sem passar por testes. Na IA generativa, construo agentes e aplicações RAG em produção: busca híbrida com pgvector, chamada de ferramentas, Texto-para-SQL, respostas com a fonte citada e acurácia medida com avaliação automatizada, usando LangGraph, LangChain e Google Gemini. Fecho o ciclo na análise: indicadores e dashboards em Power BI e Looker Studio que contam a história por trás dos números. São mais de 6 anos entre gestão de operação e dados, em empresas como Shopee, Vale, Saúde Petrobras e DUX Company.",
     social: [
       { label: "LinkedIn", url: "https://www.linkedin.com/in/marcell-felipe-de-paula-oliveira-219525199/" },
+      { label: "WhatsApp", url: "https://wa.me/553182602142?s=t" },
       { label: "GitHub", url: "https://github.com/Pantercode/" }
     ],
     skillsImage: "img/biografia-1.jpg",

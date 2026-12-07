@@ -25,7 +25,8 @@
   };
   const SOCIAL_ICON = {
     LinkedIn: '<svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.2 1.5-2.2 2.9V21H9z"/></svg>',
-    GitHub: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .8.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>'
+    GitHub: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .8.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>',
+    WhatsApp: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>'
   };
   const hash = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
   const linksCount = p => (p.links || []).length + (p.embed ? 1 : 0);
@@ -361,14 +362,63 @@
       $(".embed-poster", box).classList.add("gone");
       $("iframe", box).addEventListener("load", () => { const l = $(".ep-loading", box); l && l.remove(); });
     }));
-    $$(".gallery figure").forEach(f => f.addEventListener("click", () => { if (!$("img", f)) return; $("#lbImg").src = f.dataset.src; $("#lbCap").textContent = f.dataset.cap; $("#lightbox").classList.add("open"); }));
+    $$(".gallery").forEach(g => {
+      const figs = $$("figure", g);
+      figs.forEach((f, i) => f.addEventListener("click", () => {
+        if (!$("img", f)) return;
+        // só entram no visualizador as imagens que carregaram
+        const fotos = figs.filter(x => $("img", x)).map(x => ({ src: x.dataset.src, cap: x.dataset.cap }));
+        openLightbox(fotos, fotos.findIndex(x => x.src === f.dataset.src));
+      }));
+    });
   }
+
+  /* ---------- LIGHTBOX: voltar, anterior e próxima ---------- */
+  const lb = $("#lightbox");
+  let lbFotos = [], lbI = 0, lbFoco = null;
+  function lbShow(i) {
+    lbI = (i + lbFotos.length) % lbFotos.length;
+    const f = lbFotos[lbI];
+    $("#lbImg").src = f.src; $("#lbImg").alt = f.cap || ""; $("#lbCap").textContent = f.cap || "";
+    $("#lbCount").textContent = `${lbI + 1} / ${lbFotos.length}`;
+    const varias = lbFotos.length > 1;
+    $("#lbPrev").hidden = !varias; $("#lbNext").hidden = !varias; $("#lbCount").hidden = !varias;
+  }
+  function openLightbox(fotos, i) {
+    if (!fotos.length) return;
+    lbFotos = fotos; lbFoco = document.activeElement;
+    lbShow(Math.max(i, 0));
+    lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
+    $("#lbClose").focus();
+  }
+  function closeLightbox() {
+    lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true");
+    if (lbFoco && lbFoco.focus) lbFoco.focus();
+  }
+  const lbOpen = () => lb.classList.contains("open");
+  $("#lbClose").addEventListener("click", closeLightbox);
+  $("#lbPrev").addEventListener("click", () => lbShow(lbI - 1));
+  $("#lbNext").addEventListener("click", () => lbShow(lbI + 1));
+  // clicar fora da imagem (no fundo escuro) também volta
+  lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("lb-stage")) closeLightbox(); });
+  addEventListener("keydown", e => {
+    if (!lbOpen()) return;
+    if (e.key === "ArrowLeft") { lbShow(lbI - 1); e.preventDefault(); }
+    if (e.key === "ArrowRight") { lbShow(lbI + 1); e.preventDefault(); }
+  });
+  // deslizar o dedo no celular
+  let toqueX = null;
+  lb.addEventListener("touchstart", e => { toqueX = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", e => {
+    if (toqueX === null || lbFotos.length < 2) return;
+    const dx = e.changedTouches[0].clientX - toqueX; toqueX = null;
+    if (Math.abs(dx) > 50) lbShow(lbI + (dx < 0 ? 1 : -1));
+  });
   function closeDrawer() {
     drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); document.body.style.overflow = "";
     try { history.replaceState(null, "", "#projetos"); } catch (e) {}
   }
   $$("[data-close]", drawer).forEach(b => b.addEventListener("click", closeDrawer));
-  $("#lightbox").addEventListener("click", () => $("#lightbox").classList.remove("open"));
 
   /* ---------- CMD K ---------- */
   const cmdk = $("#cmdk"), cIn = $("#cmdkInput"), cList = $("#cmdkList");
@@ -392,7 +442,8 @@
   });
   addEventListener("keydown", e => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmdk(); }
-    if (e.key === "Escape") { closeCmdk(); if (drawer.classList.contains("open")) closeDrawer(); $("#lightbox").classList.remove("open"); }
+    // Esc com uma imagem aberta só fecha a imagem e volta para o projeto
+    if (e.key === "Escape") { if (lbOpen()) { closeLightbox(); return; } closeCmdk(); if (drawer.classList.contains("open")) closeDrawer(); }
   });
 
   /* ---------- ABOUT / CERTS / COURSES ---------- */

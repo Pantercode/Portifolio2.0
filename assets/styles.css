@@ -36,7 +36,7 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;margin:0}
 .topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:24px;padding:14px clamp(16px,4vw,48px);
   background:linear-gradient(180deg,rgba(1,8,2,.9),rgba(1,8,2,.55));backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand-orb{width:34px;height:34px;border-radius:50%;background:url(../img/foto-perfil.png) center/cover,#041106;border:1.5px solid var(--teal);box-shadow:0 0 18px rgba(0,255,65,.6)}
+.brand-orb{width:34px;height:34px;border-radius:50%;background:url(../img/marcell_bonitao.jpg) center/cover,#041106;border:1.5px solid var(--teal);box-shadow:0 0 18px rgba(0,255,65,.6)}
 .brand-text{display:flex;flex-direction:column;line-height:1.1}
 .brand-text b{font-family:var(--display);font-size:15px}
 .brand-text small{color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
@@ -270,10 +270,22 @@ pre.ascii{font:13px/1.5 var(--mono);background:#010701;border:1px solid var(--li
 .cmdk-panel li small{color:var(--muted)}
 .cmdk-panel li.sel,.cmdk-panel li:hover{background:rgba(0,255,65,.1)}
 
-.lightbox{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.9);display:none;place-items:center;padding:4vw;cursor:zoom-out}
-.lightbox.open{display:grid}
-.lightbox img{max-height:82vh;border-radius:12px}
-.lightbox p{color:var(--muted);text-align:center}
+.lightbox{position:fixed;inset:0;z-index:80;background:rgba(1,8,2,.97);display:none;align-items:center;justify-content:center;padding:72px 84px 24px}
+.lightbox.open{display:flex}
+.lb-stage{margin:0;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:0}
+.lb-stage img{max-width:100%;max-height:calc(100vh - 150px);object-fit:contain;border-radius:12px;background:#041106}
+.lb-stage figcaption{color:var(--muted);text-align:center;font-size:14px;max-width:760px}
+.lb-top{position:absolute;top:16px;left:20px;right:20px;display:flex;align-items:center;justify-content:space-between}
+.lb-back{display:inline-flex;align-items:center;gap:6px;padding:9px 16px 9px 10px;border-radius:999px;border:1px solid rgba(0,255,65,.45);background:rgba(4,17,6,.85);color:var(--text);font:600 14px var(--body,inherit);cursor:pointer}
+.lb-back:hover,.lb-back:focus-visible{border-color:var(--teal);box-shadow:0 0 16px rgba(0,255,65,.35)}
+.lb-count{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid rgba(0,255,65,.45);background:rgba(4,17,6,.85);color:var(--text);display:grid;place-items:center;cursor:pointer}
+.lb-nav:hover,.lb-nav:focus-visible{border-color:var(--teal);box-shadow:0 0 18px rgba(0,255,65,.4)}
+.lb-nav[hidden]{display:none}
+.lb-prev{left:18px}.lb-next{right:18px}
+.lightbox svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lb-back svg{width:18px;height:18px}
+@media (max-width:640px){.lightbox{padding:64px 12px 84px}.lb-nav{top:auto;bottom:16px;transform:none;width:48px;height:48px}.lb-prev{left:calc(50% - 60px)}.lb-next{right:calc(50% - 60px)}}
 
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{50%{box-shadow:0 0 60px rgba(0,255,65,.75),0 0 0 10px rgba(0,255,65,.14),0 0 0 22px rgba(0,255,65,.06)}}
