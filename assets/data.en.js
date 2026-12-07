@@ -278,6 +278,55 @@ window.PORTFOLIO_EN = {
         ] }
       ]
     },
+    "etl-kafka": {
+      title: "Financial Streaming ETL · Kafka, PySpark Structured Streaming and Delta Lake",
+      subtitle: "Central Bank, crypto exchanges and macro data in real time, from Kafka to a star schema with SCD Type 2",
+      summary: "A real-time data pipeline that collects from 9 real sources (Brazilian Central Bank SGS and PTAX, Coinbase, Binance, Kraken, Blockchain.com, CoinGecko, Mempool.space, World Bank, US Treasury and FRED), publishes everything to Apache Kafka and processes it with PySpark Structured Streaming in a medallion architecture on Delta Lake. The gold layer is a star schema with 3 SCD Type 2 dimensions, 6 facts, streaming OHLCV candles and analytical marts, published to a PostgreSQL data warehouse. Exactly-once ingestion, idempotent MERGE, quarantine for invalid messages and data quality checks. Everything starts with a single <code>docker compose up</code> and runs offline in mock mode.",
+      links: ["GitHub repository"],
+      sections: [
+        { h: "Solution Architecture", pre: "Sources (REST and WebSocket)\n  BCB SGS · PTAX · World Bank · US Treasury · FRED\n  Coinbase · Binance · Kraken · Blockchain.com · CoinGecko · Mempool\n      │\n      ▼\n5 Python producers ──► Apache Kafka (KRaft) · 9 topics\n      │                 ref.* · macro.* · cambio.* · cripto.*\n      ▼\nBRONZE   raw Kafka events (append-only, exactly-once)\n      │\n      ▼\nSILVER   typed · deduplicated (MERGE) ─┬─► _quarentena (with the reason)\n      │\n      ▼\nGOLD     SCD2 dimensions · facts · 1-min OHLCV · marts · quality\n      │\n      ▼\nPostgreSQL (dw schema) ──► BI / SQL" },
+        { h: "Sources and Kafka Topics", ul: [
+          "<b>Brazilian Central Bank (SGS and PTAX):</b> Selic, CDI, IPCA, IGP-M, IBC-Br and exchange rate bulletins for 7 currencies.",
+          "<b>Exchanges via WebSocket:</b> real-time BTC and ETH trades on Coinbase, Binance and Kraken, and unconfirmed Bitcoin transactions on Blockchain.com.",
+          "<b>REST polling:</b> prices and ranking of 8 crypto assets (CoinGecko), mempool fees (Mempool.space), GDP and inflation (World Bank), US public debt (US Treasury) and rates and FX (FRED).",
+          "<b>9 topics</b> created idempotently, with key, partitions, retention and JSON contract documented.",
+          "<b>Mock mode:</b> with <code>SOURCE_MODE=mock</code> the whole pipeline runs without internet."
+        ] },
+        { h: "Medallion Layers", ul: [
+          "<b>Bronze:</b> a faithful copy of Kafka (original payload + topic, partition, offset and timestamp), partitioned by topic and date. Allows full reprocessing without depending on Kafka retention.",
+          "<b>Silver:</b> typed, validated data deduplicated by natural key with an idempotent <code>MERGE</code> (latest event wins).",
+          "<b>Quarantine:</b> messages that break the contract (invalid JSON, null required field) are kept with the reason. Nothing is silently dropped.",
+          "<b>Gold:</b> star schema, streaming aggregates and BI-ready marts, published to PostgreSQL every minute via incremental JDBC."
+        ] },
+        { h: "Dimensional Model and SCD Type 2", ul: [
+          "<b>SCD2 dimensions:</b> <code>dim_indicador</code>, <code>dim_moeda</code> and <code>dim_criptoativo</code>, with <code>valid_from</code>, <code>valid_to</code>, <code>is_current</code> and version. Plus <code>dim_tempo</code> (2000–2035) and <code>dim_exchange</code>.",
+          "<b>6 facts:</b> economic indicator, FX quote, crypto price, crypto trade, BTC transaction and BTC mempool.",
+          "<b>SCD2 with a single MERGE:</b> the <i>hash_diff</i> detects the change, closes the old version and opens the new one atomically.",
+          "<b>Point-in-time lookup:</b> each fact links to the dimension version valid on the event date, using a broadcast range join.",
+          "<b>Live demo:</b> editing the indicator catalog makes the producer republish the reference and Spark create a new dimension version within seconds."
+        ] },
+        { h: "Streaming PySpark", ul: [
+          "<code>readStream.format(\"kafka\")</code> with <code>subscribePattern</code> and Delta as a streaming source between layers.",
+          "<code>foreachBatch</code> + <code>DeltaTable.merge</code> for idempotent upserts.",
+          "<code>withWatermark</code> + <code>window</code> + <code>min_by</code>/<code>max_by</code> for 1-minute OHLCV candles, and <code>dropDuplicatesWithinWatermark</code>.",
+          "Streaming <code>percentile_approx</code> and window functions (<code>lag</code>, <code>rangeBetween</code>, <code>percent_rank</code>) in the marts.",
+          "<code>pivot</code> for real interest rate and cross-exchange arbitrage; 12-month accumulated IPCA with <code>exp(sum(log1p(x)))</code>.",
+          "<b>Maintenance:</b> on-demand <code>OPTIMIZE</code>, <code>VACUUM</code> and retention."
+        ] },
+        { h: "Marts and Data Quality", ul: [
+          "<b>Marts:</b> indicator changes, real interest rate (Selic × 12-month IPCA), FX volatility, crypto arbitrage across exchanges and daily crypto summary.",
+          "<b>Data quality:</b> rules run every 5 minutes, with results stored in their own table and a view of the latest run.",
+          "<b>pytest tests:</b> normalizers and API parsing in the producers; SCD2, point-in-time, quarantine, idempotent MERGE and marts in Spark."
+        ] },
+        { h: "Main Components", ul: [
+          "<b>Apache Kafka in KRaft mode:</b> broker without ZooKeeper, with Kafka UI to inspect topics and messages.",
+          "<b>Standalone Spark cluster:</b> master, worker and 5 applications (bronze, macro gold, crypto gold, analytics and publisher), each with its own Spark UI.",
+          "<b>Delta Lake:</b> ACID transactions, MERGE and time travel in the lakehouse.",
+          "<b>PostgreSQL 16:</b> consumption data warehouse with views ready for DBeaver, Metabase or Power BI.",
+          "<b>Documentation:</b> 8 documents (architecture, sources, topics, dimensional model, SCD2, PySpark, runbook and troubleshooting) and ADRs for the technical decisions."
+        ] }
+      ]
+    },
     "covid-python": {
       title: "Covid-19 Worldwide",
       summary: "Exploratory analysis of worldwide Covid-19 data in Python, with the full report exported to PDF.",

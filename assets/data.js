@@ -318,6 +318,56 @@ window.PORTFOLIO = {
       ]
     },
     {
+      id: "etl-kafka", cat: "python", title: "ETL Streaming Financeiro · Kafka, PySpark Structured Streaming e Delta Lake",
+      subtitle: "Banco Central, exchanges de cripto e dados macro em tempo real, do Kafka até um modelo estrela com SCD tipo 2",
+      summary: "Pipeline de dados em tempo real que coleta de 9 fontes reais (Banco Central SGS e PTAX, Coinbase, Binance, Kraken, Blockchain.com, CoinGecko, Mempool.space, World Bank, US Treasury e FRED), publica tudo no Apache Kafka e processa com PySpark Structured Streaming em arquitetura medalhão sobre Delta Lake. O gold é um modelo estrela com 3 dimensões SCD tipo 2, 6 fatos, candles OHLCV em streaming e marts analíticos, publicado num data warehouse PostgreSQL. Ingestão exactly-once, MERGE idempotente, quarentena de mensagens inválidas e checagens de qualidade de dados. Tudo sobe com um <code>docker compose up</code> e funciona offline em modo mock.",
+      stack: ["Apache Kafka (KRaft)", "Kafka UI", "PySpark 3.5", "Structured Streaming", "Delta Lake 3.2", "Arquitetura Medalhão", "SCD Tipo 2", "Star Schema", "PostgreSQL 16", "Python 3.12", "WebSocket", "APIs REST", "API do Banco Central", "Docker", "Docker Compose", "pytest"],
+      links: [{ label: "Repositório no GitHub", url: "https://github.com/Pantercode/etl_kafka" }],
+      sections: [
+        { h: "Arquitetura da Solução", pre: "Fontes (REST e WebSocket)\n  BCB SGS · PTAX · World Bank · US Treasury · FRED\n  Coinbase · Binance · Kraken · Blockchain.com · CoinGecko · Mempool\n      │\n      ▼\n5 produtores Python ──► Apache Kafka (KRaft) · 9 tópicos\n      │                  ref.* · macro.* · cambio.* · cripto.*\n      ▼\nBRONZE   eventos brutos do Kafka (append-only, exactly-once)\n      │\n      ▼\nSILVER   tipado · deduplicado (MERGE) ─┬─► _quarentena (com o motivo)\n      │\n      ▼\nGOLD     dimensões SCD2 · fatos · OHLCV 1 min · marts · qualidade\n      │\n      ▼\nPostgreSQL (schema dw) ──► BI / SQL" },
+        { h: "Fontes e Tópicos Kafka", ul: [
+          "<b>Banco Central (SGS e PTAX):</b> Selic, CDI, IPCA, IGP-M, IBC-Br e boletins de câmbio de 7 moedas.",
+          "<b>Exchanges via WebSocket:</b> negócios em tempo real de BTC e ETH na Coinbase, Binance e Kraken, e transações Bitcoin não confirmadas na Blockchain.com.",
+          "<b>REST polling:</b> preços e ranking de 8 criptoativos (CoinGecko), taxas do mempool (Mempool.space), PIB e inflação (World Bank), dívida pública dos EUA (US Treasury) e juros e câmbio (FRED).",
+          "<b>9 tópicos</b> criados de forma idempotente, com chave, partições, retenção e contrato JSON documentados.",
+          "<b>Modo mock:</b> com <code>SOURCE_MODE=mock</code> o pipeline inteiro roda sem internet."
+        ] },
+        { h: "Camadas do Medalhão", ul: [
+          "<b>Bronze:</b> cópia fiel do Kafka (payload original + tópico, partição, offset e timestamp), particionada por tópico e data. Permite reprocessar tudo sem depender da retenção do Kafka.",
+          "<b>Silver:</b> dados tipados, validados e deduplicados por chave natural com <code>MERGE</code> idempotente (o último evento vence).",
+          "<b>Quarentena:</b> mensagens fora do contrato (JSON inválido, campo obrigatório nulo) ficam guardadas com o motivo. Nada é descartado em silêncio.",
+          "<b>Gold:</b> modelo estrela, agregados de streaming e marts prontos para BI, publicados no PostgreSQL a cada minuto via JDBC incremental."
+        ] },
+        { h: "Modelo Dimensional e SCD Tipo 2", ul: [
+          "<b>Dimensões SCD2:</b> <code>dim_indicador</code>, <code>dim_moeda</code> e <code>dim_criptoativo</code>, com <code>valid_from</code>, <code>valid_to</code>, <code>is_current</code> e versão. Mais <code>dim_tempo</code> (2000–2035) e <code>dim_exchange</code>.",
+          "<b>6 fatos:</b> indicador econômico, cotação de câmbio, preço cripto, negociação cripto, transação BTC e mempool BTC.",
+          "<b>SCD2 com um único MERGE:</b> o <i>hash_diff</i> detecta a mudança, fecha a versão antiga e abre a nova de forma atômica.",
+          "<b>Lookup point-in-time:</b> cada fato se liga à versão da dimensão vigente na data do evento, com broadcast join por intervalo.",
+          "<b>Demonstração ao vivo:</b> editar o catálogo de indicadores faz o produtor republicar a referência e o Spark gerar uma nova versão na dimensão em segundos."
+        ] },
+        { h: "PySpark em Streaming", ul: [
+          "<code>readStream.format(\"kafka\")</code> com <code>subscribePattern</code> e Delta como fonte de streaming entre as camadas.",
+          "<code>foreachBatch</code> + <code>DeltaTable.merge</code> para upsert idempotente.",
+          "<code>withWatermark</code> + <code>window</code> + <code>min_by</code>/<code>max_by</code> para candles OHLCV de 1 minuto, e <code>dropDuplicatesWithinWatermark</code>.",
+          "<code>percentile_approx</code> em streaming e window functions (<code>lag</code>, <code>rangeBetween</code>, <code>percent_rank</code>) nos marts.",
+          "<code>pivot</code> para juro real e arbitragem entre exchanges; IPCA acumulado de 12 meses com <code>exp(sum(log1p(x)))</code>.",
+          "<b>Manutenção:</b> <code>OPTIMIZE</code>, <code>VACUUM</code> e retenção sob demanda."
+        ] },
+        { h: "Marts e Qualidade de Dados", ul: [
+          "<b>Marts:</b> variação de indicadores, juro real (Selic × IPCA 12m), volatilidade do câmbio, arbitragem cripto entre exchanges e resumo diário cripto.",
+          "<b>Qualidade de dados:</b> regras executadas a cada 5 minutos, com o resultado gravado numa tabela própria e uma view com a última execução.",
+          "<b>Testes com pytest:</b> normalizadores e parsing das APIs nos produtores; SCD2, point-in-time, quarentena, MERGE idempotente e marts no Spark."
+        ] },
+        { h: "Componentes Principais", ul: [
+          "<b>Apache Kafka em modo KRaft:</b> broker sem ZooKeeper, com Kafka UI para inspecionar tópicos e mensagens.",
+          "<b>Cluster Spark standalone:</b> master, worker e 5 aplicações (bronze, gold macro, gold cripto, analytics e publisher), cada uma com sua Spark UI.",
+          "<b>Delta Lake:</b> transações ACID, MERGE e time travel no lakehouse.",
+          "<b>PostgreSQL 16:</b> data warehouse de consumo com views prontas para DBeaver, Metabase ou Power BI.",
+          "<b>Documentação:</b> 8 documentos (arquitetura, fontes, tópicos, modelo dimensional, SCD2, PySpark, runbook e troubleshooting) e ADRs das decisões técnicas."
+        ] }
+      ]
+    },
+    {
       id: "covid-python", cat: "python", title: "Covid-19 Mundial",
       summary: "Análise exploratória dos dados mundiais de Covid-19 em Python, com o relatório completo exportado em PDF.",
       stack: ["Python", "Jupyter", "Pandas"],
