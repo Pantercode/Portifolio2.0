@@ -195,6 +195,7 @@ section{padding:clamp(56px,8vw,110px) clamp(16px,4vw,48px)}
 .social a.wa:hover{border-color:#25D366;color:#25D366}
 .bio-card{padding:28px}
 .bio-card p{color:#c8dec9;font-size:16px;margin:0 0 26px}
+#bio{white-space:pre-line}
 .bio-card h3{font-size:18px;margin-bottom:14px;color:var(--gold)}
 
 /* ---------- certs/courses ---------- */
