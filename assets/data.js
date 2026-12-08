@@ -25,13 +25,13 @@ window.PORTFOLIO = {
     skillGroups: [
       // Só o que aparece em projeto do portfólio ou na trajetória profissional: cada item tem um exemplo para mostrar na entrevista.
       { h: "Analytics Engineering", items: ["dbt", "Modelagem Dimensional (Kimball)", "Star Schema", "SCD Tipo 2", "Arquitetura Medalhão", "Semantic Layer (MetricFlow)", "Data Contracts", "Data Quality", "Great Expectations", "Write-Audit-Publish"] },
-      { h: "IA Generativa, LLM e RAG", items: ["Agentes de IA", "RAG", "Busca híbrida", "pgvector", "LangGraph", "LangChain", "Google Gemini", "Claude", "Function Calling", "Texto-para-SQL", "Ragas", "Pydantic"] },
+      { h: "IA Generativa, LLM e RAG", items: ["Agentes de IA", "RAG", "Busca híbrida", "pgvector", "LangGraph", "LangChain", "Google Gemini", "Claude", "Function Calling", "Texto-para-SQL", "MCP", "Pydantic"] },
       { h: "Engenharia de Dados e Orquestração", items: ["ETL / ELT", "PySpark", "Databricks", "Delta Lake", "Apache Airflow", "Prefect", "Apache Beam", "Kafka", "Docker", "Git", "GitHub Actions", "CI/CD"] },
       { h: "Bancos e Data Warehouses", items: ["BigQuery", "Snowflake", "DuckDB", "PostgreSQL", "SQL Server", "Oracle", "Presto / Trino", "Supabase", "Parquet"] },
       { h: "Linguagens e Python", items: ["SQL", "Python", "Pandas", "NumPy", "Scikit-learn", "Plotly", "Plotly Dash", "Streamlit", "FastAPI", "Jupyter"] },
       { h: "Análise de Dados, BI e Visualização", items: ["Power BI", "DAX", "Power Query", "Excel", "Looker Studio", "Metabase", "GoodData", "MicroStrategy", "Google Analytics"] },
       { h: "Cloud", items: ["Google Cloud", "Cloud Storage", "Microsoft Azure", "Render", "Vercel"] },
-      { h: "Automação e Low-code", items: ["Google Apps Script", "Power Automate", "Power Apps", "clasp"] },
+      { h: "Automação e Low-code", items: ["RPA", "Power Automate", "Google Apps Script", "Google AppSheet", "Power Apps", "clasp"] },
       { h: "Web", items: ["HTML", "CSS", "JavaScript", "D3.js"] }
     ],
     get skills() { return this.skillGroups.flatMap(g => g.items); }
