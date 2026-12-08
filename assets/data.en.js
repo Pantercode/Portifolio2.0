@@ -2,7 +2,7 @@
    Each entry here overrides the matching text in data.js when the site is in English
    (see assets/i18n.js). Links, images, embeds and ids stay in data.js.
    - person/ai: fields replaced as-is.
-   - skillGroups/career/courses: same order as in data.js.
+   - skillGroups/career/courses/education/languages: same order as in data.js.
    - categories/projects: keyed by id. In projects, "links" and "images" are lists of
      labels/captions in the same order as in data.js; "sections" replaces the whole list.
    - terms: translation of technology tags that are written in Portuguese. */
@@ -13,7 +13,7 @@ window.PORTFOLIO_EN = {
     tagline: "Analytics Engineering · Generative AI, LLM and RAG · Data Analysis",
     location: "Belo Horizonte, MG · Brazil",
     bioTitle: "About me",
-    bio: "I'm a Data Supervisor at Shopee, where I lead the data team and the analytical intelligence of the SOC MG4 logistics operation. My specialty is Analytics Engineering: I design the data layer a company trusts to make decisions. As an Analytics Engineer at DUX Company, I architected the Gold and Diamond layers of the Data Lakehouse with dbt, BigQuery and CI/CD, serving FP&A, credit and collections, logistics, S&OP, controllership and CX. I work with dimensional modeling, SCD Type 2, data contracts, semantic layers and Write-Audit-Publish, so no number reaches the business without passing tests. In generative AI, I build agents and RAG applications in production: hybrid search with pgvector, tool calling, Text-to-SQL, answers with cited sources and accuracy measured through automated evaluation, using LangGraph, LangChain and Google Gemini. I close the loop with analysis: KPIs and dashboards in Power BI and Looker Studio that tell the story behind the numbers. More than 6 years across operations management and data, at companies such as Shopee, Vale, Saúde Petrobras and DUX Company."
+    bio: "I'm a Data Supervisor at Shopee, where I lead the data team and the analytical intelligence of the SOC MG4 logistics operation: I guide the team technically, set the demand-management process and develop people through structured 1:1s and mentoring. My specialty is Analytics Engineering: I design the data layer a company trusts to make decisions. As an Analytics Engineer at DUX Company, I architected the Gold and Diamond layers of the Data Lakehouse with dbt, BigQuery and CI/CD, serving FP&A, credit and collections, logistics, S&OP, controllership and CX. I work with dimensional modeling, SCD Type 2, data contracts, semantic layers and Write-Audit-Publish, so no number reaches the business without passing tests. In generative AI, I build agents and RAG applications in production: hybrid search with pgvector, tool calling, Text-to-SQL, answers with cited sources and accuracy measured through automated evaluation, using LangGraph, LangChain and Google Gemini. I close the loop with analysis: KPIs and dashboards in Power BI and Looker Studio that tell the story behind the numbers. More than 6 years across operations management and data, at companies such as Shopee, Vale, Saúde Petrobras and DUX Company."
   },
 
   skillGroups: [
@@ -30,7 +30,7 @@ window.PORTFOLIO_EN = {
 
   career: [
     { role: "Data Supervisor", period: "Aug 2026 – present", place: "Contagem, MG",
-      text: "Hired to lead the technical data area of SOC MG4 (COP structure), responsible for leading the data team and for the analytical intelligence of People, HSE, Planning, PCP and Logistics Operations (Inbound, Conveyors/Sorting and Outbound)." },
+      text: "Hired to lead the technical data area of SOC MG4 (COP structure), responsible for leading the data team and for the analytical intelligence of People, HSE, Planning, PCP and Logistics Operations (Inbound, Conveyors/Sorting and Outbound). I guide the team technically, set the demand-management policy and develop people through structured 1:1s and mentoring." },
     { role: "BI Analyst | Analytics Engineer", period: "Sep 2024 – Aug 2026", place: "Remote",
       text: "Architecture of the Gold and Diamond layers of the Data Lakehouse with dbt and CI/CD, supporting FP&A, Credit and Collections, Logistics, S&OP, Accounting and Controllership, Costs and CX." },
     { role: "BI Analyst (Analytics Engineer)", period: "Jul 2024 – Sep 2024", place: "Remote",
@@ -52,7 +52,22 @@ window.PORTFOLIO_EN = {
     suggestions: ["Which projects use generative AI?", "Which languages does he speak?", "Show me a Power BI dashboard", "Summarize Marcell's career"]
   },
 
+  education: [
+    { degree: "Associate Degree in Data Architecture", school: "UNOPAR · Universidade Norte do Paraná", period: "2022 – 2024" },
+    { degree: "Executive MBA in Business Intelligence, Big Data, Analytics and Data Science", school: "Anhanguera Educacional", period: "2023 – 2024" },
+    { degree: "Executive MBA in Data Analysis", school: "Anhanguera Educacional", period: "2023 – 2024" },
+    { degree: "Bachelor's Degree in Business Administration", school: "Federal Institute of Southeast Minas Gerais", period: "2018 – 2022" }
+  ],
+
+  languages: [
+    { name: "Portuguese", level: "Native" },
+    { name: "English", level: "Professional working · currently studying at Cultura Inglesa" },
+    { name: "Spanish", level: "Basic" }
+  ],
+
   courses: [
+    { name: "Analytics Engineering Program", detail: "Indicium AI · 2025" },
+    { name: "AI Engineering Program · Parts 1 and 2", detail: "Indicium AI · 2025 – 2026" },
     { name: "Xperium Power BI · Express Track", detail: "Track 1 · Power BI Fundamentals" },
     { name: "Excel Expert", detail: "Certificate" },
     { name: "Xperium Power BI · Full Track", detail: "Complete Power BI Course" },

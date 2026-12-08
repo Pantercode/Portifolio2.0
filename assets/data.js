@@ -14,7 +14,7 @@ window.PORTFOLIO = {
     location: "Belo Horizonte, MG · Brasil",
     photo: "img/marcell_bonitao.jpg",
     bioTitle: "Quem sou eu",
-    bio: "Sou Supervisor de Dados na Shopee, onde lidero o time de dados e a inteligência analítica da operação logística do SOC MG4. Minha especialidade é Analytics Engineering: desenho a camada de dados em que a empresa confia para decidir. Como Analytics Engineer na DUX Company, arquitetei as camadas Gold e Diamond do Data Lakehouse com dbt, BigQuery e CI/CD, atendendo FP&A, crédito e cobrança, logística, S&OP, controladoria e CX. Trabalho com modelagem dimensional, SCD Tipo 2, contratos de dados, semantic layer e Write-Audit-Publish, para que nenhum número chegue ao negócio sem passar por testes. Na IA generativa, construo agentes e aplicações RAG em produção: busca híbrida com pgvector, chamada de ferramentas, Texto-para-SQL, respostas com a fonte citada e acurácia medida com avaliação automatizada, usando LangGraph, LangChain e Google Gemini. Fecho o ciclo na análise: indicadores e dashboards em Power BI e Looker Studio que contam a história por trás dos números. São mais de 6 anos entre gestão de operação e dados, em empresas como Shopee, Vale, Saúde Petrobras e DUX Company.",
+    bio: "Sou Supervisor de Dados na Shopee, onde lidero o time de dados e a inteligência analítica da operação logística do SOC MG4: oriento o time tecnicamente, defino a gestão de demandas e desenvolvo as pessoas com 1:1s estruturados e mentoria. Minha especialidade é Analytics Engineering: desenho a camada de dados em que a empresa confia para decidir. Como Analytics Engineer na DUX Company, arquitetei as camadas Gold e Diamond do Data Lakehouse com dbt, BigQuery e CI/CD, atendendo FP&A, crédito e cobrança, logística, S&OP, controladoria e CX. Trabalho com modelagem dimensional, SCD Tipo 2, contratos de dados, semantic layer e Write-Audit-Publish, para que nenhum número chegue ao negócio sem passar por testes. Na IA generativa, construo agentes e aplicações RAG em produção: busca híbrida com pgvector, chamada de ferramentas, Texto-para-SQL, respostas com a fonte citada e acurácia medida com avaliação automatizada, usando LangGraph, LangChain e Google Gemini. Fecho o ciclo na análise: indicadores e dashboards em Power BI e Looker Studio que contam a história por trás dos números. São mais de 6 anos entre gestão de operação e dados, em empresas como Shopee, Vale, Saúde Petrobras e DUX Company.",
     social: [
       { label: "LinkedIn", url: "https://www.linkedin.com/in/marcell-felipe-de-paula-oliveira-219525199/" },
       { label: "GitHub", url: "https://github.com/Pantercode/" }
@@ -39,7 +39,7 @@ window.PORTFOLIO = {
 
   career: [
     { company: "Shopee", role: "Supervisor de Dados", period: "ago/2026 – atual", place: "Contagem, MG",
-      text: "Contratado para liderar a área técnica de dados do SOC MG4 (estrutura COP), responsável pela liderança do time de dados e pela inteligência analítica de People, HSE, Planning, PCP e Operação Logística (Inbound, Esteiras/Sorting e Outbound).",
+      text: "Contratado para liderar a área técnica de dados do SOC MG4 (estrutura COP), responsável pela liderança do time de dados e pela inteligência analítica de People, HSE, Planning, PCP e Operação Logística (Inbound, Esteiras/Sorting e Outbound). Oriento o time tecnicamente, defino a política de gestão de demandas e desenvolvo as pessoas com 1:1s estruturados e mentoria.",
       stack: ["DataSuite", "Presto SQL", "Python", "Google Apps Script", "SeaTalk"] },
     { company: "DUX Company", role: "Analista de BI | Analytics Engineer", period: "set/2024 – ago/2026", place: "Remoto",
       text: "Arquitetura das camadas Gold e Diamond do Data Lakehouse com dbt e CI/CD, suportando FP&A, Crédito e Cobrança, Logística, S&OP, Contabilidade e Controladoria, Custos e CX.",
@@ -71,17 +71,34 @@ window.PORTFOLIO = {
   },
 
   certifications: [
+    { name: "dbt Fundamentals", issuer: "dbt Labs" },
+    { name: "Databricks Lakehouse", issuer: "Databricks", img: "img/biografia-8.jpg" },
+    { name: "Power BI Specialist" },
     { name: "PL-900", issuer: "Microsoft", img: "img/biografia-2.jpg" },
     { name: "DP-900", issuer: "Microsoft", img: "img/biografia-3.jpg" },
     { name: "AZ-900", issuer: "Microsoft", img: "img/biografia-4.jpg" },
     { name: "Scrum", issuer: "CertiProf", img: "img/biografia-5.jpg" },
     { name: "Business Intelligence", issuer: "CertiProf", img: "img/biografia-6.jpg" },
     { name: "Lean Six Sigma", issuer: "CertiProf", img: "img/biografia-7.jpg" },
-    { name: "Databricks Lakehouse", issuer: "Databricks", img: "img/biografia-8.jpg" },
     { name: "Google Analytics", issuer: "Google", img: "img/biografia-9.jpg" }
   ],
 
+  education: [
+    { degree: "Tecnólogo em Arquitetura de Dados", school: "UNOPAR · Universidade Norte do Paraná", period: "2022 – 2024" },
+    { degree: "Executive MBA em Business Intelligence, Big Data, Analytics e Ciência de Dados", school: "Anhanguera Educacional", period: "2023 – 2024" },
+    { degree: "Executive MBA em Análise de Dados", school: "Anhanguera Educacional", period: "2023 – 2024" },
+    { degree: "Bacharelado em Administração", school: "Instituto Federal do Sudeste de Minas Gerais", period: "2018 – 2022" }
+  ],
+
+  languages: [
+    { name: "Português", level: "Nativo" },
+    { name: "Inglês", level: "Profissional · em curso na Cultura Inglesa" },
+    { name: "Espanhol", level: "Básico" }
+  ],
+
   courses: [
+    { name: "Formação em Engenharia de Analytics", detail: "Indicium AI · 2025", kind: "IND" },
+    { name: "Formação em AI Engineering · Partes 1 e 2", detail: "Indicium AI · 2025 – 2026", kind: "IND" },
     { name: "Xperium Power BI · Trilha Express", detail: "Trilha 1 · Power BI Fundamentals", url: DRIVE("1LEW-XuG6qz8kLv1rJj-G37D6zHwX_pM6"), kind: "PDF" },
     { name: "Excel Expert", detail: "Certificado", url: DRIVE("1LiZeT4yVqPE0kAXIDlai_m7ZHwCvAQ3m"), kind: "PDF" },
     { name: "Xperium Power BI · Trilha Completa", detail: "Curso Completo de Power BI", url: DRIVE("1q_pBMf7f0yVimiXypDLpppZO3xLQQfiz"), kind: "PDF" },

@@ -35,6 +35,8 @@
     if (T.career) D.career.forEach((c, i) => { Object.assign(c, T.career[i] || {}); c.stack = c.stack.map(tr); });
     Object.assign(D.ai, T.ai || {});
     if (T.courses) D.courses.forEach((c, i) => Object.assign(c, T.courses[i] || {}));
+    if (T.education && D.education) D.education.forEach((c, i) => Object.assign(c, T.education[i] || {}));
+    if (T.languages && D.languages) D.languages.forEach((c, i) => Object.assign(c, T.languages[i] || {}));
     D.categories.forEach(c => { if (T.categories && T.categories[c.id]) c.label = T.categories[c.id]; });
     D.projects.forEach(p => {
       const o = (T.projects || {})[p.id];

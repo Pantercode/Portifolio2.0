@@ -57,8 +57,8 @@
   function imgHTML(src, alt, kind = "gallery", extra = "") {
     return `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" data-kind="${kind}" data-extra="${esc(extra)}" />`;
   }
-  const ABBR = { "PL-900": "PL-900", "DP-900": "DP-900", "AZ-900": "AZ-900", "Scrum": "SFPC", "Business Intelligence": "BIFPC", "Lean Six Sigma": "LSSWB", "Databricks Lakehouse": "LAKE", "Google Analytics": "GA" };
-  const ISSUER_COLOR = { Microsoft: "#b6ff3b", CertiProf: "#00ff41", Databricks: "#d4ff3b", Google: "#f5e04a", Alura: "#00ff41" };
+  const ABBR = { "PL-900": "PL-900", "DP-900": "DP-900", "AZ-900": "AZ-900", "Scrum": "SFPC", "Business Intelligence": "BIFPC", "Lean Six Sigma": "LSSWB", "Databricks Lakehouse": "LAKE", "Google Analytics": "GA", "dbt Fundamentals": "dbt", "Power BI Specialist": "PBI" };
+  const ISSUER_COLOR = { "dbt Labs": "#b6ff3b", "Power BI": "#f5e04a", Microsoft: "#b6ff3b", CertiProf: "#00ff41", Databricks: "#d4ff3b", Google: "#f5e04a", Alura: "#00ff41" };
   function fallbackHTML(kind, alt, extra) {
     if (kind === "cert") {
       const c = ISSUER_COLOR[extra] || "#00ff41", ab = ABBR[alt] || alt.slice(0, 5).toUpperCase();
@@ -470,10 +470,19 @@
   const contactHTML = () => ct.whatsapp ? `<a class="wa" href="${esc(ct.whatsapp)}" target="_blank" rel="noopener">${SOCIAL_ICON.WhatsApp}WhatsApp</a>` : "";
   $("#contact").innerHTML = contactHTML();
   $("#socialFoot").innerHTML = soc + contactHTML();
-  $("#certGrid").innerHTML = D.certifications.map(c => `<div class="glass cert reveal"><div class="img">${imgHTML(c.img, c.name, "cert", c.issuer)}</div><b>${esc(c.name)}</b><small class="muted" style="text-align:center;font-size:12px;margin-top:-8px">${esc(c.issuer || "")}</small></div>`).join("");
-  $("#courseGrid").innerHTML = D.courses.map(c => `<a class="glass course reveal" href="${esc(c.url)}" target="_blank" rel="noopener">
-      <span class="badge">${c.img ? imgHTML(c.img, c.name, "course", c.kind) : esc(c.kind)}</span>
-      <span><b>${esc(c.name)}</b><small>${esc(c.detail)}</small></span><span class="go">↗</span></a>`).join("");
+  // Certificado sem imagem ainda: mostra direto o selo desenhado com a sigla.
+  $("#certGrid").innerHTML = D.certifications.map(c => `<div class="glass cert reveal"><div class="img">${c.img ? imgHTML(c.img, c.name, "cert", c.issuer) : fallbackHTML("cert", c.name, c.issuer)}</div><b>${esc(c.name)}</b><small class="muted" style="text-align:center;font-size:12px;margin-top:-8px">${esc(c.issuer || "")}</small></div>`).join("");
+  // Curso com link abre o certificado; sem link (formações em andamento) vira um cartão simples.
+  $("#courseGrid").innerHTML = D.courses.map(c => {
+    const inner = `<span class="badge">${c.img ? imgHTML(c.img, c.name, "course", c.kind) : esc(c.kind)}</span>
+      <span><b>${esc(c.name)}</b><small>${esc(c.detail)}</small></span>`;
+    return c.url ? `<a class="glass course reveal" href="${esc(c.url)}" target="_blank" rel="noopener">${inner}<span class="go">↗</span></a>`
+                 : `<div class="glass course reveal">${inner}</div>`;
+  }).join("");
+  $("#eduGrid").innerHTML = (D.education || []).map(e => `<div class="glass edu reveal">
+      <span class="edu-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+      <span><b>${esc(e.degree)}</b><small>${esc(e.school)}</small><small class="when">${esc(e.period)}</small></span></div>`).join("");
+  $("#langRow").innerHTML = (D.languages || []).map(l => `<div class="glass lang reveal"><b>${esc(l.name)}</b><small>${esc(l.level)}</small></div>`).join("");
 
   $("#timeline").innerHTML = (D.career || []).map((c, i) => `<article class="glass tl-item ${i === 0 ? "now" : ""}">
       <div class="tl-top"><b>${esc(c.role)}</b><span class="co">${esc(c.company)}</span><span class="when">${esc(c.period)} · ${esc(c.place)}</span></div>
