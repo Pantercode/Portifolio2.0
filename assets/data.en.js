@@ -915,7 +915,7 @@ window.PORTFOLIO_EN = {
     "nba": {
       title: "NBA LLM Agents",
       summary: "A web app built with Google Apps Script that shows the performance of about 2,200 NBA players from the 1996-97 to 2022-23 seasons, each with their official photo. It also includes a generative AI analyst (Google Gemini) that answers questions in Portuguese by querying the real data, without making up numbers.",
-      links: ["Open the published app"],
+      links: ["Open the published app", "GitHub repository"],
       intro: ["The goal is to turn a raw play-by-play dataset (2.2 GB) into per-player, per-season statistics and present them in a visual, free app that runs 24/7 on Google's servers, with no server of its own and no paid BI tool."],
       sections: [
         { h: "Project Goals", ul: [
@@ -950,7 +950,7 @@ window.PORTFOLIO_EN = {
     "atlas": {
       title: "Atlas LLM Agents",
       summary: "A web app built with Google Apps Script that shows an interactive social equality map of Brazil's 27 states and 5,570 municipalities. Each place appears with its official flag, and 13 social and economic indicators can color the heat map. The app also has a generative AI analyst (Google Gemini) that tells the story behind each place's name and writes inequality diagnoses in Portuguese based on real IBGE figures, without making up statistics.",
-      links: ["Open the published app"],
+      links: ["Open the published app", "GitHub repository"],
       intro: ["The goal is to bring public data scattered across several sources (IBGE, UNDP, Wikidata and Wikipedia) into a single visual app. It is free and runs 24/7 on Google's servers, with no server of its own, no database and no paid BI tool."],
       sections: [
         { h: "Project Goals", ul: [
@@ -994,7 +994,7 @@ window.PORTFOLIO_EN = {
     "revisa-in": {
       title: "Revisa.In",
       summary: "revisa.in is a web app that reviews LinkedIn profiles with generative AI (Google Gemini) the way a senior Recruitment and Selection specialist would. The user pastes the profile link, enters the role they're looking for and, ideally, uploads the PDF that LinkedIn itself generates. In under a minute and a half, they get a visual report with a score per section, a reading of their career at each company, skills to develop, rewritten texts ready to paste and an action plan.",
-      links: ["Open Revisa.In"],
+      links: ["Open Revisa.In", "GitHub repository"],
       intro: ["The goal is to turn a LinkedIn profile into a practical, well-grounded diagnosis. Before evaluating, the AI searches the web for what the market asks for that role today. The app works for any profession, runs 24/7 in the cloud and has zero infrastructure cost."],
       sections: [
         { h: "Project Goals", ul: [

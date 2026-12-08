@@ -1017,7 +1017,7 @@ window.PORTFOLIO = {
       live: true,
       summary: "Este projeto é um app web feito em Google Apps Script que mostra a performance de cerca de 2.200 jogadores da NBA, das temporadas 1996-97 a 2022-23, cada um com sua foto oficial. Ele também tem um analista de inteligência artificial generativa (Google Gemini) que responde perguntas em português consultando os dados reais, sem inventar números.",
       stack: ["Google Apps Script", "Google Gemini", "Python · pandas", "Google Planilhas", "HTML · CSS · JS", "clasp"],
-      links: [{ label: "Abrir o app publicado", url: "https://script.google.com/macros/s/AKfycbxT9CaMSY7RgzVili2RFphbmQQG4v1WdfjhKCWUdZAmr-WloGE02BytxfFdbQJgZcO19Q/exec", primary: true }],
+      links: [{ label: "Abrir o app publicado", url: "https://script.google.com/macros/s/AKfycbxT9CaMSY7RgzVili2RFphbmQQG4v1WdfjhKCWUdZAmr-WloGE02BytxfFdbQJgZcO19Q/exec", primary: true }, { label: "Repositório no GitHub", url: "https://github.com/Pantercode/Agentes_atualiaveis" }],
       intro: ["O objetivo é transformar um dataset bruto de jogada a jogada (2,2 GB) em estatísticas por jogador e por temporada, e apresentá-las num app visual, gratuito e que roda 24 horas nos servidores do Google, sem precisar de servidor próprio nem de ferramenta de BI paga."],
       sections: [
         { h: "Objetivos do Projeto", ul: [
@@ -1054,7 +1054,7 @@ window.PORTFOLIO = {
       live: true,
       summary: "Este projeto é um app web feito em Google Apps Script que mostra um mapa interativo de igualdade social dos 27 estados e 5.570 municípios brasileiros. Cada lugar aparece com sua bandeira oficial, e há 13 indicadores sociais e econômicos para pintar o mapa de calor. O app também tem um analista de inteligência artificial generativa (Google Gemini), que conta a história do nome de cada lugar e faz diagnósticos de desigualdade em português com base nos números reais do IBGE, sem inventar estatísticas.",
       stack: ["Google Apps Script", "Google Gemini", "D3.js", "APIs do IBGE", "Wikidata", "clasp"],
-      links: [{ label: "Abrir o app publicado", url: "https://script.google.com/macros/s/AKfycbwIjbG9DX2GUEa0kLKeMOSr-ii15mqdJoupO65JxqBYzqppR-Ble_JvLGywpw4iVVkh/exec", primary: true }],
+      links: [{ label: "Abrir o app publicado", url: "https://script.google.com/macros/s/AKfycbwIjbG9DX2GUEa0kLKeMOSr-ii15mqdJoupO65JxqBYzqppR-Ble_JvLGywpw4iVVkh/exec", primary: true }, { label: "Repositório no GitHub", url: "https://github.com/Pantercode/mapa_igualdade_social_Brasil" }],
       intro: ["O objetivo é reunir dados públicos espalhados em várias fontes (IBGE, PNUD, Wikidata e Wikipédia) num único app visual. Ele é gratuito e roda 24 horas nos servidores do Google, sem servidor próprio, banco de dados nem ferramenta de BI paga."],
       sections: [
         { h: "Objetivos do Projeto", ul: [
@@ -1100,7 +1100,7 @@ window.PORTFOLIO = {
       live: true,
       summary: "O revisa.in é um app web que analisa perfis do LinkedIn com inteligência artificial generativa (Google Gemini), como um especialista sênior em Recrutamento e Seleção faria. A pessoa cola o link do perfil, informa o cargo que busca e, de preferência, envia o PDF que o próprio LinkedIn gera. Em menos de um minuto e meio, recebe um relatório visual com nota por seção, leitura da trajetória nas empresas, skills a desenvolver, textos reescritos prontos para colar e um plano de ação.",
       stack: ["Python", "FastAPI", "LangChain", "Google Gemini", "Pydantic", "HTML · CSS · JS", "Render"],
-      links: [{ label: "Abrir o Revisa.In", url: "https://analisador-linkedin.onrender.com/", primary: true }],
+      links: [{ label: "Abrir o Revisa.In", url: "https://analisador-linkedin.onrender.com/", primary: true }, { label: "Repositório no GitHub", url: "https://github.com/Pantercode/analisador_linkedin" }],
       intro: ["O objetivo é transformar um perfil do LinkedIn em um diagnóstico prático e embasado. Antes de avaliar, a IA pesquisa na internet o que o mercado pede hoje para aquele cargo. O app funciona para qualquer profissão, roda 24 horas na nuvem e tem custo zero de infraestrutura."],
       sections: [
         { h: "Objetivos do Projeto", ul: [
