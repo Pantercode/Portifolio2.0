@@ -170,7 +170,20 @@
     });
   }
   scramble($(".hero h1"));
-  const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { scramble(e.target); so.unobserve(e.target); } }), { threshold: .6 });
+  /* ---------- títulos das seções: letras entram em cascata, depois brilho correndo ---------- */
+  function titleFx(h) {
+    if (h.dataset.tfx) return; h.dataset.tfx = 1;
+    const final = h.textContent.trim();
+    if (reduce) { h.classList.add("tfx-done"); return; }
+    h.setAttribute("aria-label", final);
+    let i = 0;
+    h.innerHTML = final.split(" ").map(w =>
+      `<span class="tfx-w" aria-hidden="true">${[...w].map(c => `<span class="tfx-c" style="--i:${i++}">${c.replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]))}</span>`).join("")}</span>`
+    ).join(" ");
+    h.classList.add("tfx-play");
+    setTimeout(() => { h.textContent = final; h.removeAttribute("aria-label"); h.classList.replace("tfx-play", "tfx-done"); }, 750 + i * 45);
+  }
+  const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { titleFx(e.target); so.unobserve(e.target); } }), { threshold: .6 });
   $$(".section-head h2").forEach(h => so.observe(h));
 
   /* ---------- contadores dos KPIs ---------- */

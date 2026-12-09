@@ -126,6 +126,30 @@ html.fx-tv-on, html.fx-tv-on body { overflow: hidden; }
 @keyframes shine { to { background-position: -220% 0 } }
 .hero h1 .scr { color: var(--teal); }
 
+/* ---------- títulos das seções ---------- */
+.section-head h2 { position: relative; display: block; width: fit-content; max-width: 100%; padding-bottom: 10px; }
+.section-head h2::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; border-radius: 3px;
+  background: linear-gradient(90deg, var(--teal), #b8ffc4 60%, var(--gold)); box-shadow: 0 0 14px rgba(0,255,65,.7);
+  transition: width .9s cubic-bezier(.2,.8,.2,1) .25s; }
+.section-head h2.tfx-play::after, .section-head h2.tfx-done::after { width: min(96px, 40%); }
+.section-head h2:hover::after { width: 100%; }
+.tfx-w { display: inline-block; white-space: nowrap; }
+.tfx-c { display: inline-block; color: #eaffea; transform-origin: 50% 100%;
+  animation: tfxIn .7s cubic-bezier(.2,.9,.25,1.2) both; animation-delay: calc(var(--i) * 45ms); }
+@keyframes tfxIn {
+  0%   { opacity: 0; transform: translateY(.55em) rotateX(-80deg) scale(.8); filter: blur(10px); color: var(--teal); }
+  55%  { opacity: 1; color: #b8ffc4; text-shadow: 0 0 18px rgba(0,255,65,.95), 0 0 40px rgba(0,255,65,.5); filter: blur(0); }
+  100% { opacity: 1; transform: none; color: #eaffea; text-shadow: 0 0 0 transparent; }
+}
+.section-head h2.tfx-done {
+  background: linear-gradient(100deg, #eaffea 0 38%, var(--teal) 45%, #f4fff0 50%, var(--gold) 55%, #eaffea 62% 100%);
+  background-size: 260% 100%; background-position: 100% 0;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 18px rgba(0,255,65,.18));
+  animation: tfxShine 6s ease-in-out .2s infinite; }
+@keyframes tfxShine { 0% { background-position: 100% 0 } 35%, 100% { background-position: 0% 0 } }
+.section-head h2.tfx-done:hover { animation: tfxShine 6s ease-in-out infinite, rgbsplit .5s steps(3, end); }
+
 @keyframes blink { 50% { opacity: .3 } }
 
 /* ---------- partículas que explodem do clique ---------- */
@@ -140,7 +164,7 @@ main .reveal.in img { filter: var(--fxi); }
 
 @media (prefers-reduced-motion: reduce) {
   .fx-scan, .fx-sweep, .fx-cursor, .fx-cursor-dot, .fx-flash { display: none }
-  .holo::before, .links path.flow, .grad { animation: none }
+  .holo::before, .links path.flow, .grad, .section-head h2.tfx-done { animation: none }
 }
 
 /* ---------- troca de projeto: TV desliga e liga ---------- */
