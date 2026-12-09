@@ -127,7 +127,7 @@ window.PORTFOLIO = {
   ],
 
   // Abrem primeiro no explorador, nesta ordem: Analytics Engineering e engenharia, depois IA com RAG.
-  featured: ["dbt-finance-planning", "museus-brasil", "etl-kafka", "bikes-lakehouse", "raiz-rag", "altivo"],
+  featured: ["soc-flow", "dbt-finance-planning","museus-brasil", "etl-kafka", "bikes-lakehouse", "raiz-rag", "altivo"],
 
   projects: [
     /* ===================== POWER BI ===================== */
@@ -698,6 +698,44 @@ window.PORTFOLIO = {
     },
 
     /* ===================== DBT ===================== */
+    {
+      id: "soc-flow", cat: "dbt", title: "SOC Flow · Centro de Triagem de E-commerce com dbt, 26 KPIs, Agente de IA e Servidor MCP",
+      summary: "Simulação completa de um centro de triagem de e-commerce (SOC), do caminhão que encosta na doca até o pacote entregue no last mile hub. O projeto entrega o <b>farol dos 26 KPIs</b> da operação em sete pilares, modelados em <b>dbt</b> com testes e contratos, <b>alertas automáticos</b> de backlog e SLA, um <b>app operacional</b> com agente de IA, um <b>dashboard executivo</b> e um <b>servidor MCP</b> que expõe as métricas validadas para qualquer cliente de IA, sem SQL livre.",
+      stack: ["dbt Core", "DuckDB", "SQLite", "SQL", "Python", "Simulação", "Node.js", "Express", "Google Gemini", "Agentes de IA", "MCP", "Plotly Dash", "Pytest", "GitHub Actions", "Slack / Discord", "Logística"],
+      links: [{ label: "Repositório no GitHub", url: "https://github.com/Pantercode/projeto_logistico_start_end", primary: true }],
+      intro: ["Trabalho num centro de triagem e quis um projeto que mostrasse o dia a dia real da operação: pacote PP passando no sorter, geladeira indo para a linha de bulk, caixa amassada parando na EHA, carreta saindo meio vazia e o turno da noite segurando o pico do line haul com metade do time. Nenhum dado é de empresa real. Tudo sai de um simulador com regras e taxas calibradas para se comportar como uma operação de verdade."],
+      sections: [
+        { h: "Arquitetura", ul: [
+          "<b>Simulador em Python:</b> gera caminhões, pacotes, bipagens, avarias, viagens, quadro de pessoal e rituais de segurança num SQLite operacional.",
+          "<b>dbt + DuckDB:</b> staging, intermediate e marts lendo o SQLite, com 79 de 79 testes e contratos passando. O <code>profiles.yml</code> já tem um target BigQuery.",
+          "<b>Publicação só com testes verdes:</b> um hook no fim do <code>dbt build</code> copia os marts de volta ao banco só se nenhum teste falhou. Dashboard, alertas e agente leem apenas as tabelas <code>mart_*</code>; se algo quebra, continuam mostrando a última versão boa.",
+          "<b>Orquestração:</b> GitHub Actions roda o CI em todo push e o pipeline de hora em hora."
+        ] },
+        { h: "Os 26 KPIs", p: ["Farol da operação em sete pilares: pessoas, produtividade, pátio e travessia, janelas e backlog, frota, qualidade e segurança. As definições que mudam o resultado ficaram explícitas no código: o dia operacional começa às 6h, os turnos vão de T1 a T3, o CPT on Time por turno é medido pela coorte de recebimento e só dias fechados entram no farol. O catálogo de KPIs é um seed do dbt e gera a documentação automaticamente."] },
+        { h: "IA aplicada à operação", ul: [
+          "<b>Classificação de avarias (EHA):</b> o operador descreve o problema em texto livre e o sistema decide etapa, tipo de dano, responsabilidade e destino do pacote. Regras em regex fazem a checagem cruzada, o Gemini responde três vezes e vale o voto da maioria, toda evidência citada precisa existir na descrição e a política corrige combinações proibidas. O caso só fecha sozinho com confiança de pelo menos 0,85; fora disso vai para revisão humana.",
+          "<b>Agente da operação:</b> responde e executa ações por ferramentas, nunca por SQL. O harness limita passos e tokens, valida argumentos, separa leitura de escrita (no modo assistido ele só propõe), tem orçamento de escritas e confere se cada número da resposta veio de uma ferramenta. Tudo fica auditado.",
+          "<b>Autopiloto:</b> a cada 15 minutos classifica os casos novos, dispara os alertas e resume o turno.",
+          "<b>Servidor MCP:</b> dez ferramentas somente leitura sobre os marts publicados (scorecard, série de KPI, comparação de turnos, rotas, sellers, backlog, acurácia da IA e frescor dos dados), com conexão em modo leitura e argumentos validados contra listas fechadas."
+        ] },
+        { h: "Qualidade e avaliação", ul: [
+          "72 testes Python, 27 testes do app Node e 79 testes e contratos no dbt.",
+          "Eval com gabarito escrito à mão para medir a classificação de avarias. Só com regras: 99,8% de acerto na responsabilidade em 400 casos simulados e 92,9% em 28 casos escritos à mão, onde o modelo deve fazer diferença.",
+          "As regras de tamanho, turno e CPT existem em Python e em JavaScript, e os dois lados rodam os mesmos casos de teste para não divergirem."
+        ] },
+        { h: "Decisões de engenharia", ul: [
+          "<b>SQLite + DuckDB em vez de warehouse:</b> roda em qualquer máquina sem conta em nuvem, com o target BigQuery pronto.",
+          "<b>Dashboard calibrado contra a realidade:</b> a primeira versão tinha quase tudo vermelho. A investigação mostrou dois bugs (dias parciais contando como fechados e a linha de bulk com capacidade abaixo da demanda), não uma operação ruim.",
+          "<b>O gerador nunca apaga o que veio do app:</b> casos classificados pela IA e checklists de segurança lançados por um líder são preservados."
+        ] }
+      ],
+      images: [
+        { src: "img/soc-flow-1.png", cap: "Visão da operação: onde os pacotes estão agora, filas por esteira e rotas rodando vazias" },
+        { src: "img/soc-flow-2.png", cap: "Visão da operação no tema claro" },
+        { src: "img/soc-flow-3.png", cap: "Farol dos 26 KPIs: meta, valor do dia, status e os últimos 14 dias" },
+        { src: "img/soc-flow-4.png", cap: "Turnos e pessoas: comparativo T1, T2 e T3, presença do time fixo e diaristas" }
+      ]
+    },
     {
       id: "dbt-finance-planning", cat: "dbt", title: "FP&A com dbt · DRE, Aging e Previsto x Realizado com Contratos, Semantic Layer e Write-Audit-Publish",
       summary: "Planejamento financeiro (FP&A) de ponta a ponta para uma distribuidora fictícia, a Aurora Distribuidora S.A. O projeto entrega <b>DRE gerencial</b>, <b>aging da carteira de cobrança</b> e <b>previsto x realizado</b>, com contratos de dados, semantic layer em MetricFlow, Great Expectations e publicação em produção só depois da auditoria (Write-Audit-Publish), tudo orquestrado no Airflow 3 com Cosmos.",

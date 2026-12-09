@@ -94,6 +94,8 @@ window.PORTFOLIO_EN = {
     "Visão multimodal": "Multimodal vision",
     "API pública": "Public API",
     "Finanças": "Finance",
+    "Logística": "Logistics",
+    "Simulação": "Simulation",
     "Séries temporais": "Time series",
     "Geração de PDF": "PDF generation",
     "Score de risco": "Risk score",
@@ -623,6 +625,43 @@ window.PORTFOLIO_EN = {
     },
 
     /* ===================== DBT ===================== */
+    "soc-flow": {
+      title: "SOC Flow · E-commerce Sort Center with dbt, 26 KPIs, an AI Agent and an MCP Server",
+      summary: "A full simulation of an e-commerce sort center (SOC), from the truck docking at the yard to the parcel delivered at the last mile hub. The project delivers the operation's <b>26-KPI scorecard</b> across seven pillars, modeled in <b>dbt</b> with tests and contracts, <b>automated alerts</b> for backlog and SLA, an <b>operations app</b> with an AI agent, an <b>executive dashboard</b> and an <b>MCP server</b> that exposes the validated metrics to any AI client, with no free-form SQL.",
+      links: ["GitHub repository"],
+      intro: ["I work in a sort center and wanted a project that shows the real day-to-day of the operation: small parcels going through the sorter, fridges going to the bulk line, crushed boxes stopping at the exception area, trucks leaving half empty and the night shift handling the line-haul peak with half the team. No data comes from a real company. Everything is produced by a simulator with rules and rates calibrated to behave like a real operation."],
+      sections: [
+        { h: "Architecture", ul: [
+          "<b>Python simulator:</b> generates trucks, parcels, scans, damages, trips, headcount and safety rituals into an operational SQLite database.",
+          "<b>dbt + DuckDB:</b> staging, intermediate and marts reading from SQLite, with 79 of 79 tests and contracts passing. <code>profiles.yml</code> already includes a BigQuery target.",
+          "<b>Publish only on green tests:</b> a hook at the end of <code>dbt build</code> copies the marts back to the database only if no test failed. Dashboard, alerts and agent read only the <code>mart_*</code> tables; if something breaks, they keep showing the last good version.",
+          "<b>Orchestration:</b> GitHub Actions runs CI on every push and the pipeline every hour."
+        ] },
+        { h: "The 26 KPIs", p: ["The operation's scorecard across seven pillars: people, productivity, yard and line haul, windows and backlog, fleet, quality and safety. Definitions that change the result are explicit in the code: the operational day starts at 6 a.m., shifts run T1 to T3, CPT on Time per shift is measured by receiving cohort, and only closed days enter the scorecard. The KPI catalog is a dbt seed and generates the documentation automatically."] },
+        { h: "AI applied to the operation", ul: [
+          "<b>Damage classification:</b> the operator describes the problem in free text and the system decides the stage, damage type, accountability and parcel destination. Regex rules cross-check, Gemini answers three times and the majority vote wins, every cited piece of evidence must exist in the description, and the policy corrects forbidden combinations. A case only closes automatically with confidence of at least 0.85; otherwise it goes to human review.",
+          "<b>Operations agent:</b> answers and takes actions through tools, never SQL. The harness limits steps and tokens, validates arguments, separates reads from writes (in assisted mode it only proposes), has a write budget and checks that every number in the answer came from a tool. Everything is audited.",
+          "<b>Autopilot:</b> every 15 minutes it classifies new cases, fires the alerts and summarizes the shift.",
+          "<b>MCP server:</b> ten read-only tools over the published marts (scorecard, KPI series, shift comparison, routes, sellers, backlog, AI accuracy and data freshness), with a read-only connection and arguments validated against closed lists."
+        ] },
+        { h: "Quality and evaluation", ul: [
+          "72 Python tests, 27 Node app tests and 79 dbt tests and contracts.",
+          "An eval with a hand-written answer key measures damage classification. Rules only: 99.8% accountability accuracy on 400 simulated cases and 92.9% on 28 hand-written cases, where the model is expected to make the difference.",
+          "Size, shift and CPT rules exist in both Python and JavaScript, and both sides run the same test cases so they never diverge."
+        ] },
+        { h: "Engineering decisions", ul: [
+          "<b>SQLite + DuckDB instead of a warehouse:</b> runs on any machine without a cloud account, with the BigQuery target ready.",
+          "<b>Dashboard calibrated against reality:</b> the first version was almost all red. The investigation found two bugs (partial days counted as closed and the bulk line with capacity below demand), not a bad operation.",
+          "<b>The generator never erases what came from the app:</b> AI-classified cases and safety checklists logged by a lead are preserved."
+        ] }
+      ],
+      images: [
+        "Operations view: where the parcels are now, queues per conveyor and routes running empty",
+        "Operations view in light theme",
+        "26-KPI scorecard: target, value of the day, status and the last 14 days",
+        "Shifts and people: T1, T2 and T3 compared, fixed team attendance and day workers"
+      ]
+    },
     "dbt-finance-planning": {
       title: "FP&A with dbt · P&L, Aging and Budget vs Actual with Contracts, Semantic Layer and Write-Audit-Publish",
       summary: "End-to-end financial planning (FP&A) for a fictional distributor, Aurora Distribuidora S.A. The project delivers a <b>management P&L</b>, <b>receivables aging</b> and <b>budget vs actual</b>, with data contracts, a MetricFlow semantic layer, Great Expectations and a production release only after audit (Write-Audit-Publish), all orchestrated in Airflow 3 with Cosmos.",
